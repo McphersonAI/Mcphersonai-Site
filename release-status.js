@@ -10,7 +10,7 @@ window.MCPHERSON_RELEASE_STATUS = Object.freeze({
   localNodeVersion: "0.1.9",
   localNodeSha256: "c55b467e7c124602e521cd0991639c6efc4c0a36f7ca91d8df713abbc4843bce",
   localNodeBytes: 450866,
-  localNodeRelease: "https://www.npmjs.com/package/@mcpherson-ai/observa-local-node/v/0.1.9",
+  localNodeRelease: "https://registry.npmjs.org/@mcpherson-ai/observa-local-node/0.1.9",
   localNodeN8nVersion: "2.45.7",
   mode: "SHADOW_ONLY",
   authority: "NONE",

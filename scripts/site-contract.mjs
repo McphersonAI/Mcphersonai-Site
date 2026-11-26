@@ -2,7 +2,8 @@
 export const canonicalRoutes = [
   '/', '/founding', '/how-it-works', '/observa', '/evidence', '/trust', '/about',
   '/getting-started', '/docs', '/contact', '/privacy', '/terms', '/observa/cli',
-  '/observa/pairing', '/observa/troubleshooting', '/observa/support', '/qsr-systems'
+  '/observa/pairing', '/observa/troubleshooting', '/observa/support', '/qsr-systems',
+  '/observa/edge-basic', '/demos', '/releases', '/engineering-journal'
 ];
 export const historicalRoutes = ['/white-paper', '/when-the-agent-acts', '/observa-audit-mode-schema-v0.1'];
 export const legacyRoutes = [
@@ -13,12 +14,14 @@ export const legacyRoutes = [
   ['/observa/getting-started', '/getting-started'], ['/observa/safety', '/trust']
 ];
 export const primaryLinks = [
-  ['/how-it-works', 'How It Works'], ['/observa', 'Observa'], ['/evidence', 'Evidence'],
-  ['/trust', 'Trust'], ['/about', 'About'], ['/contact', 'Discuss Your Workflow']
+  ['/observa', 'Products'], ['/getting-started', 'Getting Started'], ['/docs', 'Documentation'],
+  ['/demos', 'Demos'], ['/releases', 'Releases'], ['/engineering-journal', 'Engineering Journal'],
+  ['/evidence', 'Evidence & Trust']
 ];
 export const footerLinks = [
-  ['/docs', 'Docs'], ['/getting-started', 'Getting Started'], ['/evidence', 'Evidence'],
-  ['/observa/support', 'Support'], ['/contact', 'Contact'], ['/privacy', 'Privacy'], ['/terms', 'Terms']
+  ['/docs', 'Documentation'], ['/getting-started', 'Getting Started'], ['/evidence', 'Evidence & Trust'],
+  ['/observa/support', 'Support'], ['/about', 'About'], ['/contact', 'Contact'],
+  ['/privacy', 'Privacy'], ['/terms', 'Terms']
 ];
 export const retiredMedia = [
   ['/assets/video/observa-product-demo.mp4', '/observa'],

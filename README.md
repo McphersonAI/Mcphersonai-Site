@@ -42,10 +42,14 @@ reduced motion. Failed or unavailable checks remain unresolved.
 
 | Route | Role |
 | --- | --- |
-| `/` | Buyer and product explanation |
+| `/` | Observa introduction and product entry points |
 | `/founding` | Paused Founding Pilot program and historic commitments |
 | `/how-it-works` | Ownership, written criteria and deployment scope |
-| `/observa` | Released software and product boundaries |
+| `/observa` | Products and runtime paths |
+| `/observa/edge-basic` | Planned Edge Basic modes, route coverage and platform scope |
+| `/demos` | Synthetic walkthrough and version-scoped observer materials |
+| `/releases` | Edge Basic release status and versioned observer release records |
+| `/engineering-journal` | Engineering Journal landing page |
 | `/evidence` | Release identities, benchmark standard and canonical limitations |
 | `/trust` | Factual data, authority, credential and operator-control boundaries |
 | `/about` | Founder and workflow-first company story |
@@ -60,10 +64,22 @@ reduced motion. Failed or unavailable checks remain unresolved.
 | `/terms` | Founding Beta responsibilities, software licenses and service scope |
 | `/qsr-systems` | QSR origin, outside primary navigation |
 
-Primary navigation: How It Works, Observa, Evidence, Trust, About. The primary
-commercial CTA is Discuss Your Workflow. Getting Started is the separate
-technical utility. Every page shares the launch footer: Docs, Getting Started,
-Evidence, Support, Contact, Privacy, Terms.
+Primary navigation covers Products, Getting Started, Documentation, Demos,
+Releases, Engineering Journal and Evidence & Trust. About and Contact are in
+the shared footer. Workflow qualification and the Founding Pilot retain their
+existing routes.
+
+## Edge Basic staging
+
+The Edge Basic pages describe the planned evaluation and route scope. Insert
+the final install commands, supported configuration, customer package ID,
+checksums and availability only after final M5 acceptance and approval of the
+public copy. Keep OpenClaw v0.7.4 and Local Node 0.1.9 commands and evidence
+attached to their versioned observer paths.
+
+Keep unapproved Engineering Journal drafts in private editorial storage and
+review them in a separate local preview outside `dist/`. After approval,
+add the article pages and their links to the public build and sitemap together.
 
 ## Historical routes and compatibility
 

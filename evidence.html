@@ -28,22 +28,27 @@
 <header class="site-header"><div class="wrap header-inner">
 <a class="brand" href="/" aria-label="McPherson AI home"><span class="brand-mark" aria-hidden="true">M</span>McPherson <strong>AI</strong></a>
 <button class="nav-toggle" type="button" data-nav-toggle aria-expanded="false" aria-controls="primary-nav">Menu</button>
-<nav id="primary-nav" class="site-nav" aria-label="Primary"><a href="/how-it-works">How It Works</a><a href="/observa">Observa</a><a href="/evidence" aria-current="page">Evidence</a><a href="/trust">Trust</a><a href="/about">About</a><a class="nav-cta" href="/contact">Discuss Your Workflow</a></nav>
+<nav id="primary-nav" class="site-nav" aria-label="Primary"><a href="/observa">Products</a><a href="/getting-started">Getting Started</a><a href="/docs">Documentation</a><a href="/demos">Demos</a><a href="/releases">Releases</a><a href="/engineering-journal">Engineering Journal</a><a href="/evidence" aria-current="page">Evidence &amp; Trust</a></nav>
 </div>
-<div class="wrap utility-bar"><a href="/getting-started">Getting Started <span aria-hidden="true">→</span></a></div>
 </header>
 <main id="main" tabindex="-1">
-<section class="hero"><div class="wrap "><div class="hero-copy"><div class="eyebrow">Evidence</div>
-<h1>Inspect the claim.<br>Know its boundary.</h1>
-<p class="lead">Public packages, exact release identities, our benchmark publication standard and the limitations that apply to current Observa claims.</p>
-<div class="cta-row"><a class="btn" href="#releases">Releases</a><a href="#methodology">Methodology</a><a href="#limitations">Limitations</a></div>
+<section class="hero"><div class="wrap "><div class="hero-copy"><div class="eyebrow">Evidence &amp; Trust</div>
+<h1>Observa evidence and trust</h1>
+<p class="lead">Inspect qualification, release identities, evidence methods and the limits that apply to each Observa product.</p>
+<div class="cta-row"><a class="btn" href="/trust">Trust and data handling</a><a href="#methodology">Methodology</a><a href="#limitations">Limitations</a></div>
 </div>
 </div>
 </section>
+<section class="section mist" aria-labelledby="edge-basic-evidence"><div class="wrap">
+<div class="section-head stacked"><h2 id="edge-basic-evidence">Edge Basic qualification and limitations</h2></div>
+
+<p>The final customer package needs installed acceptance on the scoped macOS and Ubuntu configurations. Physical host power-loss qualification is deferred. Linux fixed-command UNKNOWN recovery remains unqualified. Slack and Telegram coverage uses local simulators.</p>
+<p><a href="/observa/edge-basic#coverage">Read the covered routes</a> · <a href="/trust#edge-basic-trust">Read the trust boundary</a> · <a href="/releases#edge-basic-release">Check the release record</a></p>
+</div></section>
 <section class="section " aria-labelledby="releases"><div class="wrap"><div class="section-head stacked"><span class="legacy-anchor" id="governance-verification" aria-hidden="true"></span><span class="legacy-anchor" id="verification-title" aria-hidden="true"></span><span class="legacy-anchor" id="governance-releases" aria-hidden="true"></span><span class="legacy-anchor" id="releases-title" aria-hidden="true"></span>
-<h2 id="releases">Current public releases.</h2>
+<h2 id="releases">Observer release records</h2>
 </div>
-<p>Local Node release state checked on October 30, 2026 (Pacific time). OpenClaw uses the GitHub latest release; Local Node uses npm’s <code>latest</code> distribution tag. Public availability does not grant Hosted service access.</p>
+<p>These records identify the exact OpenClaw observer v0.7.4 and Local Node 0.1.9 artifacts. See <a href="/releases">Releases</a> for the product paths and Edge Basic status. Hosted service access requires separate approval.</p>
 <div class="grid two">
 <article class="card">
 <h3>OpenClaw v0.7.4</h3>
@@ -51,7 +56,7 @@
 </article>
 <article class="card">
 <h3>Local Node 0.1.9</h3>
-<div class="card-copy"><a href="https://www.npmjs.com/package/@mcpherson-ai/observa-local-node/v/0.1.9">Public npm release</a> · <a href="https://registry.npmjs.org/@mcpherson-ai/observa-local-node/0.1.9">Version metadata</a> · <a href="https://registry.npmjs.org/@mcpherson-ai/observa-local-node/-/observa-local-node-0.1.9.tgz">Exact package archive</a><br><code>@mcpherson-ai/observa-local-node</code><br>Stable release for the tested Linux / n8n 2.45.7 regular-mode configurations below. Package license: Apache-2.0. Public download grants no Hosted access; runtime installation requires an approved signed manifest and authenticated source binding.</div>
+<div class="card-copy"><a href="https://registry.npmjs.org/@mcpherson-ai/observa-local-node/0.1.9">npm version metadata</a> · <a href="https://registry.npmjs.org/@mcpherson-ai/observa-local-node/-/observa-local-node-0.1.9.tgz">Exact package archive</a><br><code>@mcpherson-ai/observa-local-node</code><br>Stable release for the tested Linux / n8n 2.45.7 regular-mode configurations below. Package license: Apache-2.0. Public download grants no Hosted access; runtime installation requires an approved signed manifest and authenticated source binding.</div>
 </article>
 </div>
 <p>The public OpenClaw plugin is Apache-2.0. Its <a href="https://github.com/McphersonAI/mcpherson-governance-openclaw/blob/main/LICENSE-CLARIFICATION-v0.7.4.md">later public licensing clarification</a> binds that grant to the exact v0.7.4 archive below. LICENSE, NOTICE and package license metadata are now present on the authoritative GitHub branch. The original tag and archive remain unchanged and did not contain those declarations.</p>
@@ -120,7 +125,7 @@
 <h3>CPU, memory, storage and delivery</h3><p>Mean observed n8n CPU per OFF/ON execution was 55.20/56.85 ms (healthy), 52.85/56.20 ms (slow), and 53.35/55.95 ms (unavailable), using coarse 100 Hz process ticks. Whole-sidecar CPU was 1,331.501 / 1,159.223 / 1,212.092 ms; peak sidecar RSS was 139,480 / 138,184 / 142,068 KiB. These include startup and instrumentation, not an isolated causal CPU or memory increment.</p>
 <p>Final local journal sizes were 1,249,280 / 1,622,016 / 1,810,432 bytes; pre-stop WAL sizes were 943,512 / 502,672 / 576,832 bytes. These are logical retained-state observations, not write amplification or a long-term storage forecast. Healthy delivery acknowledged 200 receipts; slow delivery had 116 acknowledged and 84 pending; unavailable delivery retained 200 pending. Separate functional tests establish bounded replay, not an all-delivered claim for this short measurement.</p>
 <p>Coarse CPU counters, shared memory/GC history, unquantified Mac background interference, instrumentation overhead, a single workload and local synthetic delivery limit causal and production generalization. Blocked background n8n network requests were retained in the raw record; measured workflows succeeded. Clean restart and consistent logical restore are not power-loss or disaster-recovery tests.</p>
-<p><a href="/assets/evidence/local-node-0.1.9/reference-baseline.txt">Package-shipped baseline and limitations</a> · <a href="/assets/evidence/local-node-0.1.9/reference-baseline.csv">Raw 1,200-arm CSV</a> · <a href="https://www.npmjs.com/package/@mcpherson-ai/observa-local-node/v/0.1.9">Exact public npm release</a>. These two baseline files match the published archive byte for byte. Measurements used stable build05 SHA-256 <code>580b29c2c93aa53617c17b611dcd0a4973b03913e21f8fc691433234c4f71a3c</code>; the final package adds documentation and has identical executable/component bytes, with its own digest above. The report records that relationship explicitly.</p>
+<p><a href="/assets/evidence/local-node-0.1.9/reference-baseline.txt">Package-shipped baseline and limitations</a> · <a href="/assets/evidence/local-node-0.1.9/reference-baseline.csv">Raw 1,200-arm CSV</a> · <a href="https://registry.npmjs.org/@mcpherson-ai/observa-local-node/0.1.9">npm version metadata</a>. These two baseline files match the published archive byte for byte. Measurements used stable build05 SHA-256 <code>580b29c2c93aa53617c17b611dcd0a4973b03913e21f8fc691433234c4f71a3c</code>; the final package adds documentation and has identical executable/component bytes, with its own digest above. The report records that relationship explicitly.</p>
 </div></section>
 <section class="section mist" aria-labelledby="historical-v018"><div class="wrap"><h2 id="historical-v018">Historical v0.1.8 B1 context.</h2><p><strong>HISTORICAL · UNQUALIFIED.</strong> The earlier campaign recorded 36 valid trials, 72,000 OFF/ON pairs, 13/36 paired-added-p99 failures against 50 ms, and 36/36 synchronous pre-return-p99 passes. The isolated collector arm had zero executions. That campaign and its environment were not fully qualified and used a different protocol. It does not support an apples-to-apples percentage improvement or causal isolation conclusion for v0.1.9.</p></div></section>
 <section class="section mist" aria-labelledby="roadmap"><div class="wrap"><div class="section-head stacked"><h2 id="roadmap">What’s Next</h2></div>
@@ -132,17 +137,17 @@
 <section class="section mist" aria-labelledby="limitations"><div class="wrap"><div class="section-head stacked">
 <h2 id="limitations">Canonical limitations.</h2>
 </div>
-<p>This section is the single source for current website limitations. Read it with the release identities above and the scope of any individual evaluation.</p>
+<p>Read the <a href="#edge-basic-evidence">Edge Basic qualification limits</a> and the <a href="/observa/edge-basic#coverage">planned route scope</a>. The limits below apply to the versioned observer packages and Hosted paths documented on this page.</p>
 <div class="prose-block">
 <h3>Authority</h3>
-<p class="posture">SHADOW ONLY <span aria-hidden="true">·</span> AUTHORITY NONE <span aria-hidden="true">·</span> ENFORCEMENT OFF</p>
-<p>Observa has no authority to block, approve or rewrite workflow actions. <code>WOULD_DENY</code> is counterfactual, not evidence that anything was blocked. Your existing authorization controls remain necessary.</p>
+<p class="posture">OBSERVER PACKAGES: SHADOW ONLY <span aria-hidden="true">·</span> AUTHORITY NONE <span aria-hidden="true">·</span> ENFORCEMENT OFF</p>
+<p>The observer packages have no authority to block, approve or rewrite workflow actions. <code>WOULD_DENY</code> is a counterfactual decision. Your existing authorization controls remain necessary.</p>
 <h3>Evidence and verification</h3>
 <p>AUTHORIZED != COMPLETED != VERIFIED. Runtime completion is not business-outcome verification; VERIFIED does not prove authorization. Outcome verification is still being qualified with founding workflows. Missing, unmapped or insufficient evidence stays unresolved. Fixture conformance is not external qualification.</p>
 <h3>Runtime and version scope</h3>
 <p>The public paths documented here are OpenClaw v0.7.4 and Local Node 0.1.9 for the tested Linux / n8n 2.45.7 regular-mode configurations above. Exact environment fit must be checked during evaluation. The OpenClaw local CLI reads a bounded evidence window; it is not an all-time or remotely authenticated ledger. Local Node’s static workflow inspection is not execution evidence. n8n partial editor runs are excluded; carried and pinned results are not reported again. A workflow revision can be unavailable, so revision-bound evaluation is not always possible.</p>
 <h3>Technical impact</h3>
-<p>SHADOW means no governance authority, not zero latency, zero failure risk or zero effect on runtime operation. The reference measurement above is limited to its stated synthetic workload and environment; it is not a formal quiet-qualified performance claim. Check behavior in your own authorized staging scope before considering a live deployment.</p>
+<p>The observer packages can affect runtime operation even though SHADOW grants no governance authority. The reference measurement above is limited to its stated synthetic workload and environment. Check behavior in your own authorized staging scope before considering a live deployment.</p>
 <h3>Data and security</h3>
 <p>Runtime observation uses bounded field contracts. Hosted also handles account, authentication, security and operational records, and configured verification can include selected business-rule facts. Identifiers can encode sensitive information. The <a href="/privacy">Privacy notice</a> describes collection, local storage, providers and deletion limits. There is no universal retention or backup-erasure guarantee, broad encryption-at-rest assurance, certification or external audit claim.</p>
 <h3>Access and use rights</h3>
@@ -163,9 +168,9 @@
 </main>
 <footer class="site-footer"><div class="wrap">
 <a class="brand" href="/" aria-label="McPherson AI home"><span class="brand-mark" aria-hidden="true">M</span>McPherson <strong>AI</strong></a>
-<p class="footer-copy">Governance and evidence around the workflow you already build.</p>
-<nav class="launch-footer" aria-label="Footer"><a href="/docs">Docs</a><a href="/getting-started">Getting Started</a><a href="/evidence">Evidence</a><a href="/observa/support">Support</a><a href="/contact">Contact</a><a href="/privacy">Privacy</a><a href="/terms">Terms</a></nav>
-<div class="footer-bottom"><span>© <span data-current-year>2026</span> McPherson AI LLC · San Diego, CA</span><span>SHADOW ONLY · AUTHORITY NONE · ENFORCEMENT OFF</span></div>
+<p class="footer-copy">Observa by McPherson AI</p>
+<nav class="launch-footer" aria-label="Footer"><a href="/docs">Documentation</a><a href="/getting-started">Getting Started</a><a href="/evidence">Evidence &amp; Trust</a><a href="/observa/support">Support</a><a href="/about">About</a><a href="/contact">Contact</a><a href="/privacy">Privacy</a><a href="/terms">Terms</a></nav>
+<div class="footer-bottom"><span>© <span data-current-year>2026</span> McPherson AI LLC · San Diego, CA</span></div>
 </div>
 </footer>
 </body>

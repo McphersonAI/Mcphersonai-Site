@@ -167,7 +167,7 @@ a {
 }
 
 .site-nav a:hover,
-.site-nav a[aria-current="page"] {
+.site-nav a[aria-current] {
   background: var(--orange-soft);
   color: var(--orange-dark);
 }
@@ -2032,9 +2032,6 @@ code {
 }
 
 /* Launch copy architecture: shared navigation, reading rhythm and evidence. */
-.utility-bar { display: flex; justify-content: flex-end; padding-bottom: 9px; font-size: 13px; font-weight: 750; }
-.site-nav .nav-cta { background: var(--orange); color: white; margin-left: 8px; }
-.site-nav .nav-cta:hover { background: var(--orange-dark); color: white; }
 .launch-footer { display: flex; flex-wrap: wrap; gap: 12px 26px; margin-top: 26px; }
 .launch-footer a { min-height: 44px; display: inline-flex; align-items: center; }
 .section .wrap > p + p, .prose-block p + p, .artifact p + p { margin-top: 18px; }
@@ -2064,10 +2061,6 @@ legend { font-size: 21px; font-weight: 800; margin-bottom: 22px; }
 .application-form .fine { font-size: 14px; color: var(--muted); margin-top: 18px; }
 .doc-nav { max-width: var(--wrap); margin: 0 auto; padding: 20px 15px; display: flex; flex-wrap: wrap; gap: 16px 24px; }
 .legacy-anchor { display: block; height: 0; scroll-margin-top: 120px; }
-@media (max-width: 1040px) {
-  .site-nav .nav-cta { margin-left: 0; }
-  .utility-bar { padding-bottom: 8px; }
-}
 @media (max-width: 760px) {
   .site-nav { grid-template-columns: 1fr; }
   .brand { font-size: 13px; gap: 8px; letter-spacing: .07em; }
