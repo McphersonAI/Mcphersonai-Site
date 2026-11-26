@@ -28,9 +28,8 @@
 <header class="site-header"><div class="wrap header-inner">
 <a class="brand" href="/" aria-label="McPherson AI home"><span class="brand-mark" aria-hidden="true">M</span>McPherson <strong>AI</strong></a>
 <button class="nav-toggle" type="button" data-nav-toggle aria-expanded="false" aria-controls="primary-nav">Menu</button>
-<nav id="primary-nav" class="site-nav" aria-label="Primary"><a href="/how-it-works">How It Works</a><a href="/observa">Observa</a><a href="/evidence">Evidence</a><a href="/trust" aria-current="page">Trust</a><a href="/about">About</a><a class="nav-cta" href="/contact">Discuss Your Workflow</a></nav>
+<nav id="primary-nav" class="site-nav" aria-label="Primary"><a href="/observa">Products</a><a href="/getting-started">Getting Started</a><a href="/docs">Documentation</a><a href="/demos">Demos</a><a href="/releases">Releases</a><a href="/engineering-journal">Engineering Journal</a><a href="/evidence" aria-current="true">Evidence &amp; Trust</a></nav>
 </div>
-<div class="wrap utility-bar"><a href="/getting-started">Getting Started <span aria-hidden="true">→</span></a></div>
 </header>
 <main id="main" tabindex="-1">
 <section class="hero"><div class="wrap "><div class="hero-copy"><div class="eyebrow">Trust</div>
@@ -40,17 +39,24 @@
 </div>
 </div>
 </section>
+<section class="section mist" aria-labelledby="edge-basic-trust"><div class="wrap">
+<div class="section-head stacked"><h2 id="edge-basic-trust">Edge Basic local authority and retention</h2></div>
+
+<p>Guard relies on the locally verified installation-bound grant, current policy, owner activation and required signed admission evidence on a covered route. Covered checks can operate offline within the valid grant window. Going offline or disabling Guard does not pause that window. Use local disable to end active Guard. Pending and replay-protection records remain available for safe handling.</p>
+<p>Completed ordinary activity uses a rolling 72 verified hours. Power-off, suspend or other unverifiable intervals can extend its calendar age. Required signed custody, unresolved UNKNOWN and replay-protection state can persist longer. Storage is finite. When required admission evidence cannot be committed, the covered request is held before it proceeds.</p>
+<p><a href="/observa/edge-basic#coverage">Scope and exclusions</a> · <a href="/privacy#edge-basic-data">Application and local data</a> · <a href="/evidence#edge-basic-evidence">Qualification limits</a></p>
+</div></section>
 <section class="section " aria-labelledby="authority"><div class="wrap"><div class="section-head stacked"><span class="legacy-anchor" id="posture-title" aria-hidden="true"></span><span class="legacy-anchor" id="counterfactual-title" aria-hidden="true"></span><span class="legacy-anchor" id="notequal-title" aria-hidden="true"></span><span class="legacy-anchor" id="inspect-bound-title" aria-hidden="true"></span><span class="legacy-anchor" id="mapping-title" aria-hidden="true"></span><span class="legacy-anchor" id="notdo-title" aria-hidden="true"></span><span class="legacy-anchor" id="safety-next-title" aria-hidden="true"></span>
 <h2 id="authority">Authority stays with your systems.</h2>
 </div>
-<p class="posture">SHADOW ONLY <span aria-hidden="true">·</span> AUTHORITY NONE <span aria-hidden="true">·</span> ENFORCEMENT OFF</p>
-<p>Observa records and evaluates in SHADOW. It does not grant customer authorization or replace your approval controls. A <code>WOULD_DENY</code> result describes a counterfactual decision; it does not mean the action was blocked.</p>
+<p class="posture">OBSERVER PACKAGES: SHADOW ONLY <span aria-hidden="true">·</span> AUTHORITY NONE <span aria-hidden="true">·</span> ENFORCEMENT OFF</p>
+<p>The observer packages record and evaluate in SHADOW while your existing approval controls retain authority. A <code>WOULD_DENY</code> result describes a counterfactual decision.</p>
 </div>
 </section>
 <section class="section mist" aria-labelledby="data-boundary"><div class="wrap"><div class="section-head stacked">
 <h2 id="data-boundary">Metadata has a boundary. It still needs review.</h2>
 </div>
-<p>The OpenClaw package sends runtime identity and roster information, heartbeat state, and action classification, executable names and argument digests for SHADOW evaluation. Its ordinary observation and evaluation contracts omit prompts, message bodies, command bodies, tool results and environment values. The n8n hook uses execution fields and excludes item data, node parameter values, credentials and workflow static data. Configured outcome checks are a separate path and can send selected business-rule facts in a source proof.</p>
+<p>The OpenClaw v0.7.4 observer sends runtime identity and roster information, heartbeat state, action classification, executable names and argument digests for SHADOW evaluation. Its ordinary observation and evaluation contracts omit prompts, message bodies, command bodies, tool results and environment values. The n8n hook uses execution fields and excludes item data, node parameter values, credentials and workflow static data. Configured outcome checks are a separate path and can send selected business-rule facts in a source proof.</p>
 <p>These are package-specific contracts, not a universal data-loss-prevention guarantee. Opaque identifiers can contain customer information. Review the fields and identifiers in your own authorized test scope before sending evidence. Do not use real regulated or confidential client data in a synthetic evaluation.</p>
 <p><a href="https://github.com/McphersonAI/mcpherson-governance-openclaw/blob/v0.7.4/README.md">OpenClaw data contract</a> · <a href="https://registry.npmjs.org/@mcpherson-ai/observa-local-node/-/observa-local-node-0.1.9.tgz">Local Node archive (README and hook implementation)</a></p>
 </div>
@@ -119,9 +125,9 @@
 </main>
 <footer class="site-footer"><div class="wrap">
 <a class="brand" href="/" aria-label="McPherson AI home"><span class="brand-mark" aria-hidden="true">M</span>McPherson <strong>AI</strong></a>
-<p class="footer-copy">Governance and evidence around the workflow you already build.</p>
-<nav class="launch-footer" aria-label="Footer"><a href="/docs">Docs</a><a href="/getting-started">Getting Started</a><a href="/evidence">Evidence</a><a href="/observa/support">Support</a><a href="/contact">Contact</a><a href="/privacy">Privacy</a><a href="/terms">Terms</a></nav>
-<div class="footer-bottom"><span>© <span data-current-year>2026</span> McPherson AI LLC · San Diego, CA</span><span>SHADOW ONLY · AUTHORITY NONE · ENFORCEMENT OFF</span></div>
+<p class="footer-copy">Observa by McPherson AI</p>
+<nav class="launch-footer" aria-label="Footer"><a href="/docs">Documentation</a><a href="/getting-started">Getting Started</a><a href="/evidence">Evidence &amp; Trust</a><a href="/observa/support">Support</a><a href="/about">About</a><a href="/contact">Contact</a><a href="/privacy">Privacy</a><a href="/terms">Terms</a></nav>
+<div class="footer-bottom"><span>© <span data-current-year>2026</span> McPherson AI LLC · San Diego, CA</span></div>
 </div>
 </footer>
 </body>

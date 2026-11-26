@@ -18,7 +18,7 @@ const files = await walk(root);
 const htmlFiles = files.filter(f => f.endsWith('.html'));
 const pages = new Map(await Promise.all(htmlFiles.map(async f => [relative(root,f), await readFile(f,'utf8')])));
 const match = (html, regex) => html.match(regex)?.[1] || '';
-const links = html => [...html.matchAll(/<a\b[^>]*href="([^"]+)"[^>]*>([\s\S]*?)<\/a>/g)].map(m => [m[1],m[2].replace(/<[^>]+>/g,'').trim()]);
+const links = html => [...html.matchAll(/<a\b[^>]*href="([^"]+)"[^>]*>([\s\S]*?)<\/a>/g)].map(m => [m[1],m[2].replace(/<[^>]+>/g,'').replaceAll('&amp;','&').trim()]);
 const canonicalSet = new Set();
 const titles = new Set();
 for (const [file,html] of pages) {
@@ -36,7 +36,7 @@ for (const [file,html] of pages) {
   }
   const nav=match(html,/<nav id="primary-nav"[\s\S]*?>([\s\S]*?)<\/nav>/);
   const footer=match(html,/<nav class="launch-footer"[\s\S]*?>([\s\S]*?)<\/nav>/);
-  check(JSON.stringify(links(nav))===JSON.stringify(primaryLinks),prefix+'primary navigation/founding CTA contract');
+  check(JSON.stringify(links(nav))===JSON.stringify(primaryLinks),prefix+'primary navigation contract');
   check(JSON.stringify(links(footer))===JSON.stringify(footerLinks),prefix+'footer contract');
   check(!links(nav).some(([href,label])=>href==='/proof'||label==='Proof'),prefix+'competing Proof navigation');
   const noindex=html.includes('content="noindex, follow"');
@@ -112,14 +112,27 @@ const endpointRedacted = publicText.replace(/https:\/\/governance-plane-observa\
 check(!/[a-z0-9.-]+\.ts\.net/i.test(endpointRedacted),'unapproved network host in public output');
 for(const forbidden of ['.git','project-docs','node_modules','scripts','.env','package.json']) check(!files.some(f=>relative(root,f).split('/').includes(forbidden)),'internal file in dist: '+forbidden);
 const home=pages.get('index.html'), evidence=pages.get('evidence.html'), founding=pages.get('founding.html'), getting=pages.get('getting-started.html');
-for(const text of ['Governed outcomes for agentic workflows.','Built on Observa.','AUTHORIZED != COMPLETED != VERIFIED']) check(home.includes(text),'home copy boundary: '+text);
+for(const text of ['Observa for AI agent governance','/observa/edge-basic','AUTHORIZED != COMPLETED != VERIFIED']) check(home.includes(text),'home copy boundary: '+text);
 check(!/\bp(?:50|95|99)\b|\d+\s*ms\b/.test(home),'benchmark metrics on homepage');
 for(const id of ['methodology','releases','identities','limitations']) check(evidence.includes('id="'+id+'"'),'Evidence missing '+id);
 for(const text of ['Standard v0.1','SELF-RUN','CONTROLLED SYNTHETIC','FIXTURE CONFORMANCE','PASS, HOLD or FAIL','timer','excluded','non','SHA-256']) check(evidence.includes(text),'Evidence methodology missing '+text);
 check(!/id="(?:runtime-overhead|durability|data-boundary|governance-correctness|verification-conformance|non-interference|scale-load)"/.test(evidence),'empty result family on Evidence');
-for(const page of ['index.html','founding.html','how-it-works.html','observa.html','trust.html','getting-started.html','docs.html']) {
-  const html=pages.get(page); for(const posture of ['SHADOW ONLY','AUTHORITY NONE','ENFORCEMENT OFF']) check(html.includes(posture),page+': missing '+posture);
+for(const page of ['founding.html','how-it-works.html','observa.html','trust.html','getting-started.html','docs.html']) {
+  const html=pages.get(page); for(const posture of ['OBSERVER PACKAGES: SHADOW ONLY','AUTHORITY NONE','ENFORCEMENT OFF']) check(html.includes(posture),page+': missing '+posture);
 }
+for (const file of ['index.html','observa.html','getting-started.html','observa/edge-basic.html','releases.html']) {
+  const html=pages.get(file);
+  check(/Guard enrollment remains restricted/i.test(html),file+': missing Edge Basic Guard restriction');
+}
+const edgeRecord = match(pages.get('releases.html'), /(<section[^>]*aria-labelledby="edge-basic-release">[\s\S]*?<\/section>)/);
+check(edgeRecord.includes('openclaw plugins install clawhub:@mcphersonai/mcpherson-governance-openclaw@0.9.0-basic.beta.1') &&
+      edgeRecord.includes('Qualified platforms.') && edgeRecord.includes('d3b721ad276760f4c17003f0219433ff574eff8a051d1bed840ec73a4d78504d'),
+      'Edge Basic release record must pin the customer version, platform scope and inner kit digest');
+const basic = pages.get('observa/edge-basic.html');
+const basicJourney = match(getting, /(<section[^>]*aria-labelledby="edge-basic">[\s\S]*?<\/section>)/);
+check(Boolean(basicJourney) && !/<pre>|clawhub:|npm install|--api-url|--base-url/.test(basicJourney+basic), 'Edge Basic install command belongs in the verified release record');
+check(!/SHADOW ONLY|AUTHORITY NONE|ENFORCEMENT OFF/.test([...pages.values()].map(html=>match(html,/(<footer[\s\S]*?<\/footer>)/)).join('')), 'observer posture escaped into site-wide footer');
+check(!/\/engineering-journal\//.test(locations.join('\n')) && ![...pages.keys()].some(file=>file.startsWith('engineering-journal/')), 'unapproved journal article route in public build');
 for(const text of ['qualification has no fee','paid subscription','per live client deployment','criteria','choose']) check(founding.toLowerCase().includes(text.toLowerCase()),'commercial condition missing: '+text);
 check(founding.includes('New Founding Pilot applications are temporarily paused while current candidates are reviewed.'), 'Founding pause missing');
 check(!/data-founding-application|Apply as a Founding Pilot|accepting a small number|start with the Founding Pilot Program/i.test(publicText), 'active founding invitation');

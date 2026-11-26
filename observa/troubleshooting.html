@@ -28,9 +28,8 @@
 <header class="site-header"><div class="wrap header-inner">
 <a class="brand" href="/" aria-label="McPherson AI home"><span class="brand-mark" aria-hidden="true">M</span>McPherson <strong>AI</strong></a>
 <button class="nav-toggle" type="button" data-nav-toggle aria-expanded="false" aria-controls="primary-nav">Menu</button>
-<nav id="primary-nav" class="site-nav" aria-label="Primary"><a href="/how-it-works">How It Works</a><a href="/observa">Observa</a><a href="/evidence">Evidence</a><a href="/trust">Trust</a><a href="/about">About</a><a class="nav-cta" href="/contact">Discuss Your Workflow</a></nav>
+<nav id="primary-nav" class="site-nav" aria-label="Primary"><a href="/observa">Products</a><a href="/getting-started">Getting Started</a><a href="/docs" aria-current="true">Documentation</a><a href="/demos">Demos</a><a href="/releases">Releases</a><a href="/engineering-journal">Engineering Journal</a><a href="/evidence">Evidence &amp; Trust</a></nav>
 </div>
-<div class="wrap utility-bar"><a href="/getting-started">Getting Started <span aria-hidden="true">→</span></a></div>
 </header>
 <main id="main" tabindex="-1">
 <section class="hero"><div class="wrap "><div class="hero-copy"><div class="eyebrow">Troubleshooting</div>
@@ -39,6 +38,18 @@
 </div>
 </div>
 </section>
+<section class="section mist" aria-labelledby="edge-basic-troubleshooting"><div class="wrap">
+<div class="section-head stacked"><h2 id="edge-basic-troubleshooting">Troubleshoot Edge Basic</h2></div>
+
+<ul class="list">
+<li><strong>Code refused or expired.</strong> Check that it is the latest code. See the <a href="/observa/pairing#edge-basic-access">verification limits</a> before trying again.</li>
+<li><strong>Review pending.</strong> Check the request status through the bundled client. A pending request has no running grant clock.</li>
+<li><strong>Grant refused or Guard inactive.</strong> Check the package, selected profile, installation binding, signature, expiry and local owner activation. Keep Guard off if any check fails.</li>
+<li><strong>HOLD or UNKNOWN.</strong> HOLD can indicate an unsupported request or unavailable prerequisite such as space to commit evidence. UNKNOWN means the effect may already have occurred. Preserve records, inspect the destination safely and avoid automatic retries. Linux fixed-command UNKNOWN recovery remains unqualified.</li>
+<li><strong>Disable.</strong> Use the accepted package’s local owner controls and confirm the mode changed. Preserve signed records and unresolved state. The grant clock continues to run.</li>
+</ul>
+<p><a href="/observa/support#edge-basic-support">Prepare a redacted support report</a>. Observer troubleshooting follows below.</p>
+</div></section>
 <nav class="doc-nav" aria-label="Technical documentation"><a href="/getting-started">Getting Started</a><a href="/observa/cli">CLI reference</a><a href="/observa/pairing">Pairing &amp; access</a><a href="/observa/troubleshooting">Troubleshooting</a><a href="/trust">Trust</a><a href="/observa/support">Support</a></nav>
 <section class="section " aria-labelledby="wrong-command"><div class="wrap"><div class="section-head stacked"><span class="legacy-anchor" id="first-title" aria-hidden="true"></span><span class="legacy-anchor" id="cases-title" aria-hidden="true"></span><span class="legacy-anchor" id="existing-credential" aria-hidden="true"></span><span class="legacy-anchor" id="access-pending" aria-hidden="true"></span><span class="legacy-anchor" id="pairing-code" aria-hidden="true"></span><span class="legacy-anchor" id="unreachable" aria-hidden="true"></span><span class="legacy-anchor" id="no-activity" aria-hidden="true"></span><span class="legacy-anchor" id="n8n-no-evidence" aria-hidden="true"></span><span class="legacy-anchor" id="openclaw-no-evidence" aria-hidden="true"></span><span class="legacy-anchor" id="manifest-verify" aria-hidden="true"></span><span class="legacy-anchor" id="revoked" aria-hidden="true"></span><span class="legacy-anchor" id="update-rollback" aria-hidden="true"></span><span class="legacy-anchor" id="recovery" aria-hidden="true"></span><span class="legacy-anchor" id="recovery-title" aria-hidden="true"></span><span class="legacy-anchor" id="tshoot-next-title" aria-hidden="true"></span>
 <h2 id="wrong-command">The observa command is missing or belongs to another package.</h2>
@@ -68,7 +79,7 @@ observa --help</code></pre>
 </div>
 <p>Check whether this action was observed, mapped and evaluated as separate questions. Unmapped evidence is not a governance verdict. n8n partial editor runs, pinned results and carried results have specific exclusions; missing workflow revision can prevent revision-bound evaluation.</p>
 <p>A runtime COMPLETED result does not confirm the business outcome. Missing evidence remains uncertain. Preserve the refusal code or warning and share only a redacted summary.</p>
-<p class="posture">SHADOW ONLY <span aria-hidden="true">·</span> AUTHORITY NONE <span aria-hidden="true">·</span> ENFORCEMENT OFF</p>
+<p class="posture">OBSERVER PACKAGES: SHADOW ONLY <span aria-hidden="true">·</span> AUTHORITY NONE <span aria-hidden="true">·</span> ENFORCEMENT OFF</p>
 <a href="/evidence#limitations">Canonical limitations →</a></div>
 </section>
 <section class="section " aria-labelledby="support-next"><div class="wrap"><div class="section-head stacked">
@@ -80,9 +91,9 @@ observa --help</code></pre>
 </main>
 <footer class="site-footer"><div class="wrap">
 <a class="brand" href="/" aria-label="McPherson AI home"><span class="brand-mark" aria-hidden="true">M</span>McPherson <strong>AI</strong></a>
-<p class="footer-copy">Governance and evidence around the workflow you already build.</p>
-<nav class="launch-footer" aria-label="Footer"><a href="/docs">Docs</a><a href="/getting-started">Getting Started</a><a href="/evidence">Evidence</a><a href="/observa/support">Support</a><a href="/contact">Contact</a><a href="/privacy">Privacy</a><a href="/terms">Terms</a></nav>
-<div class="footer-bottom"><span>© <span data-current-year>2026</span> McPherson AI LLC · San Diego, CA</span><span>SHADOW ONLY · AUTHORITY NONE · ENFORCEMENT OFF</span></div>
+<p class="footer-copy">Observa by McPherson AI</p>
+<nav class="launch-footer" aria-label="Footer"><a href="/docs">Documentation</a><a href="/getting-started">Getting Started</a><a href="/evidence">Evidence &amp; Trust</a><a href="/observa/support">Support</a><a href="/about">About</a><a href="/contact">Contact</a><a href="/privacy">Privacy</a><a href="/terms">Terms</a></nav>
+<div class="footer-bottom"><span>© <span data-current-year>2026</span> McPherson AI LLC · San Diego, CA</span></div>
 </div>
 </footer>
 </body>

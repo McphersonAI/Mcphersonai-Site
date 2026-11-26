@@ -100,14 +100,28 @@ try{
   }
   console.log(`Browser layout/keyboard checks: ${width}px, ${routes.length} pages.`);
  }
- // Follow all header navigation links from every primary launch page.
+ // Follow each header link from the homepage, every primary section and the Edge Basic page.
  await send('Emulation.setDeviceMetricsOverride',{width:1440,height:1000,deviceScaleFactor:1,mobile:false});
- for(const route of canonicalRoutes.slice(0,12)){
+ const entryRoutes=['/',...primaryLinks.map(([route])=>route),'/observa/edge-basic'];
+ for(const route of entryRoutes){
   for(const [destination] of primaryLinks){
    await navigate(route);
    await evaluate(`document.querySelector('#primary-nav a[href="${destination}"]').click()`);
    await ready(destination);navigationClicks++;
   }
+ }
+ // Follow the Edge Basic path using the same links as a new evaluator.
+ await navigate('/');
+ for(const [selector, destination] of [
+  ['main a[href="/observa/edge-basic"]','/observa/edge-basic'],
+  ['main a[href="/getting-started#edge-basic"]','/getting-started#edge-basic'],
+  ['#main a[href="/observa/pairing#edge-basic-access"]','/observa/pairing#edge-basic-access']
+ ]){
+  await evaluate(`document.querySelector('${selector}').click()`);
+  const [path, fragment] = destination.split('#');
+  await ready(path);
+  activeRoute = destination;
+  if(fragment) check(await evaluate(`location.hash==='#${fragment}' && Boolean(document.querySelector(location.hash))`), 'Edge Basic journey fragment');
  }
  // Old routes preserve query strings and lead to the intended final page.
  for(const [from,to] of legacyRoutes){
@@ -124,7 +138,7 @@ try{
  // No-JS is a working read-only website; the form never transmits by fallback.
  await send('Emulation.setScriptExecutionDisabled',{value:true});
  await send('Emulation.setDeviceMetricsOverride',{width:390,height:844,deviceScaleFactor:1,mobile:true});
- for(const route of canonicalRoutes.slice(0,12)){
+ for(const route of [...entryRoutes,'/founding']){
   await navigate(route);
   check(await evaluate(`document.querySelector('#primary-nav').getClientRects().length>0&&document.documentElement.scrollWidth<=innerWidth+1`),'no-JS navigation/layout');
   if(route==='/founding')check(await evaluate(`!document.querySelector('[data-founding-application]')`),'no-JS application remains paused');

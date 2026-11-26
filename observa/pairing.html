@@ -28,9 +28,8 @@
 <header class="site-header"><div class="wrap header-inner">
 <a class="brand" href="/" aria-label="McPherson AI home"><span class="brand-mark" aria-hidden="true">M</span>McPherson <strong>AI</strong></a>
 <button class="nav-toggle" type="button" data-nav-toggle aria-expanded="false" aria-controls="primary-nav">Menu</button>
-<nav id="primary-nav" class="site-nav" aria-label="Primary"><a href="/how-it-works">How It Works</a><a href="/observa">Observa</a><a href="/evidence">Evidence</a><a href="/trust">Trust</a><a href="/about">About</a><a class="nav-cta" href="/contact">Discuss Your Workflow</a></nav>
+<nav id="primary-nav" class="site-nav" aria-label="Primary"><a href="/observa">Products</a><a href="/getting-started">Getting Started</a><a href="/docs" aria-current="true">Documentation</a><a href="/demos">Demos</a><a href="/releases">Releases</a><a href="/engineering-journal">Engineering Journal</a><a href="/evidence">Evidence &amp; Trust</a></nav>
 </div>
-<div class="wrap utility-bar"><a href="/getting-started">Getting Started <span aria-hidden="true">→</span></a></div>
 </header>
 <main id="main" tabindex="-1">
 <section class="hero"><div class="wrap "><div class="hero-copy"><div class="eyebrow">Access &amp; pairing</div>
@@ -39,6 +38,17 @@
 </div>
 </div>
 </section>
+<section class="section mist" aria-labelledby="edge-basic-access"><div class="wrap">
+<div class="section-head stacked"><h2 id="edge-basic-access">Edge Basic verification, review and grant</h2></div>
+
+<p>Edge Basic Shadow is accountless. To request Guard once enrollment is available, use the bundled client to review and submit the contact and installation details. Enter the verification code only in the client.</p>
+<ul class="list">
+<li>Each email code is single-use and expires after 60 minutes. A replacement invalidates the prior code. The scope allows five invalid attempts and three sends, with a 60-second resend cooldown and rate limits.</li>
+<li>Code expiry and application age are separate. Eligible applications have no age-based deadline. A verified application stays pending until an explicit decision. If the request exhausts its verification budget, follow the client’s instructions to start a new application.</li>
+<li>Approval follows founder review and a signed agreement. The signed grant ties access to one installation for 720 hours from issuance. Denial or cancellation yields no grant. The owner still enables Guard locally.</li>
+</ul>
+<p><a href="/getting-started#edge-basic">Review the Edge Basic journey</a>. The steps below describe observer access to Hosted.</p>
+</div></section>
 <nav class="doc-nav" aria-label="Technical documentation"><a href="/getting-started">Getting Started</a><a href="/observa/cli">CLI reference</a><a href="/observa/pairing">Pairing &amp; access</a><a href="/observa/troubleshooting">Troubleshooting</a><a href="/trust">Trust</a><a href="/observa/support">Support</a></nav>
 <section class="section " aria-labelledby="request"><div class="wrap"><div class="section-head stacked"><span class="legacy-anchor" id="order-title" aria-hidden="true"></span><span class="legacy-anchor" id="states-title" aria-hidden="true"></span><span class="legacy-anchor" id="timings-title" aria-hidden="true"></span><span class="legacy-anchor" id="verify-title" aria-hidden="true"></span><span class="legacy-anchor" id="pairstep-title" aria-hidden="true"></span><span class="legacy-anchor" id="replace-title" aria-hidden="true"></span><span class="legacy-anchor" id="pairfail-title" aria-hidden="true"></span><span class="legacy-anchor" id="pair-next-title" aria-hidden="true"></span>
 <h2 id="request">Request access through the CLI.</h2>
@@ -48,7 +58,7 @@
 observa request-access --api-url &quot;$OBSERVA_HOSTED_URL&quot;
 observa request-status</code></pre>
 <p>Review the requested metadata, confirm the request and complete email verification. Check the saved request’s state with <code>request-status</code>. Approval remains human-reviewed. Retrying does not create an approved account.</p>
-<p class="posture">SHADOW ONLY <span aria-hidden="true">·</span> AUTHORITY NONE <span aria-hidden="true">·</span> ENFORCEMENT OFF</p>
+<p class="posture">OBSERVER PACKAGES: SHADOW ONLY <span aria-hidden="true">·</span> AUTHORITY NONE <span aria-hidden="true">·</span> ENFORCEMENT OFF</p>
 </div>
 </section>
 <section class="section mist" aria-labelledby="invitation"><div class="wrap"><div class="section-head stacked">
@@ -83,9 +93,9 @@ observa request-status</code></pre>
 </main>
 <footer class="site-footer"><div class="wrap">
 <a class="brand" href="/" aria-label="McPherson AI home"><span class="brand-mark" aria-hidden="true">M</span>McPherson <strong>AI</strong></a>
-<p class="footer-copy">Governance and evidence around the workflow you already build.</p>
-<nav class="launch-footer" aria-label="Footer"><a href="/docs">Docs</a><a href="/getting-started">Getting Started</a><a href="/evidence">Evidence</a><a href="/observa/support">Support</a><a href="/contact">Contact</a><a href="/privacy">Privacy</a><a href="/terms">Terms</a></nav>
-<div class="footer-bottom"><span>© <span data-current-year>2026</span> McPherson AI LLC · San Diego, CA</span><span>SHADOW ONLY · AUTHORITY NONE · ENFORCEMENT OFF</span></div>
+<p class="footer-copy">Observa by McPherson AI</p>
+<nav class="launch-footer" aria-label="Footer"><a href="/docs">Documentation</a><a href="/getting-started">Getting Started</a><a href="/evidence">Evidence &amp; Trust</a><a href="/observa/support">Support</a><a href="/about">About</a><a href="/contact">Contact</a><a href="/privacy">Privacy</a><a href="/terms">Terms</a></nav>
+<div class="footer-bottom"><span>© <span data-current-year>2026</span> McPherson AI LLC · San Diego, CA</span></div>
 </div>
 </footer>
 </body>
