@@ -3,7 +3,8 @@ export const canonicalRoutes = [
   '/', '/founding', '/how-it-works', '/observa', '/evidence', '/trust', '/about',
   '/getting-started', '/docs', '/contact', '/privacy', '/terms', '/observa/cli',
   '/observa/pairing', '/observa/troubleshooting', '/observa/support', '/qsr-systems',
-  '/observa/edge-basic', '/demos', '/releases', '/engineering-journal'
+  '/observa/edge-basic', '/demos', '/releases', '/engineering-journal',
+  '/engineering-journal/why-a-deny-decision-isnt-enough'
 ];
 export const historicalRoutes = ['/white-paper', '/when-the-agent-acts', '/observa-audit-mode-schema-v0.1'];
 export const legacyRoutes = [

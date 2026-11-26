@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Why a DENY Decision Isn’t Enough | McPherson AI</title>
+<meta name="description" content="A controlled Observa Edge test shows why a policy decision and evidence of the actual effect answer different questions.">
+<link rel="canonical" href="https://mcphersonai.com/engineering-journal/why-a-deny-decision-isnt-enough">
+
+<link rel="icon" href="/favicon.ico" type="image/x-icon">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/styles.css">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="McPherson AI">
+<meta property="og:title" content="Why a DENY Decision Isn’t Enough | McPherson AI">
+<meta property="og:description" content="A controlled Observa Edge test shows why a policy decision and evidence of the actual effect answer different questions.">
+<meta property="og:url" content="https://mcphersonai.com/engineering-journal/why-a-deny-decision-isnt-enough">
+<meta property="og:image" content="https://mcphersonai.com/og-governance.png">
+<meta property="og:image:alt" content="McPherson AI — governance for action-taking AI agents">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Why a DENY Decision Isn’t Enough | McPherson AI">
+<meta name="twitter:description" content="A controlled Observa Edge test shows why a policy decision and evidence of the actual effect answer different questions.">
+<meta name="twitter:image" content="https://mcphersonai.com/og-governance.png">
+<script src="/site.js" defer></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap header-inner">
+<a class="brand" href="/" aria-label="McPherson AI home"><span class="brand-mark" aria-hidden="true">M</span>McPherson <strong>AI</strong></a>
+<button class="nav-toggle" type="button" data-nav-toggle aria-expanded="false" aria-controls="primary-nav">Menu</button>
+<nav id="primary-nav" class="site-nav" aria-label="Primary"><a href="/observa">Products</a><a href="/getting-started">Getting Started</a><a href="/docs">Documentation</a><a href="/demos">Demos</a><a href="/releases">Releases</a><a href="/engineering-journal" aria-current="page">Engineering Journal</a><a href="/evidence">Evidence &amp; Trust</a></nav>
+</div>
+</header>
+<main id="main" tabindex="-1">
+<article aria-labelledby="article-title">
+<section class="hero"><div class="wrap"><div class="hero-copy">
+<p><a href="/engineering-journal">Engineering Journal</a> / 01</p>
+<h1 id="article-title">Why a DENY Decision Isn’t Enough</h1>
+</div></div></section>
+<section class="section"><div class="wrap"><div class="hero-copy">
+<p>A policy can say DENY without proving that anything was stopped. If an AI agent can edit a file, send a message, or run a command, I want to know what actually happened at the destination, not just what the policy log says.</p>
+<h2>Check the file, not just the log</h2>
+<p>In a controlled test of an earlier, private Observa Edge build, we used two disposable files: one the agent was allowed to change and one it wasn’t. With active enforcement enabled for the test, an independent reviewer checked both paths. The allowed write produced the expected file contents. The protected write was refused before any observed write to the target, and the file stayed unchanged.</p>
+<p>That result applies to the specific file operation and setup we tested. It doesn’t establish protection for every OpenClaw tool or every way a file can be changed. And it wasn’t a test of active enforcement on the public beta.</p>
+<h2>Three questions to ask</h2>
+<ol>
+<li><strong>What did the policy decide?</strong> Was this request allowed or denied under the rules in scope?</li>
+<li><strong>What did the runtime do?</strong> Did it actually carry out or refuse the operation?</li>
+<li><strong>What changed at the destination?</strong> Did a separate check confirm the expected result, or confirm that the protected file stayed unchanged?</li>
+</ol>
+<p>A Shadow preview answers the first question. It does not count as proof that active enforcement stopped an action. Even a signed decision record doesn’t answer the third question by itself.</p>
+<h2>What you can try now</h2>
+<p>The public <a href="/observa/edge-basic">Observa Edge Basic beta</a> starts in accountless Shadow. You can preview policy decisions for covered OpenClaw requests locally. Active enforcement requires separate approval and local activation; installing the beta does not turn it on.</p>
+<p>If you’re evaluating a guardrail, ask to see one permitted action and one refused action in a test environment. Then ask how the team checked what changed. That’s the evidence I’d want before relying on it.</p>
+</div></div></section>
+</article>
+</main>
+<footer class="site-footer"><div class="wrap">
+<a class="brand" href="/" aria-label="McPherson AI home"><span class="brand-mark" aria-hidden="true">M</span>McPherson <strong>AI</strong></a>
+<p class="footer-copy">Observa by McPherson AI</p>
+<nav class="launch-footer" aria-label="Footer"><a href="/docs">Documentation</a><a href="/getting-started">Getting Started</a><a href="/evidence">Evidence &amp; Trust</a><a href="/observa/support">Support</a><a href="/about">About</a><a href="/contact">Contact</a><a href="/privacy">Privacy</a><a href="/terms">Terms</a></nav>
+<div class="footer-bottom"><span>© <span data-current-year>2026</span> McPherson AI LLC · San Diego, CA</span></div>
+</div>
+</footer>
+</body>
+</html>

@@ -18,6 +18,7 @@ const publicFiles = [
   "demos.html",
   "releases.html",
   "engineering-journal.html",
+  "engineering-journal/why-a-deny-decision-isnt-enough.html",
   "privacy.html",
   "terms.html",
 

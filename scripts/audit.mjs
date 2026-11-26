@@ -132,7 +132,16 @@ const basic = pages.get('observa/edge-basic.html');
 const basicJourney = match(getting, /(<section[^>]*aria-labelledby="edge-basic">[\s\S]*?<\/section>)/);
 check(Boolean(basicJourney) && !/<pre>|clawhub:|npm install|--api-url|--base-url/.test(basicJourney+basic), 'Edge Basic install command belongs in the verified release record');
 check(!/SHADOW ONLY|AUTHORITY NONE|ENFORCEMENT OFF/.test([...pages.values()].map(html=>match(html,/(<footer[\s\S]*?<\/footer>)/)).join('')), 'observer posture escaped into site-wide footer');
-check(!/\/engineering-journal\//.test(locations.join('\n')) && ![...pages.keys()].some(file=>file.startsWith('engineering-journal/')), 'unapproved journal article route in public build');
+const approvedJournalArticles = new Set(['/engineering-journal/why-a-deny-decision-isnt-enough']);
+for (const route of canonicalRoutes.filter(route => route.startsWith('/engineering-journal/'))) {
+  check(approvedJournalArticles.has(route), 'unapproved journal canonical: ' + route);
+}
+for (const file of pages.keys()) {
+  if (file.startsWith('engineering-journal/')) check([...approvedJournalArticles].some(route => fileForRoute(route) === file), 'unapproved journal article in public build: ' + file);
+}
+for (const route of approvedJournalArticles) {
+  check(canonicalRoutes.includes(route) && locations.includes('https://mcphersonai.com' + route) && pages.has(fileForRoute(route)) && links(pages.get('engineering-journal.html')).some(([href]) => href === route), 'approved journal article not fully linked: ' + route);
+}
 for(const text of ['qualification has no fee','paid subscription','per live client deployment','criteria','choose']) check(founding.toLowerCase().includes(text.toLowerCase()),'commercial condition missing: '+text);
 check(founding.includes('New Founding Pilot applications are temporarily paused while current candidates are reviewed.'), 'Founding pause missing');
 check(!/data-founding-application|Apply as a Founding Pilot|accepting a small number|start with the Founding Pilot Program/i.test(publicText), 'active founding invitation');
