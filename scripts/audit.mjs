@@ -122,11 +122,15 @@ for(const page of ['founding.html','how-it-works.html','observa.html','trust.htm
 }
 for (const file of ['index.html','observa.html','getting-started.html','observa/edge-basic.html','releases.html']) {
   const html=pages.get(file);
-  check(/customer release pending|pending final acceptance/i.test(html),file+': pending Edge Basic release status missing');
+  check(/Guard enrollment remains restricted/i.test(html),file+': missing Edge Basic Guard restriction');
 }
+const edgeRecord = match(pages.get('releases.html'), /(<section[^>]*aria-labelledby="edge-basic-release">[\s\S]*?<\/section>)/);
+check(edgeRecord.includes('openclaw plugins install clawhub:@mcphersonai/mcpherson-governance-openclaw@0.9.0-basic.beta.1') &&
+      edgeRecord.includes('Qualified platforms.') && edgeRecord.includes('d3b721ad276760f4c17003f0219433ff574eff8a051d1bed840ec73a4d78504d'),
+      'Edge Basic release record must pin the customer version, platform scope and inner kit digest');
 const basic = pages.get('observa/edge-basic.html');
 const basicJourney = match(getting, /(<section[^>]*aria-labelledby="edge-basic">[\s\S]*?<\/section>)/);
-check(Boolean(basicJourney) && !/<pre>|clawhub:|npm install|--api-url|--base-url/.test(basicJourney+basic), 'Edge Basic must withhold install commands and observer commands');
+check(Boolean(basicJourney) && !/<pre>|clawhub:|npm install|--api-url|--base-url/.test(basicJourney+basic), 'Edge Basic install command belongs in the verified release record');
 check(!/SHADOW ONLY|AUTHORITY NONE|ENFORCEMENT OFF/.test([...pages.values()].map(html=>match(html,/(<footer[\s\S]*?<\/footer>)/)).join('')), 'observer posture escaped into site-wide footer');
 check(!/\/engineering-journal\//.test(locations.join('\n')) && ![...pages.keys()].some(file=>file.startsWith('engineering-journal/')), 'unapproved journal article route in public build');
 for(const text of ['qualification has no fee','paid subscription','per live client deployment','criteria','choose']) check(founding.toLowerCase().includes(text.toLowerCase()),'commercial condition missing: '+text);
