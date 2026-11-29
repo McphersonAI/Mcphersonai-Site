@@ -77,9 +77,7 @@ existing routes.
 ## Coordinated release staging
 
 The stable product pages identify the approved November 29, 2026 packages and
-their qualified hosts, surfaces, sources and customer tests. Installation from
-the registry is conditional on publication. Keep the website on deployment hold
-until the founder authorizes the reviewed artifact. Historical enrollment and
+their qualified hosts, surfaces, sources and customer tests. The installation guide pins the published npm versions. Historical enrollment and
 licensing language applies to the edition identified in each record.
 
 Keep unapproved Engineering Journal drafts in private editorial storage and

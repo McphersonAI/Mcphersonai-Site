@@ -44,13 +44,13 @@
 </section>
 <section class="section" aria-labelledby="before-installation"><div class="wrap"><div class="section-head stacked">
 <h2 id="before-installation">Before installation</h2></div>
-<p>The coordinated packages are on publication hold. The version-pinned npm commands below apply after the corresponding package is published. For an authorized offline install, use the absolute path to the verified npm tarball in place of the package specifier, add <code>--offline</code>, and preinstall or cache the required peers.</p>
+<p>The commands below install the published npm versions. For an authorized offline install, use the absolute path to the verified npm tarball in place of the package specifier, add <code>--offline</code>, and preinstall or cache the required peers.</p>
 <p>Compare the supplied archive SHA-256 with your release receipt. Work as the owner of the selected installation, with its runtime prerequisites installed. Use a separate program prefix and retain your physical state directory, credentials and signing keys. <a href="/observa/compatibility">Check the qualified configuration.</a></p></div>
 </section>
 <section class="section" aria-labelledby="lite"><div class="wrap"><div class="section-head stacked">
 <h2 id="lite">Observa Lite</h2></div>
-<pre><code>npm install --global --ignore-scripts @mcpherson-ai/observa-lite@0.3.1</code></pre>
-<p>On an owner-controlled Mac, choose an absolute private home. For an inventory HTTPS source, use an authorized read-only credential and one sample record on the supported interface. The interactive authentication prompt collects the origin, method, source scope and principal.</p>
+<pre><code>npm install --global @mcpherson-ai/observa-lite@0.3.2</code></pre>
+<p>Use Node.js 24 and an owner-controlled npm prefix. Choose an absolute private Lite home. For an inventory HTTPS source, use an authorized read-only credential and one sample record on the supported interface. The interactive authentication prompt collects the origin, method, source scope and principal.</p>
 <pre><code>observa-lite auth &quot;$LITE_HOME&quot;
 observa-lite test &quot;$LITE_HOME&quot;
 observa-lite latest &quot;$LITE_HOME&quot;</code></pre>
@@ -65,7 +65,7 @@ observa-lite latest &quot;$LITE_HOME&quot;</code></pre>
 observa-edge setup --name tour --sample &quot;$HOME/edge-tour&quot; --select
 observa-edge status --profile tour
 observa-edge test --profile tour</code></pre>
-<p>The optional ClawHub locator uses its existing <code>@mcphersonai</code> identity. On availability, follow its accompanying instructions in a separate stock installer profile. Verify the exported npm archive against the installer digest before installation.</p></div>
+<p>Follow the <a href="https://clawhub.ai/mcphersonai/plugins/observa-edge-basic-openclaw">ClawHub locator instructions</a> in a separate stock installer profile. Its exported installer has SHA-256 <code>285c419aba3493aeb605dc0872678eb8a75d6bd3932dc42d672c9e39eb3b9ced</code>.</p></div>
 </section>
 <section class="section" aria-labelledby="n8n"><div class="wrap"><div class="section-head stacked">
 <h2 id="n8n">Observa Edge for n8n</h2></div>
