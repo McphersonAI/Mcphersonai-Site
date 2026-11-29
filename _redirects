@@ -68,3 +68,14 @@
 /assets/video/observa-private-beta-demo-poster.jpg /og-governance.png 301
 # The original thumbnail contained PNG bytes under a JPEG extension.
 /thumbnail.jpg /thumbnail.png 301
+
+/modular-governance/ /modular-governance 301
+/observa/edge/ /observa/edge 301
+/observa/openclaw/ /observa/openclaw 301
+/observa/n8n/ /observa/n8n 301
+/observa/claude/ /observa/claude 301
+/observa/lite/ /observa/lite 301
+/observa/compatibility/ /observa/compatibility 301
+/observa/install/ /observa/install 301
+/observa/customer-tests/ /observa/customer-tests 301
+/observa/licensing/ /observa/licensing 301

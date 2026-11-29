@@ -46,9 +46,14 @@ reduced motion. Failed or unavailable checks remain unresolved.
 | `/founding` | Paused Founding Pilot program and historic commitments |
 | `/how-it-works` | Ownership, written criteria and deployment scope |
 | `/observa` | Products and runtime paths |
-| `/observa/edge-basic` | Planned Edge Basic modes, route coverage and platform scope |
+| `/observa/edge-basic` | Historical Edge Basic beta modes, route coverage and platform scope |
+| `/modular-governance` | Independent modules, optional Local Governance Loop and bounded membership |
+| `/observa/edge`, `/observa/lite` | Product family and standalone verifier |
+| `/observa/openclaw`, `/observa/n8n`, `/observa/claude` | Versioned runtime scope |
+| `/observa/install`, `/observa/customer-tests` | Installation and customer tests |
+| `/observa/compatibility`, `/observa/licensing` | Qualified configurations and stable distribution terms |
 | `/demos` | Synthetic walkthrough and version-scoped observer materials |
-| `/releases` | Edge Basic release status and versioned observer release records |
+| `/releases` | Stable package status, historical beta and observer records |
 | `/engineering-journal` | Engineering Journal landing page |
 | `/evidence` | Release identities, benchmark standard and canonical limitations |
 | `/trust` | Factual data, authority, credential and operator-control boundaries |
@@ -64,18 +69,18 @@ reduced motion. Failed or unavailable checks remain unresolved.
 | `/terms` | Founding Beta responsibilities, software licenses and service scope |
 | `/qsr-systems` | QSR origin, outside primary navigation |
 
-Primary navigation covers Products, Getting Started, Documentation, Demos,
-Releases, Engineering Journal and Evidence & Trust. About and Contact are in
+Primary navigation covers Products, Modular Governance, Getting Started, Documentation,
+Releases and Evidence & Trust. About and Contact are in
 the shared footer. Workflow qualification and the Founding Pilot retain their
 existing routes.
 
-## Edge Basic staging
+## Coordinated release staging
 
-The Edge Basic pages describe the planned evaluation and route scope. Insert
-the final install commands, supported configuration, customer package ID,
-checksums and availability only after final M5 acceptance and approval of the
-public copy. Keep OpenClaw v0.7.4 and Local Node 0.1.9 commands and evidence
-attached to their versioned observer paths.
+The stable product pages identify the approved November 29, 2026 packages and
+their qualified hosts, surfaces, sources and customer tests. Installation from
+the registry is conditional on publication. Keep the website on deployment hold
+until the founder authorizes the reviewed artifact. Historical enrollment and
+licensing language applies to the edition identified in each record.
 
 Keep unapproved Engineering Journal drafts in private editorial storage and
 review them in a separate local preview outside `dist/`. After approval,

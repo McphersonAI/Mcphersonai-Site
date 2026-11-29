@@ -28,17 +28,17 @@
 <header class="site-header"><div class="wrap header-inner">
 <a class="brand" href="/" aria-label="McPherson AI home"><span class="brand-mark" aria-hidden="true">M</span>McPherson <strong>AI</strong></a>
 <button class="nav-toggle" type="button" data-nav-toggle aria-expanded="false" aria-controls="primary-nav">Menu</button>
-<nav id="primary-nav" class="site-nav" aria-label="Primary"><a href="/observa">Products</a><a href="/getting-started">Getting Started</a><a href="/docs">Documentation</a><a href="/demos">Demos</a><a href="/releases">Releases</a><a href="/engineering-journal">Engineering Journal</a><a href="/evidence">Evidence &amp; Trust</a></nav>
+<nav id="primary-nav" class="site-nav" aria-label="Primary"><a href="/observa">Products</a><a href="/modular-governance">Modular Governance</a><a href="/getting-started">Getting Started</a><a href="/docs">Documentation</a><a href="/releases">Releases</a><a href="/evidence">Evidence &amp; Trust</a></nav>
 </div>
 </header>
 <main id="main" tabindex="-1">
 <section class="hero"><div class="wrap"><div class="hero-copy"><div class="eyebrow">Privacy</div>
 <h1>How information moves through Observa.</h1>
-<p class="lead">This notice covers McPherson AI LLC’s website, inquiries and current Observa beta. Local software and Hosted handle different information. Review the scope before connecting a workflow.</p>
+<p class="lead">This notice covers McPherson AI LLC’s website, inquiries and versioned Observa beta. Local software and Hosted handle different information. Review the scope before connecting a workflow.</p>
 <p>Last updated: <time datetime="2026-10-09">October 9, 2026</time>.</p>
-</div></div></section>
+<p>Stable Basic runs locally without an account. Optional <a href="/modular-governance#membership">Edge and Lite membership</a> binds local identities to an enrolled source. The Hosted workspace procedures below apply to the legacy observers.</p></div></div></section>
 <section class="section mist" aria-labelledby="edge-basic-data"><div class="wrap">
-<div class="section-head stacked"><h2 id="edge-basic-data">Edge Basic local and application records</h2></div>
+<div class="section-head stacked"><h2 id="edge-basic-data">Historical beta · Edge Basic local and application records</h2></div>
 
 <p>The planned accountless Shadow path keeps its evidence local. A Guard request separately uses contact and installation metadata for email verification and review, plus agreement, decision and grant records. The local 72-verified-hour ordinary history applies to completed activity. Unresolved and replay-protection records can remain longer, and application and agreement records follow the applicable service terms.</p>
 <p><a href="/trust#edge-basic-trust">Read the local authority and retention boundaries</a>.</p>
@@ -56,7 +56,7 @@
 </div>
 <p>A Hosted access request includes your name, email and the fields shown for review by the CLI: optional organization and use case, runtime and package versions, platform and agent count where available. Hosted records verification, delivery and review status to process the request and prevent abuse.</p>
 <p>Account records include an email address, password hash, account status, organization/workspace membership, roles and acknowledgements of onboarding documents. Where MFA is used, the service handles enrollment and recovery records. Session records include identifiers, authentication state, timestamps and device or client hints.</p>
-<p>Pairing links an installation to its authorized workspace. Hosted handles single-use pairing codes, installation and deployment identifiers, credential identifiers, credential hashes, scope and revocation state. These records support authentication, access administration and evidence delivery.</p>
+<p>For legacy observer packages, Hosted pairing links an installation to its authorized workspace. Hosted handles single-use pairing codes, installation and deployment identifiers, credential identifiers, credential hashes, scope and revocation state. These records support authentication, access administration and evidence delivery.</p>
 </div>
 </section>
 <section class="section" aria-labelledby="runtime-data"><div class="wrap read-col"><div class="section-head stacked">
@@ -83,7 +83,7 @@
 <section class="section" aria-labelledby="credentials-cookies"><div class="wrap read-col"><div class="section-head stacked">
 <h2 id="credentials-cookies">Credentials and necessary cookies.</h2>
 </div>
-<p>Pairing credentials are used to authenticate to Hosted and are stored in owner-restricted local files. Hosted stores credential hashes and identity/lifecycle records. Passwords are stored as hashes; enrolled TOTP secrets are encrypted by the control-plane persistence layer. These specific controls are not a claim that every record, backup or local file is encrypted at rest.</p>
+<p>Legacy observer pairing credentials are used to authenticate to Hosted and are stored in owner-restricted local files. Hosted stores credential hashes and identity/lifecycle records. Passwords are stored as hashes; enrolled TOTP secrets are encrypted by the control-plane persistence layer. These specific controls are not a claim that every record, backup or local file is encrypted at rest.</p>
 <p>The static website’s own code does not use cookies. The separate Hosted dashboard uses cookies for sign-in, request protection and account recovery, and stores session state and interface preferences. Signing out or clearing cookies affects browser access; it does not delete account or evidence records. Blocking these cookies can prevent Hosted sign-in.</p>
 <p>Protect your accounts, host and credential files. Do not email passwords, recovery codes, pairing codes or deployment credentials.</p>
 </div>

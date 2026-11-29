@@ -112,25 +112,50 @@ const endpointRedacted = publicText.replace(/https:\/\/governance-plane-observa\
 check(!/[a-z0-9.-]+\.ts\.net/i.test(endpointRedacted),'unapproved network host in public output');
 for(const forbidden of ['.git','project-docs','node_modules','scripts','.env','package.json']) check(!files.some(f=>relative(root,f).split('/').includes(forbidden)),'internal file in dist: '+forbidden);
 const home=pages.get('index.html'), evidence=pages.get('evidence.html'), founding=pages.get('founding.html'), getting=pages.get('getting-started.html');
-for(const text of ['Observa for AI agent governance','/observa/edge-basic','AUTHORIZED != COMPLETED != VERIFIED']) check(home.includes(text),'home copy boundary: '+text);
+for(const text of ['Modular Governance','Observa Edge','Observa Lite','AUTHORIZED != COMPLETED != VERIFIED']) check(home.includes(text),'home copy boundary: '+text);
 check(!/\bp(?:50|95|99)\b|\d+\s*ms\b/.test(home),'benchmark metrics on homepage');
 for(const id of ['methodology','releases','identities','limitations']) check(evidence.includes('id="'+id+'"'),'Evidence missing '+id);
 for(const text of ['Standard v0.1','SELF-RUN','CONTROLLED SYNTHETIC','FIXTURE CONFORMANCE','PASS, HOLD or FAIL','timer','excluded','non','SHA-256']) check(evidence.includes(text),'Evidence methodology missing '+text);
 check(!/id="(?:runtime-overhead|durability|data-boundary|governance-correctness|verification-conformance|non-interference|scale-load)"/.test(evidence),'empty result family on Evidence');
-for(const page of ['founding.html','how-it-works.html','observa.html','trust.html','getting-started.html','docs.html']) {
-  const html=pages.get(page); for(const posture of ['OBSERVER PACKAGES: SHADOW ONLY','AUTHORITY NONE','ENFORCEMENT OFF']) check(html.includes(posture),page+': missing '+posture);
+// The standalone observer record and beta release retain their historical scope.
+const historicalRecord = pages.get('releases.html');
+check(historicalRecord.includes('0.7.4') && historicalRecord.includes('0.1.9'), 'historical release identities');
+for (const posture of ['OBSERVER PACKAGES: SHADOW ONLY', 'AUTHORITY NONE', 'ENFORCEMENT OFF']) {
+  check(getting.includes(posture), 'legacy observer guidance: ' + posture);
 }
-for (const file of ['index.html','observa.html','getting-started.html','observa/edge-basic.html','releases.html']) {
-  const html=pages.get(file);
-  check(/Guard enrollment remains restricted/i.test(html),file+': missing Edge Basic Guard restriction');
+const beta = pages.get('observa/edge-basic.html');
+check(/Guard enrollment remains restricted/i.test(beta), 'historical beta Guard enrollment');
+
+const stablePackages = [
+  ['openclaw', '@mcpherson-ai/observa-edge-basic-openclaw', '1.2.0'],
+  ['n8n', '@mcpherson-ai/observa-edge-n8n', '1.3.0'],
+  ['claude', '@mcpherson-ai/observa-edge-basic-claude', '0.2.1'],
+  ['lite', '@mcpherson-ai/observa-lite', '0.3.1']
+];
+const installGuide = pages.get('observa/install.html') || '';
+for (const [slug, packageName, version] of stablePackages) {
+  const page = pages.get(`observa/${slug}.html`) || '';
+  const visible = page.replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi, '');
+  check(visible.includes(packageName) && visible.includes(version), slug + ': approved package and version');
+  check(installGuide.includes(packageName + '@' + version), slug + ': pinned installation specifier');
+  const structured = [...page.matchAll(/<script\b[^>]*type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/gi)];
+  const nodes = structured.flatMap(([, json]) => {
+    try {
+      const value = JSON.parse(json);
+      return value['@graph'] || [value].flat();
+    } catch {
+      errors.push(slug + ': invalid JSON-LD');
+      return [];
+    }
+  });
+  check(nodes.some(node => ['SoftwareApplication', 'Product'].includes(node['@type']) &&
+    node.name && node.identifier === packageName && node.url === 'https://mcphersonai.com/observa/' + slug &&
+    (node.softwareVersion || node.version) === version), slug + ': structured product identity');
 }
 const edgeRecord = match(pages.get('releases.html'), /(<section[^>]*aria-labelledby="edge-basic-release">[\s\S]*?<\/section>)/);
 check(edgeRecord.includes('openclaw plugins install clawhub:@mcphersonai/mcpherson-governance-openclaw@0.9.0-basic.beta.1') &&
       edgeRecord.includes('Qualified platforms.') && edgeRecord.includes('d3b721ad276760f4c17003f0219433ff574eff8a051d1bed840ec73a4d78504d'),
       'Edge Basic release record must pin the customer version, platform scope and inner kit digest');
-const basic = pages.get('observa/edge-basic.html');
-const basicJourney = match(getting, /(<section[^>]*aria-labelledby="edge-basic">[\s\S]*?<\/section>)/);
-check(Boolean(basicJourney) && !/<pre>|clawhub:|npm install|--api-url|--base-url/.test(basicJourney+basic), 'Edge Basic install command belongs in the verified release record');
 check(!/SHADOW ONLY|AUTHORITY NONE|ENFORCEMENT OFF/.test([...pages.values()].map(html=>match(html,/(<footer[\s\S]*?<\/footer>)/)).join('')), 'observer posture escaped into site-wide footer');
 const approvedJournalArticles = new Set(['/engineering-journal/why-a-deny-decision-isnt-enough']);
 for (const route of canonicalRoutes.filter(route => route.startsWith('/engineering-journal/'))) {

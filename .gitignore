@@ -17,3 +17,6 @@ Thumbs.db
 # Never commit environment/secret files
 .env
 .env.*
+
+# Private release review, source references and local preview evidence
+/.release-review/
