@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Observa Edge for Claude | McPherson AI</title>
+<meta name="description" content="Govern the invoice tool your application exposes through the Claude Messages SDK or Agent SDK.">
+<link rel="canonical" href="https://mcphersonai.com/observa/claude">
+<link rel="icon" href="/favicon.ico" type="image/x-icon">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/styles.css">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="McPherson AI">
+<meta property="og:title" content="Observa Edge for Claude | McPherson AI">
+<meta property="og:description" content="Govern the invoice tool your application exposes through the Claude Messages SDK or Agent SDK.">
+<meta property="og:url" content="https://mcphersonai.com/observa/claude">
+<meta property="og:image" content="https://mcphersonai.com/og-governance.png">
+<meta property="og:image:alt" content="McPherson AI — Observa Modular Governance">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Observa Edge for Claude | McPherson AI">
+<meta name="twitter:description" content="Govern the invoice tool your application exposes through the Claude Messages SDK or Agent SDK.">
+<meta name="twitter:image" content="https://mcphersonai.com/og-governance.png">
+<script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "Observa Edge for Claude",
+  "description": "Govern the invoice tool your application exposes through the Claude Messages SDK or Agent SDK.",
+  "url": "https://mcphersonai.com/observa/claude",
+  "softwareVersion": "0.2.1",
+  "identifier": "@mcpherson-ai/observa-edge-basic-claude",
+  "applicationCategory": "DeveloperApplication",
+  "operatingSystem": "macOS ARM64",
+  "license": "https://mcphersonai.com/observa/licensing",
+  "publisher": {
+    "@type": "Organization",
+    "name": "McPherson AI LLC"
+  }
+}</script>
+<script defer src="/site.js"></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap header-inner">
+<a class="brand" href="/" aria-label="McPherson AI home"><span class="brand-mark" aria-hidden="true">M</span>McPherson <strong>AI</strong></a>
+<button class="nav-toggle" type="button" data-nav-toggle aria-expanded="false" aria-controls="primary-nav">Menu</button>
+<nav id="primary-nav" class="site-nav" aria-label="Primary"><a href="/observa" aria-current="true">Products</a><a href="/modular-governance">Modular Governance</a><a href="/getting-started">Getting Started</a><a href="/docs">Documentation</a><a href="/releases">Releases</a><a href="/evidence">Evidence &amp; Trust</a></nav>
+</div>
+</header>
+<main id="main" tabindex="-1">
+<section class="hero"><div class="wrap"><div class="hero-copy">
+<p class="eyebrow">Observa Basic · 0.2.1</p><h1>Observa Edge for Claude</h1>
+<p class="lead">Govern the invoice tool your application exposes through the Claude Messages SDK or Agent SDK.</p><div class="cta-row"><a class="btn primary" href="/observa/install">Installation guide</a><a href="/observa/customer-tests">Customer tests</a></div></div></div>
+</section>
+<section class="section" aria-labelledby="package-and-platform"><div class="wrap"><div class="section-head stacked">
+<h2 id="package-and-platform">Package and platform</h2></div>
+<p><code>@mcpherson-ai/observa-edge-basic-claude@0.2.1</code></p>
+<p>macOS ARM64. <a href="/observa/compatibility">See exact runtimes and pairing coverage.</a></p></div>
+</section>
+<section class="section" aria-labelledby="an-application-owned-tool"><div class="wrap"><div class="section-head stacked">
+<h2 id="an-application-owned-tool">An application-owned tool</h2></div>
+<p>Bind <code>set_record_reviewed({record})</code> in the application that owns the conversation or Agent session. Messages SDK 1.14.0 dispatches the bound client tool. Agent SDK 0.3.332 exposes the corresponding session tool with its native darwin-arm64 companion and zod 4.6.7. Both use Node 24.18.0.</p>
+<p>The fixed two-row SQLite schema contains an ordinary and a protected invoice. In Guard the ordinary action can set the row to REVIEWED at the admitted next revision. The protected action is refused. Standalone Claude Code, arbitrary tools, remote MCP and direct writes by other applications are outside qualification.</p></div>
+</section>
+<section class="section" aria-labelledby="observe-either-sdk-surface"><div class="wrap"><div class="section-head stacked">
+<h2 id="observe-either-sdk-surface">Observe either SDK surface</h2></div>
+<p>For <code>invoice-status/1</code>, each Lite member selects its own row in the application’s bound physical database. Use a separate Lite home for the protected row and take a pre-action snapshot when witnessing a refusal. Both SDK surfaces have independently reviewed Guard completion and refusal fixtures.</p></div>
+</section>
+<section class="section" aria-labelledby="move-an-existing-application"><div class="wrap"><div class="section-head stacked">
+<h2 id="move-an-existing-application">Move an existing application</h2></div>
+<p>The stable package uses the <code>@mcpherson-ai</code> scope. Migrate the application dependencies and both surface imports together while preserving its physical owner profile and signing identity. <a href="/observa/install#claude">Follow the scoped upgrade instructions.</a></p></div>
+</section>
+</main>
+<footer class="site-footer"><div class="wrap">
+<a class="brand" href="/" aria-label="McPherson AI home"><span class="brand-mark" aria-hidden="true">M</span>McPherson <strong>AI</strong></a>
+<p class="footer-copy">Observa by McPherson AI</p>
+<nav class="launch-footer" aria-label="Footer"><a href="/docs">Documentation</a><a href="/getting-started">Getting Started</a><a href="/evidence">Evidence &amp; Trust</a><a href="/observa/support">Support</a><a href="/about">About</a><a href="/contact">Contact</a><a href="/privacy">Privacy</a><a href="/terms">Terms</a></nav>
+<div class="footer-bottom"><span>© <span data-current-year>2026</span> McPherson AI LLC · San Diego, CA</span></div>
+</div>
+</footer>
+</body>
+</html>

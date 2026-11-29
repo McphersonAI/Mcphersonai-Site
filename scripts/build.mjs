@@ -7,45 +7,10 @@ const projectRoot = join(dirname(fileURLToPath(import.meta.url)), "..");
 const outputRoot = join(projectRoot, "dist");
 
 const publicFiles = [
-  "index.html",
-  "founding.html",
-  "how-it-works.html",
-  "evidence.html",
-  "trust.html",
-  "about.html",
-  "getting-started.html",
-  "docs.html",
-  "demos.html",
-  "releases.html",
-  "engineering-journal.html",
-  "engineering-journal/why-a-deny-decision-isnt-enough.html",
-  "privacy.html",
-  "terms.html",
-
-  "governance.html",
-  "private-beta.html",
-  "observa.html",
-  "observa/edge-basic.html",
-  "observa/getting-started.html",
-  "observa/cli.html",
-  "observa/pairing.html",
-  "observa/troubleshooting.html",
-  "observa/safety.html",
-  "observa/support.html",
-  "qsr-systems.html",
-  "services.html",
-  "proof.html",
-  "contact.html",
+  ...canonicalRoutes.map(fileForRoute),
+  ...historicalRoutes.map(fileForRoute),
+  ...legacyRoutes.map(([source]) => fileForRoute(source)),
   "404.html",
-  "what-we-build.html",
-  "resources.html",
-  "white-paper.html",
-  "when-the-agent-acts.html",
-  "when-agent-acts.html",
-  "regulated-crm-proof.html",
-  "observa-audit-mode-schema-v0.1.html",
-  "pilot.html",
-  "walkthrough.html",
   "styles.css",
   "release-status.js",
   "site.js",
@@ -87,7 +52,7 @@ function enrichMetadata(html, fileName) {
   if (/<meta\s+name=["']robots["'][^>]*noindex/i.test(html)) return html;
 
   const title = matchContent(html, /<title>([\s\S]*?)<\/title>/i).replace(/<[^>]+>/g, "");
-  const description = matchContent(html, /<meta\s+name=["']description["']\s+content=["']([^"']*)["']/i);
+  const description = matchContent(html, /<meta\s+name="description"\s+content="([^"]*)"/i);
   const route = routeByFile[fileName];
   const canonical = `https://mcphersonai.com${route}`;
   const tags = [];
@@ -112,7 +77,7 @@ function enrichMetadata(html, fileName) {
   }
   if (!/<meta\s+property=["']og:image["']/i.test(html)) {
     tags.push('<meta property="og:image" content="https://mcphersonai.com/og-governance.png">');
-    tags.push('<meta property="og:image:alt" content="McPherson AI governance evidence flow for action-taking AI agents">');
+    tags.push('<meta property="og:image:alt" content="McPherson AI Modular Governance">');
   }
   if (!/<meta\s+name=["']twitter:card["']/i.test(html)) {
     tags.push('<meta name="twitter:card" content="summary_large_image">');

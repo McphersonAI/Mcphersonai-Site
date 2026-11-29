@@ -4,7 +4,9 @@ export const canonicalRoutes = [
   '/getting-started', '/docs', '/contact', '/privacy', '/terms', '/observa/cli',
   '/observa/pairing', '/observa/troubleshooting', '/observa/support', '/qsr-systems',
   '/observa/edge-basic', '/demos', '/releases', '/engineering-journal',
-  '/engineering-journal/why-a-deny-decision-isnt-enough'
+  '/engineering-journal/why-a-deny-decision-isnt-enough', '/modular-governance',
+  '/observa/edge', '/observa/openclaw', '/observa/n8n', '/observa/claude', '/observa/lite',
+  '/observa/compatibility', '/observa/install', '/observa/customer-tests', '/observa/licensing'
 ];
 export const historicalRoutes = ['/white-paper', '/when-the-agent-acts', '/observa-audit-mode-schema-v0.1'];
 export const legacyRoutes = [
@@ -15,8 +17,8 @@ export const legacyRoutes = [
   ['/observa/getting-started', '/getting-started'], ['/observa/safety', '/trust']
 ];
 export const primaryLinks = [
-  ['/observa', 'Products'], ['/getting-started', 'Getting Started'], ['/docs', 'Documentation'],
-  ['/demos', 'Demos'], ['/releases', 'Releases'], ['/engineering-journal', 'Engineering Journal'],
+  ['/observa', 'Products'], ['/modular-governance', 'Modular Governance'],
+  ['/getting-started', 'Getting Started'], ['/docs', 'Documentation'], ['/releases', 'Releases'],
   ['/evidence', 'Evidence & Trust']
 ];
 export const footerLinks = [

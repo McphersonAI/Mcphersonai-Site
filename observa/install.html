@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Installation guide | McPherson AI</title>
+<meta name="description" content="Choose one module for your host. Edge and Lite each have a standalone setup and test.">
+<link rel="canonical" href="https://mcphersonai.com/observa/install">
+<link rel="icon" href="/favicon.ico" type="image/x-icon">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/styles.css">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="McPherson AI">
+<meta property="og:title" content="Installation guide | McPherson AI">
+<meta property="og:description" content="Choose one module for your host. Edge and Lite each have a standalone setup and test.">
+<meta property="og:url" content="https://mcphersonai.com/observa/install">
+<meta property="og:image" content="https://mcphersonai.com/og-governance.png">
+<meta property="og:image:alt" content="McPherson AI — Observa Modular Governance">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Installation guide | McPherson AI">
+<meta name="twitter:description" content="Choose one module for your host. Edge and Lite each have a standalone setup and test.">
+<meta name="twitter:image" content="https://mcphersonai.com/og-governance.png">
+<script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  "name": "Installation guide",
+  "description": "Choose one module for your host. Edge and Lite each have a standalone setup and test.",
+  "url": "https://mcphersonai.com/observa/install"
+}</script>
+<script defer src="/site.js"></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap header-inner">
+<a class="brand" href="/" aria-label="McPherson AI home"><span class="brand-mark" aria-hidden="true">M</span>McPherson <strong>AI</strong></a>
+<button class="nav-toggle" type="button" data-nav-toggle aria-expanded="false" aria-controls="primary-nav">Menu</button>
+<nav id="primary-nav" class="site-nav" aria-label="Primary"><a href="/observa">Products</a><a href="/modular-governance">Modular Governance</a><a href="/getting-started" aria-current="true">Getting Started</a><a href="/docs">Documentation</a><a href="/releases">Releases</a><a href="/evidence">Evidence &amp; Trust</a></nav>
+</div>
+</header>
+<main id="main" tabindex="-1">
+<section class="hero"><div class="wrap"><div class="hero-copy">
+<p class="eyebrow">Observa documentation</p><h1>Installation guide</h1>
+<p class="lead">Choose one module for your host. Edge and Lite each have a standalone setup and test.</p><div class="cta-row"><a class="btn primary" href="/observa/compatibility">Check compatibility</a><a href="/observa/customer-tests">Run customer tests</a></div></div></div>
+</section>
+<section class="section" aria-labelledby="before-installation"><div class="wrap"><div class="section-head stacked">
+<h2 id="before-installation">Before installation</h2></div>
+<p>The commands below install the published npm versions. For an authorized offline install, use the absolute path to the verified npm tarball in place of the package specifier, add <code>--offline</code>, and preinstall or cache the required peers.</p>
+<p>Compare the supplied archive SHA-256 with your release receipt. Work as the owner of the selected installation, with its runtime prerequisites installed. Use a separate program prefix and retain your physical state directory, credentials and signing keys. <a href="/observa/compatibility">Check the qualified configuration.</a></p></div>
+</section>
+<section class="section" aria-labelledby="lite"><div class="wrap"><div class="section-head stacked">
+<h2 id="lite">Observa Lite</h2></div>
+<pre><code>npm install --global @mcpherson-ai/observa-lite@0.3.2</code></pre>
+<p>Use Node.js 24 and an owner-controlled npm prefix. Choose an absolute private Lite home. For an inventory HTTPS source, use an authorized read-only credential and one sample record on the supported interface. The interactive authentication prompt collects the origin, method, source scope and principal.</p>
+<pre><code>observa-lite auth &quot;$LITE_HOME&quot;
+observa-lite test &quot;$LITE_HOME&quot;
+observa-lite latest &quot;$LITE_HOME&quot;</code></pre>
+<p>For direct installation, verify the pinned Python installer and matching archive against their supplied SHA256SUMS, then run <code>python3 installer.py install "$PREFIX"</code>. Use the installed executable with the same home.</p></div>
+</section>
+<section class="section" aria-labelledby="openclaw"><div class="wrap"><div class="section-head stacked">
+<h2 id="openclaw">Observa Edge for OpenClaw</h2></div>
+<pre><code>npm install --global --ignore-scripts @mcpherson-ai/observa-edge-basic-openclaw@1.2.0</code></pre>
+<p>Put the qualified stock OpenClaw and official Node launchers on PATH. Use a dedicated profile, local owner access and a loopback model. Start the sample in a new, owner-controlled directory. Keep that terminal open and use a second terminal for setup and test.</p>
+<pre><code>observa-edge sample &quot;$HOME/edge-tour&quot;
+# In the second terminal
+observa-edge setup --name tour --sample &quot;$HOME/edge-tour&quot; --select
+observa-edge status --profile tour
+observa-edge test --profile tour</code></pre>
+<p>Follow the <a href="https://clawhub.ai/mcphersonai/plugins/observa-edge-basic-openclaw">ClawHub locator instructions</a> in a separate stock installer profile. Its exported installer has SHA-256 <code>285c419aba3493aeb605dc0872678eb8a75d6bd3932dc42d672c9e39eb3b9ced</code>.</p></div>
+</section>
+<section class="section" aria-labelledby="n8n"><div class="wrap"><div class="section-head stacked">
+<h2 id="n8n">Observa Edge for n8n</h2></div>
+<pre><code>npm install --global --ignore-scripts @mcpherson-ai/observa-edge-n8n@1.3.0</code></pre>
+<p>Use the n8n service owner. Stop the service, set CUSTOM to its active custom-node directory and OBSERVA_EDGE_HOME to the absolute owner state path. Install the extension and add the profile variable printed by env to the existing service environment before restarting.</p>
+<pre><code>observa-edge-n8n verify
+observa-edge-n8n install &quot;$CUSTOM&quot;
+observa-edge-n8n env</code></pre>
+<p>In the editor, connect one Webhook v2 POST trigger to a terminal Observa Review Invoice node. Set the response to the last node and the Record expression to <code>{{ $json.body.record }}</code>. Save, export and publish that workflow. Use the fixed invoice schema from the shipped core guide and a private existing SQLite database. The owner-selected invoice must begin at NEW, revision 0.</p>
+<pre><code>observa-edge-n8n discover ./review-workflow.json
+observa-edge-n8n bind ./review-workflow.json &quot;$INVOICE_DB&quot; &quot;$INVOICE_ID&quot;
+observa-edge-n8n shadow
+observa-edge-n8n test</code></pre>
+<p>For direct delivery, verify and extract <code>observa-edge-n8n-1.3.0.tgz</code>, then use its <code>observa-edge-n8n</code> launcher.</p></div>
+</section>
+<section class="section" aria-labelledby="claude"><div class="wrap"><div class="section-head stacked">
+<h2 id="claude">Observa Edge for Claude</h2></div>
+<p>Work in the Claude application directory. For an upgrade from <code>@mcphersonai/observa-edge-basic-claude</code>, stop the application first. Save its manifest and lockfile, record its profile identity and remove that old dependency. Keep the same physical owner profile, source, ledger and signing keys.</p>
+<pre><code>npm install --save-exact --ignore-scripts @mcpherson-ai/observa-edge-basic-claude@0.2.1 @anthropic-ai/sdk@1.14.0
+# For Agent, also install its peers with optional native dependencies enabled
+npm install --save-exact @anthropic-ai/claude-agent-sdk@0.3.332 zod@4.6.7</code></pre>
+<p>Update application imports to <code>@mcpherson-ai/observa-edge-basic-claude/messages</code> or <code>@mcpherson-ai/observa-edge-basic-claude/agent</code>. Use the application-local executable. For a fresh sample, select the installed surface. For an existing profile, use <code>setup --profile DIR</code> to register its verified identity.</p>
+<pre><code>node_modules/.bin/observa-claude setup --name demo --surface messages --sample
+node_modules/.bin/observa-claude test --name demo</code></pre></div>
+</section>
+<section class="section" aria-labelledby="rollback-and-recovery"><div class="wrap"><div class="section-head stacked">
+<h2 id="rollback-and-recovery">Rollback and recovery</h2></div>
+<p>Stop dispatch first. Settle pending work or retain it under its original owner. Record the identity, signed head and checkpoint. Preserve state directories and keys, then restore the previous executable or verified archive. For direct Lite, use <code>python3 installer.py rollback "$PREFIX"</code>. For Claude restore the saved application dependencies, imports and lockfile together. For n8n and OpenClaw select the previous control executable against the original stopped owner profile. Verify identity, signed head, membership and target before resuming in Shadow. Guard requires fresh local approval.</p></div>
+</section>
+</main>
+<footer class="site-footer"><div class="wrap">
+<a class="brand" href="/" aria-label="McPherson AI home"><span class="brand-mark" aria-hidden="true">M</span>McPherson <strong>AI</strong></a>
+<p class="footer-copy">Observa by McPherson AI</p>
+<nav class="launch-footer" aria-label="Footer"><a href="/docs">Documentation</a><a href="/getting-started">Getting Started</a><a href="/evidence">Evidence &amp; Trust</a><a href="/observa/support">Support</a><a href="/about">About</a><a href="/contact">Contact</a><a href="/privacy">Privacy</a><a href="/terms">Terms</a></nav>
+<div class="footer-bottom"><span>© <span data-current-year>2026</span> McPherson AI LLC · San Diego, CA</span></div>
+</div>
+</footer>
+</body>
+</html>

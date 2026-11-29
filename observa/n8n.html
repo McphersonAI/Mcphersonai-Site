@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Observa Edge for n8n | McPherson AI</title>
+<meta name="description" content="Govern one invoice review in a published n8n workflow on an existing regular main process.">
+<link rel="canonical" href="https://mcphersonai.com/observa/n8n">
+<link rel="icon" href="/favicon.ico" type="image/x-icon">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/styles.css">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="McPherson AI">
+<meta property="og:title" content="Observa Edge for n8n | McPherson AI">
+<meta property="og:description" content="Govern one invoice review in a published n8n workflow on an existing regular main process.">
+<meta property="og:url" content="https://mcphersonai.com/observa/n8n">
+<meta property="og:image" content="https://mcphersonai.com/og-governance.png">
+<meta property="og:image:alt" content="McPherson AI — Observa Modular Governance">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Observa Edge for n8n | McPherson AI">
+<meta name="twitter:description" content="Govern one invoice review in a published n8n workflow on an existing regular main process.">
+<meta name="twitter:image" content="https://mcphersonai.com/og-governance.png">
+<script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "Observa Edge for n8n",
+  "description": "Govern one invoice review in a published n8n workflow on an existing regular main process.",
+  "url": "https://mcphersonai.com/observa/n8n",
+  "softwareVersion": "1.3.0",
+  "identifier": "@mcpherson-ai/observa-edge-n8n",
+  "applicationCategory": "DeveloperApplication",
+  "operatingSystem": "macOS ARM64 or Debian 12 ARM64",
+  "license": "https://mcphersonai.com/observa/licensing",
+  "publisher": {
+    "@type": "Organization",
+    "name": "McPherson AI LLC"
+  }
+}</script>
+<script defer src="/site.js"></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap header-inner">
+<a class="brand" href="/" aria-label="McPherson AI home"><span class="brand-mark" aria-hidden="true">M</span>McPherson <strong>AI</strong></a>
+<button class="nav-toggle" type="button" data-nav-toggle aria-expanded="false" aria-controls="primary-nav">Menu</button>
+<nav id="primary-nav" class="site-nav" aria-label="Primary"><a href="/observa" aria-current="true">Products</a><a href="/modular-governance">Modular Governance</a><a href="/getting-started">Getting Started</a><a href="/docs">Documentation</a><a href="/releases">Releases</a><a href="/evidence">Evidence &amp; Trust</a></nav>
+</div>
+</header>
+<main id="main" tabindex="-1">
+<section class="hero"><div class="wrap"><div class="hero-copy">
+<p class="eyebrow">Observa Basic · 1.3.0</p><h1>Observa Edge for n8n</h1>
+<p class="lead">Govern one invoice review in a published n8n workflow on an existing regular main process.</p><div class="cta-row"><a class="btn primary" href="/observa/install">Installation guide</a><a href="/observa/customer-tests">Customer tests</a></div></div></div>
+</section>
+<section class="section" aria-labelledby="package-and-platform"><div class="wrap"><div class="section-head stacked">
+<h2 id="package-and-platform">Package and platform</h2></div>
+<p><code>@mcpherson-ai/observa-edge-n8n@1.3.0</code></p>
+<p>macOS ARM64 or Debian 12 ARM64. <a href="/observa/compatibility">See exact runtimes and pairing coverage.</a></p></div>
+</section>
+<section class="section" aria-labelledby="a-governed-invoice-review"><div class="wrap"><div class="section-head stacked">
+<h2 id="a-governed-invoice-review">A governed invoice review</h2></div>
+<p>In stock n8n 2.45.7 regular mode, a published Webhook POST connects to one terminal Observa Review Invoice node. The service owner binds that workflow, node, physical SQLite database and one invoice ID. On the admitted route Guard changes the selected row from NEW at revision 0 to REVIEWED at revision 1. A protected request is refused before the update.</p>
+<p>Qualification covers a single main process, one item and the fixed invoice schema. Queue workers, other workflow nodes, manual executions and arbitrary SQL are outside this boundary.</p></div>
+</section>
+<section class="section" aria-labelledby="verify-the-selected-row-with-lite"><div class="wrap"><div class="section-head stacked">
+<h2 id="verify-the-selected-row-with-lite">Verify the selected row with Lite</h2></div>
+<p>Pair a separate Lite home with the same physical database and a specific invoice row using <code>invoice-status/1</code>. Lite reads the row independently. A signed comparison records the observed status and revision. A refusal witness also requires a fresh pre-action snapshot.</p></div>
+</section>
+<section class="section" aria-labelledby="observa-local-node-0-1-9"><div class="wrap"><div class="section-head stacked">
+<h2 id="observa-local-node-0-1-9">Observa Local Node 0.1.9</h2></div>
+<p><code>@mcpherson-ai/observa-local-node</code> observes and verifies runtime activity in its supported Linux n8n configurations. Its published README describes Shadow-only operation with authority NONE and enforcement OFF. Installation uses a signed manifest. The Edge package above has a separate identity and its own action boundary.</p>
+<p><a href="/evidence#candidate-record">Historical Local Node qualification</a> · <a href="https://registry.npmjs.org/@mcpherson-ai/observa-local-node/0.1.9">Published Local Node metadata</a></p></div>
+</section>
+</main>
+<footer class="site-footer"><div class="wrap">
+<a class="brand" href="/" aria-label="McPherson AI home"><span class="brand-mark" aria-hidden="true">M</span>McPherson <strong>AI</strong></a>
+<p class="footer-copy">Observa by McPherson AI</p>
+<nav class="launch-footer" aria-label="Footer"><a href="/docs">Documentation</a><a href="/getting-started">Getting Started</a><a href="/evidence">Evidence &amp; Trust</a><a href="/observa/support">Support</a><a href="/about">About</a><a href="/contact">Contact</a><a href="/privacy">Privacy</a><a href="/terms">Terms</a></nav>
+<div class="footer-bottom"><span>© <span data-current-year>2026</span> McPherson AI LLC · San Diego, CA</span></div>
+</div>
+</footer>
+</body>
+</html>

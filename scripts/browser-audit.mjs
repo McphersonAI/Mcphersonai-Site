@@ -62,14 +62,31 @@ try{
    check(JSON.stringify(state.footer)===JSON.stringify(footerLinks),'rendered footer');
    check(!state.emptyLinks&&!state.brokenImages&&!state.controls&&!state.badCtas&&!state.horizontal,`${width}px labels/images/CTA layout ${JSON.stringify(state)}`);
    const contrast = await evaluate(`(()=>{
-     const rgb=s=>(s.match(/[\\d.]+/g)||[]).map(Number);
+     const ctx=document.createElement('canvas').getContext('2d',{willReadFrequently:true});
+     const cache=new Map();
+     function rgba(value){
+       if(!cache.has(value)){
+         ctx.clearRect(0,0,1,1);ctx.fillStyle=value;ctx.fillRect(0,0,1,1);
+         cache.set(value,[...ctx.getImageData(0,0,1,1).data]);
+       }
+       return cache.get(value);
+     }
+     function over(color,background){
+       const alpha=color[3]/255;
+       return background.map((value,i)=>alpha*color[i]+(1-alpha)*value);
+     }
      const luminance=c=>c.slice(0,3).map(v=>{v/=255;return v<=.04045?v/12.92:((v+.055)/1.055)**2.4}).reduce((a,v,i)=>a+v*[.2126,.7152,.0722][i],0);
      const failures=[];
      for(const el of document.querySelectorAll('p,h1,h2,h3,a,label,legend,figcaption,dt,dd,button,li')){
        if(!el.getClientRects().length||!el.textContent.trim()||getComputedStyle(el).visibility==='hidden')continue;
-       const style=getComputedStyle(el); let bg=[255,255,255];
-       for(let node=el;node;node=node.parentElement){const c=rgb(getComputedStyle(node).backgroundColor);if(c.length===3||c[3]===1){bg=c;break;}}
-       const fg=rgb(style.color),f=luminance(fg),b=luminance(bg),ratio=(Math.max(f,b)+.05)/(Math.min(f,b)+.05);
+       const style=getComputedStyle(el), layers=[];
+       for(let node=el;node;node=node.parentElement){
+         const color=rgba(getComputedStyle(node).backgroundColor);
+         if(color[3])layers.push(color);
+         if(color[3]===255)break;
+       }
+       const bg=layers.reverse().reduce((base,color)=>over(color,base),[255,255,255]);
+       const fg=over(rgba(style.color),bg),f=luminance(fg),b=luminance(bg),ratio=(Math.max(f,b)+.05)/(Math.min(f,b)+.05);
        const large=parseFloat(style.fontSize)>=24||(parseFloat(style.fontSize)>=18.66&&parseInt(style.fontWeight)>=700);
        if(ratio<(large?3:4.5)-.02)failures.push(el.tagName+': '+el.textContent.trim().slice(0,45)+' '+ratio.toFixed(2));
      }
@@ -110,18 +127,20 @@ try{
    await ready(destination);navigationClicks++;
   }
  }
- // Follow the Edge Basic path using the same links as a new evaluator.
- await navigate('/');
- for(const [selector, destination] of [
-  ['main a[href="/observa/edge-basic"]','/observa/edge-basic'],
-  ['main a[href="/getting-started#edge-basic"]','/getting-started#edge-basic'],
-  ['#main a[href="/observa/pairing#edge-basic-access"]','/observa/pairing#edge-basic-access']
+ // Follow the release entry points using their visible page links.
+ for(const [origin,destination] of [
+  ['/observa','/observa/edge'],
+  ['/observa','/observa/lite'],
+  ['/observa/edge','/observa/openclaw'],
+  ['/observa/edge','/observa/n8n'],
+  ['/observa/edge','/observa/claude'],
+  ['/getting-started','/observa/install'],
+  ['/getting-started','/observa/customer-tests']
  ]){
-  await evaluate(`document.querySelector('${selector}').click()`);
-  const [path, fragment] = destination.split('#');
-  await ready(path);
-  activeRoute = destination;
-  if(fragment) check(await evaluate(`location.hash==='#${fragment}' && Boolean(document.querySelector(location.hash))`), 'Edge Basic journey fragment');
+  await navigate(origin);
+  const followed=await evaluate(`(()=>{const link=document.querySelector('main a[href="${destination}"]');if(!link)return false;link.click();return true;})()`);
+  check(followed,'missing release journey link to '+destination);
+  if(followed){await ready(destination);navigationClicks++;}
  }
  // Old routes preserve query strings and lead to the intended final page.
  for(const [from,to] of legacyRoutes){
@@ -149,4 +168,4 @@ try{
  check(await evaluate(`getComputedStyle(document.documentElement).scrollBehavior==='auto'`),'reduced motion');
 } finally {socket.close();await fetch(debug+'/json/close/'+target.id);}
 if(errors.length){console.error(`Browser audit failed (${errors.length}):\n`+errors.map(x=>'- '+x).join('\n'));process.exit(1);}
-console.log(`Browser audit passed: ${inspections} page/viewport inspections, ${navigationClicks} actual primary-navigation clicks, ${legacyRoutes.length} legacy redirects, campaign routing, paused application and contact path, no-JS and reduced motion.`);
+console.log(`Browser audit passed: ${inspections} page/viewport inspections, ${navigationClicks} navigation clicks, ${legacyRoutes.length} legacy redirects, campaign routing, paused application and contact path, no-JS and reduced motion.`);

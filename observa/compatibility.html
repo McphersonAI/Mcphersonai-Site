@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Compatibility matrix | McPherson AI</title>
+<meta name="description" content="Match the host, runtime, action and source before installing a module or enrolling a peer.">
+<link rel="canonical" href="https://mcphersonai.com/observa/compatibility">
+<link rel="icon" href="/favicon.ico" type="image/x-icon">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/styles.css">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="McPherson AI">
+<meta property="og:title" content="Compatibility matrix | McPherson AI">
+<meta property="og:description" content="Match the host, runtime, action and source before installing a module or enrolling a peer.">
+<meta property="og:url" content="https://mcphersonai.com/observa/compatibility">
+<meta property="og:image" content="https://mcphersonai.com/og-governance.png">
+<meta property="og:image:alt" content="McPherson AI — Observa Modular Governance">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Compatibility matrix | McPherson AI">
+<meta name="twitter:description" content="Match the host, runtime, action and source before installing a module or enrolling a peer.">
+<meta name="twitter:image" content="https://mcphersonai.com/og-governance.png">
+<script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  "name": "Compatibility matrix",
+  "description": "Match the host, runtime, action and source before installing a module or enrolling a peer.",
+  "url": "https://mcphersonai.com/observa/compatibility"
+}</script>
+<script defer src="/site.js"></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap header-inner">
+<a class="brand" href="/" aria-label="McPherson AI home"><span class="brand-mark" aria-hidden="true">M</span>McPherson <strong>AI</strong></a>
+<button class="nav-toggle" type="button" data-nav-toggle aria-expanded="false" aria-controls="primary-nav">Menu</button>
+<nav id="primary-nav" class="site-nav" aria-label="Primary"><a href="/observa">Products</a><a href="/modular-governance">Modular Governance</a><a href="/getting-started">Getting Started</a><a href="/docs" aria-current="true">Documentation</a><a href="/releases">Releases</a><a href="/evidence">Evidence &amp; Trust</a></nav>
+</div>
+</header>
+<main id="main" tabindex="-1">
+<section class="hero"><div class="wrap"><div class="hero-copy">
+<p class="eyebrow">Observa documentation</p><h1>Compatibility matrix</h1>
+<p class="lead">Match the host, runtime, action and source before installing a module or enrolling a peer.</p><div class="cta-row"><a class="btn primary" href="/observa/install">Install a module</a><a href="/observa/customer-tests">Read the test guide</a></div></div></div>
+</section>
+<section class="section" aria-labelledby="qualified-installations"><div class="wrap"><div class="section-head stacked">
+<h2 id="qualified-installations">Qualified installations</h2></div><div class="table-wrap">
+<table class="doc-table">
+<thead>
+<tr>
+<th scope="col">Release</th>
+<th scope="col">Host and runtime</th>
+<th scope="col">Qualified boundary and Loop input</th>
+</tr></thead>
+<tbody>
+<tr>
+<td><a href="/observa/openclaw">OpenClaw 1.2.0</a></td>
+<td>macOS ARM64 or Ubuntu 24.04 x64. Stock OpenClaw 2026.11.6, official Node 24.22.1 and Python 3 (3.10+ on Ubuntu). Dedicated main agent.</td>
+<td>Eight plugin-owned routes. Only the enrolled file write pairs with <code>file-sha256/1</code>.</td>
+</tr>
+<tr>
+<td><a href="/observa/n8n">n8n 1.3.0</a></td>
+<td>macOS ARM64 or Debian 12 ARM64. Stock n8n 2.45.7, Node 24.18.0, Python 3.9+, regular single-main process.</td>
+<td>Bound invoice-review node in one published webhook workflow. <code>invoice-status/1</code> reads a selected SQLite row.</td>
+</tr>
+<tr>
+<td><a href="/observa/claude">Claude 0.2.1 · Messages</a></td>
+<td>macOS ARM64. Node 24.18.0, Messages SDK 1.14.0.</td>
+<td>Application-owned invoice tool in the Messages conversation. <code>invoice-status/1</code>.</td>
+</tr>
+<tr>
+<td><a href="/observa/claude">Claude 0.2.1 · Agent</a></td>
+<td>macOS ARM64. Node 24.18.0, Agent SDK 0.3.332, native darwin-arm64 companion and zod 4.6.7.</td>
+<td>Application-owned invoice tool in the bound Agent session. <code>invoice-status/1</code>.</td>
+</tr>
+<tr>
+<td><a href="/observa/lite">Lite 0.3.2</a></td>
+<td>Node 24 on macOS ARM64, Ubuntu 24.04 x64 and Debian 12 ARM64 or x64. Edge pairing follows each Edge runtime’s qualification.</td>
+<td>Standalone inventory, Odoo 18 CRM and fixed local file or invoice sources. Paired sources follow the four Edge rows above.</td>
+</tr></tbody>
+</table></div></div>
+</section>
+<section class="section" aria-labelledby="membership-and-selection"><div class="wrap"><div class="section-head stacked">
+<h2 id="membership-and-selection">Membership and selection</h2></div>
+<p>Each Edge works with zero members, one selected Lite home, or two independently enrolled Lite homes. Each Lite home binds to one Edge and one source mapping per enrollment. With two members, select the exact member ID for a test. Removal affects only the selected membership. Larger groups, arbitrary adapter combinations and shared signing homes fall outside this matrix.</p></div>
+</section>
+<section class="section" aria-labelledby="how-to-read-the-qualification"><div class="wrap"><div class="section-head stacked">
+<h2 id="how-to-read-the-qualification">How to read the qualification</h2></div>
+<p>Final installed checks ran on macOS ARM64. The release carries forward independent Linux and authorized Guard fixture evidence through archive comparisons. The final OpenClaw Ubuntu addendum covers Shadow and locator export. n8n npm Guard qualification combines authorized direct Guard outcomes on both hosts with identical installed payloads and separate npm Shadow results. Three excluded n8n runs contribute no evidence.</p>
+<p>An authenticated action and a matching independent observation have separate meanings. A configured readiness test dispatches zero business actions. Causation remains UNKNOWN for both completed and refused Guard actions.</p></div>
+</section>
+</main>
+<footer class="site-footer"><div class="wrap">
+<a class="brand" href="/" aria-label="McPherson AI home"><span class="brand-mark" aria-hidden="true">M</span>McPherson <strong>AI</strong></a>
+<p class="footer-copy">Observa by McPherson AI</p>
+<nav class="launch-footer" aria-label="Footer"><a href="/docs">Documentation</a><a href="/getting-started">Getting Started</a><a href="/evidence">Evidence &amp; Trust</a><a href="/observa/support">Support</a><a href="/about">About</a><a href="/contact">Contact</a><a href="/privacy">Privacy</a><a href="/terms">Terms</a></nav>
+<div class="footer-bottom"><span>© <span data-current-year>2026</span> McPherson AI LLC · San Diego, CA</span></div>
+</div>
+</footer>
+</body>
+</html>
