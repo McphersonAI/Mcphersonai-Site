@@ -64,7 +64,7 @@ observa-lite connect-source &quot;$LITE_HOME&quot; invoice-status/1 &quot;$INVOI
 </section>
 <section class="section" aria-labelledby="reciprocal"><div class="wrap"><div class="section-head stacked">
 <h2 id="reciprocal">Check both directions</h2></div>
-<p>Run the appropriate Edge check with the selected Lite ID. With zero members the paired check returns UNPAIRED. With two it requires an explicit member. Missing or inconsistent selection returns HOLD.</p>
+<p>Run the appropriate Edge check with the selected Lite ID. With zero members the paired check returns UNPAIRED. With multiple members it requires an explicit member. Missing or inconsistent selection returns HOLD.</p>
 <pre><code>observa-edge test pair --profile &quot;$NAME&quot; --member &quot;$ID&quot;
 observa-edge-n8n test pair --member &quot;$ID&quot;
 node_modules/.bin/observa-claude test pair --name &quot;$NAME&quot; --member &quot;$ID&quot;</code></pre>
