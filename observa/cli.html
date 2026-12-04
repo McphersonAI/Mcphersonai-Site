@@ -28,7 +28,7 @@
 <header class="site-header"><div class="wrap header-inner">
 <a class="brand" href="/" aria-label="McPherson AI home"><span class="brand-mark" aria-hidden="true">M</span>McPherson <strong>AI</strong></a>
 <button class="nav-toggle" type="button" data-nav-toggle aria-expanded="false" aria-controls="primary-nav">Menu</button>
-<nav id="primary-nav" class="site-nav" aria-label="Primary"><a href="/observa">Products</a><a href="/modular-governance">Modular Governance</a><a href="/getting-started">Getting Started</a><a href="/docs">Documentation</a><a href="/releases">Releases</a><a href="/evidence">Evidence &amp; Trust</a></nav>
+<nav id="primary-nav" class="site-nav" aria-label="Primary"><a href="/observa">Products</a><a href="/getting-started">Getting Started</a><a href="/docs">Documentation</a><a href="/engineering-journal">Engineering Journal</a><a href="https://app.mcphersonai.com">Dashboard</a></nav>
 </div>
 </header>
 <main id="main" tabindex="-1">
@@ -106,9 +106,8 @@ observa uninstall --yes</code></pre>
 <section class="section mist" aria-labelledby="request-access"><div class="wrap"><div class="section-head stacked">
 <h2 id="request-access">Shared access commands; distinct pairing flags.</h2>
 </div>
-<p>These examples apply to the versioned observer packages. Use the bare HTTPS origin approved by your Hosted operator. The example below shows the previously documented observer endpoint. Access requires approval and may need <a href="/observa/support">support assistance</a>.</p>
-<pre><code>export OBSERVA_HOSTED_URL="https://governance-plane-observa.tailb473db.ts.net"
-observa request-access --api-url &quot;$OBSERVA_HOSTED_URL&quot;
+<p>These examples apply to the versioned observer packages. Use the bare HTTPS origin approved by your Hosted operator. Set the environment variable to the address supplied by your operator. Access requires approval and may need <a href="/observa/support">support assistance</a>.</p>
+<pre><code>observa request-access --api-url &quot;$OBSERVA_HOSTED_URL&quot;
 observa request-status</code></pre>
 <p>Follow the hidden email-code prompt and human review. Request credentials are separate from the later installation credential. Do not paste pairing or verification codes as command-line arguments.</p>
 <a href="/observa/pairing">Read access and pairing semantics →</a></div>
@@ -123,7 +122,7 @@ observa request-status</code></pre>
 <footer class="site-footer"><div class="wrap">
 <a class="brand" href="/" aria-label="McPherson AI home"><span class="brand-mark" aria-hidden="true">M</span>McPherson <strong>AI</strong></a>
 <p class="footer-copy">Observa by McPherson AI</p>
-<nav class="launch-footer" aria-label="Footer"><a href="/docs">Documentation</a><a href="/getting-started">Getting Started</a><a href="/evidence">Evidence &amp; Trust</a><a href="/observa/support">Support</a><a href="/about">About</a><a href="/contact">Contact</a><a href="/privacy">Privacy</a><a href="/terms">Terms</a></nav>
+<nav class="launch-footer" aria-label="Footer"><a href="/modular-governance">Modular Governance</a><a href="/releases">Releases</a><a href="/docs">Documentation</a><a href="/getting-started">Getting Started</a><a href="/evidence">Evidence &amp; Trust</a><a href="/observa/support">Support</a><a href="/about">About</a><a href="/contact">Contact</a><a href="/privacy">Privacy</a><a href="/terms">Terms</a></nav>
 <div class="footer-bottom"><span>© <span data-current-year>2026</span> McPherson AI LLC · San Diego, CA</span></div>
 </div>
 </footer>

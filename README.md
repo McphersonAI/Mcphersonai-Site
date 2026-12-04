@@ -80,9 +80,17 @@ The stable product pages identify the approved November 29, 2026 packages and
 their qualified hosts, surfaces, sources and customer tests. The installation guide pins the published npm versions. Historical enrollment and
 licensing language applies to the edition identified in each record.
 
-Keep unapproved Engineering Journal drafts in private editorial storage and
-review them in a separate local preview outside `dist/`. After approval,
-add the article pages and their links to the public build and sitemap together.
+### Weekly Engineering Journal articles
+
+Keep editorial source, queued topics, clearance records and working drafts outside
+the deployable tree. For a private founder-review candidate, copy the previous
+article page and replace its article element with
+`scripts/templates/journal-article.html`. Fill in the headline, ISO and display
+dates, and public article body. Update title, description, canonical and social
+metadata. Add a dated card to `engineering-journal.html` and the route to the
+site contract, journal audit allowlist, sitemap and trailing-slash redirects.
+Run the production build and audits. Release a candidate only after approval of
+its public copy and the coordinated website deployment.
 
 ## Historical routes and compatibility
 

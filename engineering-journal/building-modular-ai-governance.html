@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Modular AI Governance: Observa Edge and Lite | McPherson AI</title>
+<meta name="description" content="Learn how Observa Edge and Lite work independently or pair locally to govern supported AI agent actions and verify downstream business outcomes.">
+<link rel="canonical" href="https://mcphersonai.com/engineering-journal/building-modular-ai-governance">
+
+<link rel="icon" href="/favicon.ico" type="image/x-icon">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/styles.css">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="McPherson AI">
+<meta property="og:title" content="Modular AI Governance: Observa Edge and Lite | McPherson AI">
+<meta property="og:description" content="Learn how Observa Edge and Lite work independently or pair locally to govern supported AI agent actions and verify downstream business outcomes.">
+<meta property="og:url" content="https://mcphersonai.com/engineering-journal/building-modular-ai-governance">
+<meta property="og:image" content="https://mcphersonai.com/og-governance.png">
+<meta property="og:image:alt" content="McPherson AI — governance for action-taking AI agents">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Modular AI Governance: Observa Edge and Lite | McPherson AI">
+<meta name="twitter:description" content="Learn how Observa Edge and Lite work independently or pair locally to govern supported AI agent actions and verify downstream business outcomes.">
+<meta name="twitter:image" content="https://mcphersonai.com/og-governance.png">
+<script src="/site.js" defer></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap header-inner">
+<a class="brand" href="/" aria-label="McPherson AI home"><span class="brand-mark" aria-hidden="true">M</span>McPherson <strong>AI</strong></a>
+<button class="nav-toggle" type="button" data-nav-toggle aria-expanded="false" aria-controls="primary-nav">Menu</button>
+<nav id="primary-nav" class="site-nav" aria-label="Primary"><a href="/observa">Products</a><a href="/getting-started">Getting Started</a><a href="/docs">Documentation</a><a href="/engineering-journal">Engineering Journal</a><a href="https://app.mcphersonai.com">Dashboard</a></nav>
+</div>
+</header>
+<main id="main" tabindex="-1">
+<article aria-labelledby="article-title">
+<section class="hero"><div class="wrap"><div class="hero-copy">
+<p><a href="/engineering-journal">Engineering Journal</a></p>
+<h1 id="article-title">Building a modular AI governance platform</h1>
+<p class="lead"><time datetime="2026-12-02">December 2, 2026</time></p>
+</div></div></section>
+<div class="section"><div class="wrap"><div class="journal-prose">
+<p>When I started building Observa, I was trying to answer a practical question: how can an operator know what an AI agent was allowed to do, what it actually attempted, and whether the business outcome matches what was expected? Those are related questions, but they are not the same question. I don't think developers should have to replace their existing automation stack just to answer them.</p>
+<p>That distinction is why I am building Observa as a modular, local-first governance platform. <a href="/observa/edge">Edge</a> and <a href="/observa/lite">Lite</a> are separate products with different responsibilities. They can be used independently or paired where the runtime and downstream source are supported.</p>
+<h2>Edge: governance at the point of action</h2>
+<p>Observa Edge evaluates supported actions in the runtime against a defined policy. Shadow lets a builder see policy decisions without activating Guard enforcement. With the newer grantless Basic releases, an owner can choose to activate the fixed guardrails for qualified routes. Edge is concerned with the action boundary: what is covered, what is permitted or refused, and what evidence the runtime can establish about its own execution.</p>
+<p>I have released Basic packages for OpenClaw, n8n and Claude's Agent and Messages SDK surfaces. These are integrations into specific runtimes, not a promise to intercept every possible way an agent can act. The supported versions, platforms and execution paths matter.</p>
+<h2>Lite: independently checking the business state</h2>
+<p>Observa Lite takes a different approach. It reads an authorized downstream source, uses a compatible schema to interpret selected business fields, and compares the observed state with an expected state. Its result can be MATCH, MISMATCH or UNKNOWN. It does not need Edge to make that comparison, and it does not perform business writes or enforce runtime policy.</p>
+<p>Imagine a workflow that marks a record reviewed. A standalone Lite installation can check whether the selected record is in the expected state, even if the action was performed by a different system. But a matching state does not, by itself, establish who changed it. That is why I keep outcome verification separate from action attribution.</p>
+<h2>What pairing adds</h2>
+<p>When an owner pairs compatible Edge and Lite installations locally, Lite can associate authenticated runtime evidence with the relevant observation under the supported verification contract. Edge still evaluates the action and Lite still reads the business state. Neither product loses its independent role.</p>
+<p>The same principle is useful to an automation agency: start with the part of a workflow where the client needs confidence. A developer who needs runtime controls can start with Edge; one who needs independent readback can start with Lite. When both are supported, connect them rather than building a second workflow around governance.</p>
+<h2>What is available, and what comes next</h2>
+<p>The free Basic product family is available for qualified environments. Lite uses a bundled compatible verification schema; it is not a universal API reader. Local setup still requires authorized source access, compatible data and explicit owner decisions. A failed or ambiguous observation should remain UNKNOWN, not be promoted into evidence of success. Pairing is optional, and local Basic operation does not require a paid Observa subscription.</p>
+<p>As of December 2, the paid Standard workflow has been tested privately. I am working toward a shared self-service Wizard for custom Edge policies and Lite verification schemas. The goal is one coherent configuration workflow without forcing every customer to adopt every product.</p>
+<p>If you are building a workflow with consequential actions, start by identifying what you need to control and what you need to independently verify. Explore the free Observa Basic products in the <a href="/observa/install">installation guide</a> and read the <a href="/observa/compatibility">documented compatibility boundaries</a> before connecting a real source.</p>
+</div></div></div>
+</article>
+</main>
+<footer class="site-footer"><div class="wrap">
+<a class="brand" href="/" aria-label="McPherson AI home"><span class="brand-mark" aria-hidden="true">M</span>McPherson <strong>AI</strong></a>
+<p class="footer-copy">Observa by McPherson AI</p>
+<nav class="launch-footer" aria-label="Footer"><a href="/modular-governance">Modular Governance</a><a href="/releases">Releases</a><a href="/docs">Documentation</a><a href="/getting-started">Getting Started</a><a href="/evidence">Evidence &amp; Trust</a><a href="/observa/support">Support</a><a href="/about">About</a><a href="/contact">Contact</a><a href="/privacy">Privacy</a><a href="/terms">Terms</a></nav>
+<div class="footer-bottom"><span>© <span data-current-year>2026</span> McPherson AI LLC · San Diego, CA</span></div>
+</div>
+</footer>
+</body>
+</html>

@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Getting Started with Observa | McPherson AI</title>
-<meta name="description" content="Find your qualified runtime, install the matching package and test the configured source. Earlier beta and observer instructions follow the stable guides.">
+<title>Getting Started with Observa Basic and Standard | McPherson AI</title>
+<meta name="description" content="Choose Edge or Lite, install Basic for free and configure a supported integration. Upgrade an installation to customize its configuration through the Wizard.">
 <link rel="canonical" href="https://mcphersonai.com/getting-started">
 
 <link rel="icon" href="/favicon.ico" type="image/x-icon">
@@ -12,14 +12,14 @@
 <link rel="stylesheet" href="/styles.css">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="McPherson AI">
-<meta property="og:title" content="Getting Started with Observa | McPherson AI">
-<meta property="og:description" content="Find your qualified runtime, install the matching package and test the configured source. Earlier beta and observer instructions follow the stable guides.">
+<meta property="og:title" content="Getting Started with Observa Basic and Standard | McPherson AI">
+<meta property="og:description" content="Choose Edge or Lite, install Basic for free and configure a supported integration. Upgrade an installation to customize its configuration through the Wizard.">
 <meta property="og:url" content="https://mcphersonai.com/getting-started">
 <meta property="og:image" content="https://mcphersonai.com/og-governance.png">
 <meta property="og:image:alt" content="McPherson AI — governance for action-taking AI agents">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Getting Started with Observa | McPherson AI">
-<meta name="twitter:description" content="Find your qualified runtime, install the matching package and test the configured source. Earlier beta and observer instructions follow the stable guides.">
+<meta name="twitter:title" content="Getting Started with Observa Basic and Standard | McPherson AI">
+<meta name="twitter:description" content="Choose Edge or Lite, install Basic for free and configure a supported integration. Upgrade an installation to customize its configuration through the Wizard.">
 <meta name="twitter:image" content="https://mcphersonai.com/og-governance.png">
 <script src="/site.js" defer></script>
 </head>
@@ -28,13 +28,13 @@
 <header class="site-header"><div class="wrap header-inner">
 <a class="brand" href="/" aria-label="McPherson AI home"><span class="brand-mark" aria-hidden="true">M</span>McPherson <strong>AI</strong></a>
 <button class="nav-toggle" type="button" data-nav-toggle aria-expanded="false" aria-controls="primary-nav">Menu</button>
-<nav id="primary-nav" class="site-nav" aria-label="Primary"><a href="/observa">Products</a><a href="/modular-governance">Modular Governance</a><a href="/getting-started" aria-current="page">Getting Started</a><a href="/docs">Documentation</a><a href="/releases">Releases</a><a href="/evidence">Evidence &amp; Trust</a></nav>
+<nav id="primary-nav" class="site-nav" aria-label="Primary"><a href="/observa">Products</a><a href="/getting-started" aria-current="page">Getting Started</a><a href="/docs">Documentation</a><a href="/engineering-journal">Engineering Journal</a><a href="https://app.mcphersonai.com">Dashboard</a></nav>
 </div>
 </header>
 <main id="main" tabindex="-1">
 <section class="hero"><div class="wrap"><div class="hero-copy">
 <h1>Getting started with Observa</h1>
-<p class="lead">Find your qualified runtime, install the matching package and test the configured source. Earlier beta and observer instructions follow the stable guides.</p>
+<p class="lead">Choose Edge or Lite, install Basic for free and configure a supported integration. Upgrade an installation to customize its configuration through the Wizard.</p>
 <div class="cta-row"><a class="btn primary" href="/observa/install">Installation guide</a><a href="/observa/customer-tests">Customer tests</a></div>
 </div></div></section>
 <section class="section" aria-labelledby="stable-guides"><div class="wrap"><h2 id="stable-guides">Stable product guides</h2>
@@ -42,6 +42,17 @@
 <article class="card"><h3>Installation</h3><p>Select a version-pinned package and its runtime-specific prerequisites.</p><a href="/observa/install">Read installation guide</a></article>
 <article class="card"><h3>Customer tests</h3><p>Check standalone readiness, then test a selected member in both directions.</p><a href="/observa/customer-tests">Run customer checks</a></article></div><p><a href="/observa/licensing">Licensing</a> · <a href="/releases">Release records</a></p></div></section>
 
+<section class="section mist" aria-labelledby="upgrade"><div class="wrap"><h2 id="upgrade">Upgrade one installation to Standard</h2>
+<ol class="list">
+<li><strong>Start with Basic.</strong> Choose <a href="/observa/edge">Edge</a> for a supported runtime or <a href="/observa/lite">Lite</a> for an authorized downstream source. <a href="/observa/install">Install Basic for free</a>, configure your local integration and run its customer test.</li>
+<li><strong>Choose the installation.</strong> Check the <a href="/releases#standard-release">Standard release status</a> first. The published Basic versions below predate the upgrade command. From its initialized environment, run the matching upgrade command below and keep the terminal open. You can also start in the <a href="https://app.mcphersonai.com">Dashboard</a> and follow its installation confirmation steps.</li>
+<li><strong>Confirm and subscribe.</strong> Sign in, match the installation and confirmation code to your terminal, then complete checkout for the selected product at $9.99 per month per installation.</li>
+<li><strong>Customize in the Wizard.</strong> In Design, answer questions about the supported actions you want Edge to govern or the invoice fields you want Lite to verify. Generate the configuration, review its scope and approve it. <a href="/demos#wizard">Explore the Wizard walkthrough</a>.</li>
+<li><strong>Check delivery.</strong> The approved signed configuration is delivered automatically. Wait for the installation to acknowledge it. Edge stays in its existing mode. Only the local owner activates Guard.</li>
+</ol>
+<h3>Upgrade commands</h3>
+<ul class="list"><li>OpenClaw Edge — <code>observa-edge upgrade</code></li><li>n8n Edge — <code>observa-edge-n8n upgrade</code></li><li>Claude Edge, from the application directory — <code>node_modules/.bin/observa-claude upgrade</code></li><li>Lite — <code>observa-lite upgrade</code></li></ul>
+<div class="cta-row"><a class="btn primary" href="https://app.mcphersonai.com">Sign in</a><a href="/observa#plans">Compare plans</a></div></div></section>
 <section class="section mist" aria-labelledby="edge-basic"><div class="wrap">
 <div class="section-head stacked"><h2 id="edge-basic">Historical beta · Edge Basic beta journey</h2></div>
 
@@ -159,7 +170,7 @@ observa start</code></pre>
 <footer class="site-footer"><div class="wrap">
 <a class="brand" href="/" aria-label="McPherson AI home"><span class="brand-mark" aria-hidden="true">M</span>McPherson <strong>AI</strong></a>
 <p class="footer-copy">Observa by McPherson AI</p>
-<nav class="launch-footer" aria-label="Footer"><a href="/docs">Documentation</a><a href="/getting-started">Getting Started</a><a href="/evidence">Evidence &amp; Trust</a><a href="/observa/support">Support</a><a href="/about">About</a><a href="/contact">Contact</a><a href="/privacy">Privacy</a><a href="/terms">Terms</a></nav>
+<nav class="launch-footer" aria-label="Footer"><a href="/modular-governance">Modular Governance</a><a href="/releases">Releases</a><a href="/docs">Documentation</a><a href="/getting-started">Getting Started</a><a href="/evidence">Evidence &amp; Trust</a><a href="/observa/support">Support</a><a href="/about">About</a><a href="/contact">Contact</a><a href="/privacy">Privacy</a><a href="/terms">Terms</a></nav>
 <div class="footer-bottom"><span>© <span data-current-year>2026</span> McPherson AI LLC · San Diego, CA</span></div>
 </div>
 </footer>

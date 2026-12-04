@@ -2203,3 +2203,21 @@ legend { font-size: 21px; font-weight: 800; margin-bottom: 22px; }
 }
 .archive-ids summary { cursor: pointer; font-weight: 700; }
 .archive-ids li + li { margin-top: .75rem; }
+
+.journal-prose {
+  max-width: 68ch;
+  line-height: 1.7;
+}
+.journal-prose p + p,
+.journal-prose h2 + p {
+  margin-top: 1em;
+}
+.journal-prose h2 {
+  margin-top: 1.6em;
+  font-size: clamp(1.5rem, 4vw, 2.25rem);
+}
+
+.plan-price { font-size: 1.55rem; font-weight: 700; }
+.plan-price span { font-size: 1rem; font-weight: 400; }
+.plan-standard { border-color: var(--teal, #008e85); }
+.hero-products { display: block; color: var(--accent-light); }

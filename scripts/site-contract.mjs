@@ -4,6 +4,7 @@ export const canonicalRoutes = [
   '/getting-started', '/docs', '/contact', '/privacy', '/terms', '/observa/cli',
   '/observa/pairing', '/observa/troubleshooting', '/observa/support', '/qsr-systems',
   '/observa/edge-basic', '/demos', '/releases', '/engineering-journal',
+  '/engineering-journal/building-modular-ai-governance',
   '/engineering-journal/why-a-deny-decision-isnt-enough', '/modular-governance',
   '/observa/edge', '/observa/openclaw', '/observa/n8n', '/observa/claude', '/observa/lite',
   '/observa/compatibility', '/observa/install', '/observa/customer-tests', '/observa/licensing'
@@ -17,11 +18,14 @@ export const legacyRoutes = [
   ['/observa/getting-started', '/getting-started'], ['/observa/safety', '/trust']
 ];
 export const primaryLinks = [
-  ['/observa', 'Products'], ['/modular-governance', 'Modular Governance'],
-  ['/getting-started', 'Getting Started'], ['/docs', 'Documentation'], ['/releases', 'Releases'],
-  ['/evidence', 'Evidence & Trust']
+  ['/observa', 'Products'],
+  ['/getting-started', 'Getting Started'],
+  ['/docs', 'Documentation'],
+  ['/engineering-journal', 'Engineering Journal'],
+  ['https://app.mcphersonai.com', 'Dashboard']
 ];
 export const footerLinks = [
+  ['/modular-governance', 'Modular Governance'], ['/releases', 'Releases'],
   ['/docs', 'Documentation'], ['/getting-started', 'Getting Started'], ['/evidence', 'Evidence & Trust'],
   ['/observa/support', 'Support'], ['/about', 'About'], ['/contact', 'Contact'],
   ['/privacy', 'Privacy'], ['/terms', 'Terms']

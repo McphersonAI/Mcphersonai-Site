@@ -107,12 +107,10 @@ for (const [label,pattern] of [
     check(!/universally safe|universally verified|independently audited|production-ready/.test(publicText),label);
   }else { const scoped=label==='stale current version'?publicText.replace(baselineText,'EXACT_PUBLISHED_REFERENCE_WITH_LABELLED_HISTORY').replace(/<section class="section mist" aria-labelledby="historical-v018">[\s\S]*?<\/section>/g,'HISTORICAL_VERSION_CONTEXT'):publicText; check(!pattern.test(scoped),label+' in public output'); }
 }
-// This exact HTTPS origin is the documented public beta endpoint. Other tailnet hosts remain private.
-const endpointRedacted = publicText.replace(/https:\/\/governance-plane-observa\.tailb473db\.ts\.net(?=[\s<"'`]|$)/g, 'PUBLIC_HOSTED_ORIGIN');
-check(!/[a-z0-9.-]+\.ts\.net/i.test(endpointRedacted),'unapproved network host in public output');
+check(!/\.ts\.net|:944[36]\b/i.test(publicText),'private endpoint in public output');
 for(const forbidden of ['.git','project-docs','node_modules','scripts','.env','package.json']) check(!files.some(f=>relative(root,f).split('/').includes(forbidden)),'internal file in dist: '+forbidden);
 const home=pages.get('index.html'), evidence=pages.get('evidence.html'), founding=pages.get('founding.html'), getting=pages.get('getting-started.html');
-for(const text of ['Modular Governance','Observa Edge','Observa Lite','AUTHORIZED != COMPLETED != VERIFIED']) check(home.includes(text),'home copy boundary: '+text);
+for(const text of ['Modular AI Governance','Observa Edge','Observa Lite','AUTHORIZED != COMPLETED != VERIFIED']) check(home.includes(text),'home copy boundary: '+text);
 check(!/\bp(?:50|95|99)\b|\d+\s*ms\b/.test(home),'benchmark metrics on homepage');
 for(const id of ['methodology','releases','identities','limitations']) check(evidence.includes('id="'+id+'"'),'Evidence missing '+id);
 for(const text of ['Standard v0.1','SELF-RUN','CONTROLLED SYNTHETIC','FIXTURE CONFORMANCE','PASS, HOLD or FAIL','timer','excluded','non','SHA-256']) check(evidence.includes(text),'Evidence methodology missing '+text);
@@ -157,15 +155,19 @@ check(edgeRecord.includes('openclaw plugins install clawhub:@mcphersonai/mcphers
       edgeRecord.includes('Qualified platforms.') && edgeRecord.includes('d3b721ad276760f4c17003f0219433ff574eff8a051d1bed840ec73a4d78504d'),
       'Edge Basic release record must pin the customer version, platform scope and inner kit digest');
 check(!/SHADOW ONLY|AUTHORITY NONE|ENFORCEMENT OFF/.test([...pages.values()].map(html=>match(html,/(<footer[\s\S]*?<\/footer>)/)).join('')), 'observer posture escaped into site-wide footer');
-const approvedJournalArticles = new Set(['/engineering-journal/why-a-deny-decision-isnt-enough']);
+// Only these articles may enter the website candidate. Publication requires founder clearance.
+const candidateJournalArticles = new Set([
+  '/engineering-journal/why-a-deny-decision-isnt-enough',
+  '/engineering-journal/building-modular-ai-governance'
+]);
 for (const route of canonicalRoutes.filter(route => route.startsWith('/engineering-journal/'))) {
-  check(approvedJournalArticles.has(route), 'unapproved journal canonical: ' + route);
+  check(candidateJournalArticles.has(route), 'unexpected journal canonical: ' + route);
 }
 for (const file of pages.keys()) {
-  if (file.startsWith('engineering-journal/')) check([...approvedJournalArticles].some(route => fileForRoute(route) === file), 'unapproved journal article in public build: ' + file);
+  if (file.startsWith('engineering-journal/')) check([...candidateJournalArticles].some(route => fileForRoute(route) === file), 'unexpected journal article in public build: ' + file);
 }
-for (const route of approvedJournalArticles) {
-  check(canonicalRoutes.includes(route) && locations.includes('https://mcphersonai.com' + route) && pages.has(fileForRoute(route)) && links(pages.get('engineering-journal.html')).some(([href]) => href === route), 'approved journal article not fully linked: ' + route);
+for (const route of candidateJournalArticles) {
+  check(canonicalRoutes.includes(route) && locations.includes('https://mcphersonai.com' + route) && pages.has(fileForRoute(route)) && links(pages.get('engineering-journal.html')).some(([href]) => href === route), 'candidate journal article not fully linked: ' + route);
 }
 for(const text of ['qualification has no fee','paid subscription','per live client deployment','criteria','choose']) check(founding.toLowerCase().includes(text.toLowerCase()),'commercial condition missing: '+text);
 check(founding.includes('New Founding Pilot applications are temporarily paused while current candidates are reviewed.'), 'Founding pause missing');

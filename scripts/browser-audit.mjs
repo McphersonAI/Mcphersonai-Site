@@ -119,9 +119,10 @@ try{
  }
  // Follow each header link from the homepage, every primary section and the Edge Basic page.
  await send('Emulation.setDeviceMetricsOverride',{width:1440,height:1000,deviceScaleFactor:1,mobile:false});
- const entryRoutes=['/',...primaryLinks.map(([route])=>route),'/observa/edge-basic'];
+ const localPrimaryLinks = primaryLinks.filter(([href]) => href.startsWith('/'));
+ const entryRoutes=['/',...localPrimaryLinks.map(([route])=>route),'/observa/edge-basic'];
  for(const route of entryRoutes){
-  for(const [destination] of primaryLinks){
+  for(const [destination] of localPrimaryLinks){
    await navigate(route);
    await evaluate(`document.querySelector('#primary-nav a[href="${destination}"]').click()`);
    await ready(destination);navigationClicks++;
