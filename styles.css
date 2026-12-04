@@ -2221,3 +2221,7 @@ legend { font-size: 21px; font-weight: 800; margin-bottom: 22px; }
 .plan-price span { font-size: 1rem; font-weight: 400; }
 .plan-standard { border-color: var(--teal, #008e85); }
 .hero-products { display: block; color: var(--accent-light); }
+
+.wizard-film { margin: 0; }
+.wizard-film video { aspect-ratio: 4 / 5; }
+.wizard-film figcaption { text-align: center; }
