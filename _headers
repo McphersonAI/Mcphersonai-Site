@@ -25,3 +25,14 @@
   X-Robots-Tag: noindex, nofollow
 /index0v1-5:6:26 .html
   X-Robots-Tag: noindex, nofollow
+
+/llms.txt
+  Content-Type: text/plain; charset=utf-8
+/observa/install
+  Link: </observa/install.md>; rel="alternate"; type="text/markdown", </llms.txt>; rel="describedby"
+/observa/compatibility
+  Link: </observa/compatibility.md>; rel="alternate"; type="text/markdown", </llms.txt>; rel="describedby"
+/observa/install.md
+  Content-Type: text/markdown; charset=utf-8
+/observa/compatibility.md
+  Content-Type: text/markdown; charset=utf-8

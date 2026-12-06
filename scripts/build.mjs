@@ -1,3 +1,4 @@
+import { buildDiscovery } from './discovery.mjs';
 import { canonicalRoutes, historicalRoutes, legacyRoutes, fileForRoute } from './site-contract.mjs';
 import { cp, mkdir, readFile, rm, writeFile } from "node:fs/promises";
 import { dirname, join } from "node:path";
@@ -110,4 +111,6 @@ for (const relativePath of publicDirectories) {
   await cp(join(projectRoot, relativePath), join(outputRoot, relativePath), { recursive: true });
 }
 
-console.log(`Built ${publicFiles.length} files and ${publicDirectories.length} asset directory into dist/.`);
+await buildDiscovery(outputRoot);
+
+console.log(`Built ${publicFiles.length} files, 3 generated discovery documents and ${publicDirectories.length} asset directory into dist/.`);

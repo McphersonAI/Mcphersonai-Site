@@ -91,7 +91,7 @@ for(const [from,to] of legacyRoutes) {
 }
 const baselineText=await readFile(join(root,'assets/evidence/local-node-0.1.9/reference-baseline.txt'),'utf8');
 check(createHash('sha256').update(baselineText).digest('hex')==='acfb9ddbf5d6adadac1ae0f54141c5d7da8107e3e9dc93543a1dea67da6a8008','published baseline text identity');
-const publicText=(await Promise.all(files.filter(f=>['.html','.js','.css','.txt','.xml'].includes(extname(f))).map(f=>readFile(f,'utf8')))).join('\n');
+const publicText=(await Promise.all(files.filter(f=>['.html','.js','.css','.txt','.md','.xml'].includes(extname(f))).map(f=>readFile(f,'utf8')))).join('\n');
 for (const [label,pattern] of [
  ['private local path',/\/Users\//],
  ['private Drive URL',/(?:docs|drive)\.google\.com/i], ['private key',/BEGIN [A-Z ]*PRIVATE KEY/],

@@ -1,0 +1,102 @@
+import { readFile, writeFile } from 'node:fs/promises';
+import { join } from 'node:path';
+import { parse } from 'node-html-parser';
+
+const origin = 'https://mcphersonai.com';
+
+function required(root, selector) {
+  const node = root.querySelector(selector);
+  if (!node) throw new Error('Missing discovery source: ' + selector);
+  return node;
+}
+
+// The two guides use paragraphs, code blocks and a simple compatibility table.
+function inline(node) {
+  if (node.nodeType === 3) return node.text;
+  if (node.tagName === 'CODE') return '`' + node.text + '`';
+  const label = node.childNodes.map(inline).join('');
+  if (node.tagName === 'A') {
+    const url = new URL(node.getAttribute('href'), origin);
+    return '[' + label + '](' + url.href + ')';
+  }
+  return label;
+}
+
+function tableMarkdown(table) {
+  const rows = table.querySelectorAll('tr').map(row =>
+    row.querySelectorAll('th, td').map(cell => inline(cell).trim().replaceAll('|', '\\|'))
+  );
+  const [header, ...body] = rows;
+  return [header, header.map(() => '---'), ...body]
+    .map(cells => '| ' + cells.join(' | ') + ' |').join('\n');
+}
+
+function guideMarkdown(page) {
+  const main = required(page, 'main');
+  const blocks = [
+    '# ' + required(main, 'h1').text,
+    inline(required(main, '.lead'))
+  ];
+  for (const section of main.querySelectorAll('section[aria-labelledby]')) {
+    for (const node of section.querySelectorAll('h2, p, pre, table')) {
+      switch (node.tagName) {
+        case 'H2': blocks.push('## ' + node.text); break;
+        case 'PRE': blocks.push('```sh\n' + node.text + '\n```'); break;
+        case 'TABLE': blocks.push(tableMarkdown(node)); break;
+        case 'P': blocks.push(inline(node)); break;
+      }
+    }
+  }
+  return blocks.join('\n\n') + '\n';
+}
+
+export async function buildDiscovery(root) {
+  const pages = ['index', 'observa', 'observa/edge', 'observa/compatibility', 'observa/install', 'releases'];
+  const [home, products, edge, compatibility, install, releases] = await Promise.all(
+    pages.map(async name => parse(await readFile(join(root, name + '.html'), 'utf8'), { blockTextElements: { script: true, style: true } }))
+  );
+  const plans = required(products, 'section[aria-labelledby="plans"]');
+  const offers = plans.querySelectorAll('article').map(card => {
+    const [price, ...features] = card.querySelectorAll('p').map(node => node.text.trim());
+    return '**' + required(card, 'h3').text + ' — ' + price + '**. ' + features.join(' ');
+  });
+  const packageSpecs = install.querySelectorAll('main pre code')
+    .flatMap(code => [...code.text.matchAll(/(?:^|\s)(@mcpherson-ai\/[\w-]+@[\w.+-]+)/g)].map(m => m[1]));
+  if (new Set(packageSpecs).size !== 4 || offers.length !== 3) {
+    throw new Error('Review the discovery catalog against the installation guide and plan cards.');
+  }
+
+  const catalog = [
+    '# McPherson AI — Observa',
+    '> Local-first AI governance for action-taking agents. ' + required(home, '.hero .lead').text,
+    required(home, 'section[aria-labelledby="built-on"]').querySelectorAll('article p').map(p => p.text).join(' '),
+    '**' + required(edge, '#start-in-shadow').text + '.** ' + required(edge, 'section[aria-labelledby="start-in-shadow"] p').text,
+    required(compatibility, 'section[aria-labelledby="membership-and-selection"] p').text,
+    '### Availability and plans',
+    inline(required(releases, 'section[aria-labelledby="standard-release"] p')),
+    ...offers,
+    required(plans, '.grid + p').text,
+    '### Public npm installations',
+    packageSpecs.map(spec => '- `' + spec + '`').join('\n'),
+    '## Documentation',
+    [
+      ['Installation commands and local tests (Markdown)', '/observa/install.md'],
+      ['Compatibility matrix and pairing scope (Markdown)', '/observa/compatibility.md'],
+      ['Product documentation', '/docs'],
+      ['Observa Edge', '/observa/edge'],
+      ['Observa Lite', '/observa/lite'],
+      ['Testing standalone and paired installations', '/observa/customer-tests'],
+      ['Release status and package history', '/releases'],
+      ['Engineering Journal', '/engineering-journal'],
+    ].map(([label, path]) => '- [' + label + '](' + origin + path + ')').join('\n'),
+    '## Public GitHub resources',
+    '- [McPherson AI on GitHub](https://github.com/McphersonAI)\n' +
+      '- [Historical OpenClaw observer repository](https://github.com/McphersonAI/mcpherson-governance-openclaw)'
+  ].join('\n\n') + '\n';
+
+  await Promise.all([
+    writeFile(join(root, 'llms.txt'), catalog),
+    writeFile(join(root, 'observa/install.md'), guideMarkdown(install)),
+    writeFile(join(root, 'observa/compatibility.md'), guideMarkdown(compatibility))
+  ]);
+}

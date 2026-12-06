@@ -20,3 +20,5 @@ Thumbs.db
 
 # Private release review, source references and local preview evidence
 /.release-review/
+
+node_modules/
