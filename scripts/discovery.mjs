@@ -1,4 +1,4 @@
-import { readFile, writeFile } from 'node:fs/promises';
+import { readFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import { parse } from 'node-html-parser';
 
@@ -50,7 +50,7 @@ function guideMarkdown(page) {
   return blocks.join('\n\n') + '\n';
 }
 
-export async function buildDiscovery(root) {
+export async function discoveryFiles(root) {
   const pages = ['index', 'observa', 'observa/edge', 'observa/compatibility', 'observa/install', 'releases'];
   const [home, products, edge, compatibility, install, releases] = await Promise.all(
     pages.map(async name => parse(await readFile(join(root, name + '.html'), 'utf8'), { blockTextElements: { script: true, style: true } }))
@@ -94,9 +94,9 @@ export async function buildDiscovery(root) {
       '- [Historical OpenClaw observer repository](https://github.com/McphersonAI/mcpherson-governance-openclaw)'
   ].join('\n\n') + '\n';
 
-  await Promise.all([
-    writeFile(join(root, 'llms.txt'), catalog),
-    writeFile(join(root, 'observa/install.md'), guideMarkdown(install)),
-    writeFile(join(root, 'observa/compatibility.md'), guideMarkdown(compatibility))
+  return new Map([
+    ['llms.txt', catalog],
+    ['observa/install.md', guideMarkdown(install)],
+    ['observa/compatibility.md', guideMarkdown(compatibility)]
   ]);
 }
