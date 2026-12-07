@@ -125,10 +125,10 @@ const beta = pages.get('observa/edge-basic.html');
 check(/Guard enrollment remains restricted/i.test(beta), 'historical beta Guard enrollment');
 
 const stablePackages = [
-  ['openclaw', '@mcpherson-ai/observa-edge-basic-openclaw', '1.3.0'],
-  ['n8n', '@mcpherson-ai/observa-edge-n8n', '1.4.0'],
-  ['claude', '@mcpherson-ai/observa-edge-basic-claude', '0.2.2'],
-  ['lite', '@mcpherson-ai/observa-lite', '0.3.3']
+  ['openclaw', '@mcpherson-ai/observa-edge-basic-openclaw', '1.4.0'],
+  ['n8n', '@mcpherson-ai/observa-edge-n8n', '1.5.0'],
+  ['claude', '@mcpherson-ai/observa-edge-basic-claude', '0.3.0'],
+  ['lite', '@mcpherson-ai/observa-lite', '0.4.0']
 ];
 const installGuide = pages.get('observa/install.html') || '';
 for (const [slug, packageName, version] of stablePackages) {
