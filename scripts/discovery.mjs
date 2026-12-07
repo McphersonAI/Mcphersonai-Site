@@ -68,8 +68,11 @@ export async function discoveryFiles(root) {
 
   const catalog = [
     '# McPherson AI — Observa',
-    '> Local-first AI governance for action-taking agents. ' + required(home, '.hero .lead').text,
-    required(home, 'section[aria-labelledby="built-on"]').querySelectorAll('article p').map(p => p.text).join(' '),
+    '> ' + required(home, '.hero h1').text.trim() + '. ' + required(home, '.hero .lead').text,
+    'Edge and Lite are local-first products. Adopt either independently or pair them locally where supported.',
+    ...required(home, 'section[aria-labelledby="built-on"]').querySelectorAll('article').map(card =>
+      '**' + required(card, 'h3').text + '.** ' + required(card, 'p').text
+    ),
     '**' + required(edge, '#start-in-shadow').text + '.** ' + required(edge, 'section[aria-labelledby="start-in-shadow"] p').text,
     required(compatibility, 'section[aria-labelledby="membership-and-selection"] p').text,
     '### Availability and plans',
