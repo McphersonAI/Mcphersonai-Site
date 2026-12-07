@@ -59,17 +59,17 @@
 </tr>
 <tr>
 <td><a href="/observa/n8n">n8n 1.5.0</a></td>
-<td>macOS ARM64 or Debian 12 ARM64. Stock n8n 2.45.7, Node 24.18.0, Python 3.9+, regular single-main process.</td>
+<td>macOS ARM64 or Debian 12 on ARM64 or x64. Stock n8n 2.45.7, Node 24.18.0, Python 3.9+, regular single-main process.</td>
 <td>Bound invoice-review node in one published webhook workflow. <code>invoice-status/1</code> reads a selected SQLite row.</td>
 </tr>
 <tr>
 <td><a href="/observa/claude">Claude 0.3.0 · Messages</a></td>
-<td>macOS ARM64. Node 24.18.0, Messages SDK 1.14.0.</td>
+<td>macOS ARM64, Debian 12 ARM64 (glibc), or Ubuntu 24.04 x64 (glibc with AVX and AVX2). Node 24.18.0, Messages SDK 1.14.0.</td>
 <td>Application-owned invoice tool in the Messages conversation. <code>invoice-status/1</code>.</td>
 </tr>
 <tr>
 <td><a href="/observa/claude">Claude 0.3.0 · Agent</a></td>
-<td>macOS ARM64. Node 24.18.0, Agent SDK 0.3.332, native darwin-arm64 companion and zod 4.6.7.</td>
+<td>macOS ARM64, Debian 12 ARM64 (glibc), or Ubuntu 24.04 x64 (glibc with AVX and AVX2). Node 24.18.0, Agent SDK 0.3.332, matching native platform companion and zod 4.6.7.</td>
 <td>Application-owned invoice tool in the bound Agent session. <code>invoice-status/1</code>.</td>
 </tr>
 <tr>
@@ -85,7 +85,7 @@
 </section>
 <section class="section" aria-labelledby="how-to-read-the-qualification"><div class="wrap"><div class="section-head stacked">
 <h2 id="how-to-read-the-qualification">How to read the qualification</h2></div>
-<p>Final installed checks ran on macOS ARM64. The release carries forward independent Linux and authorized Guard fixture evidence through archive comparisons. The final OpenClaw Ubuntu addendum covers Shadow and locator export. n8n npm Guard qualification combines authorized direct Guard outcomes on both hosts with identical installed payloads and separate npm Shadow results. Three excluded n8n runs contribute no evidence.</p>
+<p>The Claude Ubuntu x64 qualification used full-system emulation with AVX and AVX2 visible to the runtime. For the Agent SDK, keep optional dependencies enabled so the matching native companion is installed. Each row covers the listed action and source on its specified runtime.</p>
 <p>An authenticated action and a matching independent observation have separate meanings. A configured readiness test dispatches zero business actions. Causation remains UNKNOWN for both completed and refused Guard actions.</p></div>
 </section>
 </main>
