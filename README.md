@@ -8,8 +8,7 @@ repository.
 ## Local build and checks
 
 Node.js 22 or newer is required (the browser audit uses Node's WebSocket client).
-Run `npm ci` to install the locked build dependencies.
-`npm ci` installs the locked discovery build dependency. `npm run build`
+Run `npm ci` to install the locked build dependencies. `npm run build`
 produces the explicit public file set in `dist/`.
 `npm run preview` serves it at `http://127.0.0.1:4173` and mirrors the checked-in
 redirects, security headers and custom 404. Restart preview after changing
@@ -18,7 +17,6 @@ redirects, security headers and custom 404. Restart preview after changing
 The build also generates `/llms.txt`, `/observa/install.md` and
 `/observa/compatibility.md` from the public HTML. Maintain package commands,
 qualification scope, plan terms and release status on their source pages.
-The discovery update can ship separately after the coordinated launch.
 
 Run every release-candidate check:
 
