@@ -9,7 +9,8 @@ repository.
 
 Node.js 22 or newer is required (the browser audit uses Node's WebSocket client).
 Run `npm ci` to install the locked build dependencies.
-`npm run build` produces the explicit public file set in `dist/`.
+`npm ci` installs the locked discovery build dependency. `npm run build`
+produces the explicit public file set in `dist/`.
 `npm run preview` serves it at `http://127.0.0.1:4173` and mirrors the checked-in
 redirects, security headers and custom 404. Restart preview after changing
 `_redirects` or `_headers`, which it reads on startup.
@@ -22,6 +23,7 @@ The discovery update can ship separately after the coordinated launch.
 Run every release-candidate check:
 
 ```sh
+npm ci
 npm run build
 npm run test
 npm run audit
@@ -82,9 +84,10 @@ existing routes.
 
 ## Coordinated release staging
 
-The stable product pages identify the approved November 29, 2026 packages and
-their qualified hosts, surfaces, sources and customer tests. The installation guide pins the published npm versions. Historical enrollment and
-licensing language applies to the edition identified in each record.
+The stable product pages identify the current npm packages, qualified hosts,
+surfaces, sources and customer tests. The installation guide and generated
+agent documents use the same pins. Dated release records preserve the package
+identities, enrollment and licensing terms of their editions.
 
 ### Weekly Engineering Journal articles
 

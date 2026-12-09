@@ -26,7 +26,7 @@
   "name": "Observa Edge for n8n",
   "description": "Govern one invoice review in a published n8n workflow on an existing regular main process.",
   "url": "https://mcphersonai.com/observa/n8n",
-  "softwareVersion": "1.5.0",
+  "softwareVersion": "1.5.1",
   "identifier": "@mcpherson-ai/observa-edge-n8n",
   "applicationCategory": "DeveloperApplication",
   "operatingSystem": "macOS ARM64 or Debian 12 on ARM64 or x64",
@@ -48,18 +48,18 @@
 </header>
 <main id="main" tabindex="-1">
 <section class="hero"><div class="wrap"><div class="hero-copy">
-<p class="eyebrow">Observa Basic · 1.5.0</p><h1>Observa Edge for n8n</h1>
+<p class="eyebrow">Observa Basic · 1.5.1</p><h1>Observa Edge for n8n</h1>
 <p class="lead">Govern one invoice review in a published n8n workflow on an existing regular main process.</p><div class="cta-row"><a class="btn primary" href="/observa/install">Installation guide</a><a href="/observa/customer-tests">Customer tests</a></div></div></div>
 </section>
 <section class="section" aria-labelledby="package-and-platform"><div class="wrap"><div class="section-head stacked">
 <h2 id="package-and-platform">Package and platform</h2></div>
-<p><a href="https://registry.npmjs.org/@mcpherson-ai/observa-edge-n8n/1.5.0"><code>@mcpherson-ai/observa-edge-n8n@1.5.0</code></a></p>
+<p><a href="https://registry.npmjs.org/@mcpherson-ai/observa-edge-n8n/1.5.1"><code>@mcpherson-ai/observa-edge-n8n@1.5.1</code></a></p>
 <p>macOS ARM64 or Debian 12 on ARM64 or x64. <a href="/observa/compatibility">See exact runtimes and pairing coverage.</a></p></div>
 </section>
 <section class="section" aria-labelledby="a-governed-invoice-review"><div class="wrap"><div class="section-head stacked">
 <h2 id="a-governed-invoice-review">A governed invoice review</h2></div>
 <p>In stock n8n 2.45.7 regular mode, a published Webhook POST connects to one terminal Observa Review Invoice node. The service owner binds that workflow, node, physical SQLite database and one invoice ID. On the admitted route Guard changes the selected row from NEW at revision 0 to REVIEWED at revision 1. A protected request is refused before the update.</p>
-<p>Qualification covers a single main process, one item and the fixed invoice schema. Queue workers, other workflow nodes, manual executions and arbitrary SQL are outside this boundary.</p></div>
+<p>Qualification covers n8n 2.45.7 in a stock regular single-main process, with one item and the fixed invoice schema. Use that exact n8n version in staging for the documented tests. Other n8n versions are outside this release’s qualification. Evaluate them separately in staging. Other nodes, manual executions, queue workers and arbitrary SQL are outside this boundary.</p><p><a href="/trust#failure">Read failure behavior and recovery</a> before enabling Guard.</p></div>
 </section>
 <section class="section" aria-labelledby="verify-the-selected-row-with-lite"><div class="wrap"><div class="section-head stacked">
 <h2 id="verify-the-selected-row-with-lite">Verify the selected row with Lite</h2></div>

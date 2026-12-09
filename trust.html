@@ -34,18 +34,18 @@
 <main id="main" tabindex="-1">
 <section class="hero"><div class="wrap "><div class="hero-copy"><div class="eyebrow">Trust</div>
 <h1>Know what you are connecting.<br>Know what remains unproven.</h1>
-<p class="lead">Understand the released packages, the information Hosted handles and the limits of the historical beta before connecting a workflow.</p>
+<p class="lead">Review what Edge controls, what Lite verifies and what the Dashboard handles before connecting a workflow.</p>
 <p>For stable Edge and Lite, see the <a href="/docs#stable-guides">product guides</a>.</p>
 <div class="cta-row"><a href="/evidence#limitations">Canonical limitations →</a></div>
 </div>
 </div>
 </section>
 <section class="section mist" aria-labelledby="edge-basic-trust"><div class="wrap">
-<div class="section-head stacked"><h2 id="edge-basic-trust">Historical beta · Edge Basic local authority and retention</h2></div>
+<div class="section-head stacked"><h2 id="edge-basic-trust">Archived OpenClaw beta · Local authority and retention</h2></div>
 
-<p>Guard relies on the locally verified installation-bound grant, current policy, owner activation and required signed admission evidence on a covered route. Covered checks can operate offline within the valid grant window. Going offline or disabling Guard does not pause that window. Use local disable to end active Guard. Pending and replay-protection records remain available for safe handling.</p>
+<p>In this beta, Guard relied on the locally verified installation-bound grant, current policy, owner activation and required signed admission evidence on a covered route. Covered checks can operate offline within the valid grant window. Going offline or disabling Guard does not pause that window. Use local disable to end active Guard. Pending and replay-protection records remain available for safe handling.</p>
 <p>Completed ordinary activity uses a rolling 72 verified hours. Power-off, suspend or other unverifiable intervals can extend its calendar age. Required signed custody, unresolved UNKNOWN and replay-protection state can persist longer. Storage is finite. When required admission evidence cannot be committed, the covered request is held before it proceeds.</p>
-<p><a href="/observa/edge-basic#coverage">Scope and exclusions</a> · <a href="/privacy#edge-basic-data">Application and local data</a> · <a href="/evidence#edge-basic-evidence">Qualification limits</a></p>
+<p><a href="/observa/edge-basic#coverage">Scope and exclusions</a> · <a href="/privacy#edge-basic-data">Application and local data</a> · <a href="/evidence#edge-basic-beta-evidence">Beta qualification limits</a></p>
 </div></section>
 <section class="section " aria-labelledby="authority"><div class="wrap"><div class="section-head stacked"><span class="legacy-anchor" id="posture-title" aria-hidden="true"></span><span class="legacy-anchor" id="counterfactual-title" aria-hidden="true"></span><span class="legacy-anchor" id="notequal-title" aria-hidden="true"></span><span class="legacy-anchor" id="inspect-bound-title" aria-hidden="true"></span><span class="legacy-anchor" id="mapping-title" aria-hidden="true"></span><span class="legacy-anchor" id="notdo-title" aria-hidden="true"></span><span class="legacy-anchor" id="safety-next-title" aria-hidden="true"></span>
 <h2 id="authority">Authority stays with your systems.</h2>
@@ -77,10 +77,13 @@
 </div>
 </section>
 <section class="section " aria-labelledby="failure"><div class="wrap"><div class="section-head stacked">
-<h2 id="failure">Missing evidence does not become success.</h2>
-</div>
-<p>A completed action, a SHADOW decision and a system-of-record outcome are separate records. Incomplete evidence remains uncertain. OpenClaw local views report truncation and rejected-record warnings; a healthy connection is not proof that every action was captured.</p>
-<p>UNCERTAIN remains uncertain. A matching fixture does not establish external qualification.</p>
+<h2 id="failure">When a check fails</h2></div>
+<ul class="list">
+<li><strong>Before execution on a covered Edge route.</strong> Shadow previews the decision and withholds the operation. In Guard, a refusal or missing required admission prevents the covered action from proceeding. Tools and paths outside the qualified integration run under their own controls.</li>
+<li><strong>After admission.</strong> An interrupted write or readback can leave an unknown outcome. The action may already have had an effect. On the qualified n8n route, an unresolved admission blocks new admissions across restart. Preserve the installation state and inspect the target and signed evidence before retrying.</li>
+<li><strong>Lite verification.</strong> Missing, stale, ambiguous, unavailable or unauthorized source evidence can produce UNKNOWN. Setup or evidence-integrity failures can stop the check before it issues a receipt. Use the latest authenticated result for the selected source and target.</li>
+<li><strong>Dashboard and local operation.</strong> Basic runs independently of Hosted. For a Standard change, wait for the installation to acknowledge the approved revision. Check actual Guard status on the local installation.</li>
+</ul><p><a href="/observa/troubleshooting">Troubleshoot by package</a> · <a href="/observa/compatibility">Check the covered routes and sources</a></p>
 </div>
 </section>
 <section class="section mist" aria-labelledby="impact"><div class="wrap"><div class="section-head stacked">
@@ -91,12 +94,14 @@
 </div>
 </section>
 <section class="section " aria-labelledby="infrastructure"><div class="wrap"><div class="section-head stacked">
-<h2 id="infrastructure">Package facts and Hosted commitments are different.</h2>
+<h2 id="infrastructure">Local storage and Hosted commitments</h2>
 </div>
-<ul class="list"><li>OpenClaw’s released request path documents verified TLS to the endpoint bound at pairing. This does not establish encryption at rest or all Hosted infrastructure controls.</li>
+<p>McPherson AI LLC is founder-led. <a href="/about#founder">Meet founder Blake McPherson</a> or use the <a href="/observa/support">account, billing and security contact channels</a>.</p>
+<ul class="list"><li><strong>Local storage.</strong> Use owner-restricted installation files and your host’s storage controls. Local evidence retention depends on the <a href="/observa#plans">product and plan</a>; unresolved records can remain longer.</li>
+<li><strong>Encryption.</strong> The versioned OpenClaw observer documents verified TLS to the endpoint bound at pairing. This site makes no blanket encryption-at-rest commitment for local or Hosted data.</li>
 <li>Local Node verifies a signed installation manifest and component hashes. Updates are operator-invoked; the package download alone does not start runtime collection.</li>
 <li>OpenClaw runs inside its host gateway. Local Node runs an operator-started local process. Neither fact establishes a least-privilege guarantee for your host configuration.</li>
-<li>Hosted handles account, credential-identity, evidence and security records. Operational backups and administrative access are part of that boundary. The <a href="/privacy">Privacy notice</a> describes these uses and deletion limits. No universal record-retention period, backup-erasure deadline, hosting-region promise or incident-notification deadline is offered here.</li>
+<li>Hosted handles account and subscription records, configuration and installation status, operational and security records, and information you submit through Feedback. In compatible Claude Edge setups, the owner can opt in to share an authenticated mode observation. Operational backups and administrative access are part of that boundary. The <a href="/privacy">Privacy notice</a> describes these uses and deletion limits. No universal record-retention period, backup-erasure deadline, hosting-region promise or incident-notification deadline is offered here.</li>
 </ul>
 </div>
 </section>

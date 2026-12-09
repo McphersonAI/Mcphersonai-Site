@@ -122,20 +122,27 @@ for (const posture of ['OBSERVER PACKAGES: SHADOW ONLY', 'AUTHORITY NONE', 'ENFO
   check(getting.includes(posture), 'legacy observer guidance: ' + posture);
 }
 const beta = pages.get('observa/edge-basic.html');
-check(/Guard enrollment remains restricted/i.test(beta), 'historical beta Guard enrollment');
+check(beta.includes('Guard enrollment was restricted') && beta.includes('without beta enrollment'), 'archived beta and current Guard enrollment must be distinguished');
 
 const stablePackages = [
-  ['openclaw', '@mcpherson-ai/observa-edge-basic-openclaw', '1.4.0'],
-  ['n8n', '@mcpherson-ai/observa-edge-n8n', '1.5.0'],
-  ['claude', '@mcpherson-ai/observa-edge-basic-claude', '0.3.0'],
-  ['lite', '@mcpherson-ai/observa-lite', '0.4.0']
+  ['openclaw', '@mcpherson-ai/observa-edge-basic-openclaw', '1.4.1'],
+  ['n8n', '@mcpherson-ai/observa-edge-n8n', '1.5.1'],
+  ['claude', '@mcpherson-ai/observa-edge-basic-claude', '0.3.1'],
+  ['lite', '@mcpherson-ai/observa-lite', '0.4.1']
 ];
 const installGuide = pages.get('observa/install.html') || '';
+const currentRelease = match(pages.get('releases.html'), /(<section[^>]*aria-labelledby="standard-release">[\s\S]*?<\/section>)/);
+const agentCatalog = await readFile(join(root, 'llms.txt'), 'utf8');
+const installMarkdown = await readFile(join(root, 'observa/install.md'), 'utf8');
 for (const [slug, packageName, version] of stablePackages) {
   const page = pages.get(`observa/${slug}.html`) || '';
   const visible = page.replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi, '');
   check(visible.includes(packageName) && visible.includes(version), slug + ': approved package and version');
-  check(installGuide.includes(packageName + '@' + version), slug + ': pinned installation specifier');
+  const specifier = packageName + '@' + version;
+  check(installGuide.includes(specifier) && installMarkdown.includes(specifier) && agentCatalog.includes(specifier),
+    slug + ': pinned installation and discovery specifier');
+  check(currentRelease.includes('https://registry.npmjs.org/' + packageName + '/' + version) && currentRelease.includes(specifier),
+    slug + ': current release metadata link');
   const structured = [...page.matchAll(/<script\b[^>]*type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/gi)];
   const nodes = structured.flatMap(([, json]) => {
     try {

@@ -23,5 +23,12 @@ for(const file of assets){
   const source = generated.get(relative(root, file)) ?? await readFile(resolve('.'+path));
   if(!served.length||hash(served)!==hash(built)||hash(built)!==hash(source)) errors.push(`${path}: source/build/served byte mismatch`);
 }
+for (const route of ['/observa/install', '/observa/compatibility']) {
+  const response = await fetch(baseUrl + route, { method: 'HEAD', redirect: 'manual' });
+  const link = response.headers.get('link') || '';
+  if (response.status !== 200 || !link.includes(`<${route}.md>; rel="alternate"; type="text/markdown"`) || !link.includes('</llms.txt>; rel="describedby"')) {
+    errors.push(`${route}: missing Markdown or catalog discovery header`);
+  }
+}
 if(errors.length){console.error('Public-asset audit failed:\n'+errors.join('\n'));process.exit(1);}
 console.log(`Public-asset audit passed: ${assets.length} assets returned 200, correct MIME types and identical source/build/served SHA-256 digests.`);

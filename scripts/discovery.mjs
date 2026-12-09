@@ -73,6 +73,7 @@ export async function discoveryFiles(root) {
     ...required(home, 'section[aria-labelledby="built-on"]').querySelectorAll('article').map(card =>
       '**' + required(card, 'h3').text + '.** ' + required(card, 'p').text
     ),
+    inline(required(products, '#n8n-coverage-summary')),
     '**' + required(edge, '#start-in-shadow').text + '.** ' + required(edge, 'section[aria-labelledby="start-in-shadow"] p').text,
     required(compatibility, 'section[aria-labelledby="membership-and-selection"] p').text,
     '### Availability and plans',
@@ -86,6 +87,10 @@ export async function discoveryFiles(root) {
       ['Installation commands and local tests (Markdown)', '/observa/install.md'],
       ['Compatibility matrix and pairing scope (Markdown)', '/observa/compatibility.md'],
       ['Product documentation', '/docs'],
+      ['Observa terms', '/observa#observa-terms'],
+      ['Dashboard and Wizard setup', '/getting-started#dashboard-wizard'],
+      ['Failure behavior and data handling', '/trust#failure'],
+      ['Current Edge Basic qualification', '/evidence#edge-basic-evidence'],
       ['Observa Edge', '/observa/edge'],
       ['Observa Lite', '/observa/lite'],
       ['Testing standalone and paired installations', '/observa/customer-tests'],
