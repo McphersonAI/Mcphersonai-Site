@@ -107,6 +107,7 @@ export function communityTree(matrix, install, lite, edges) {
       : capability[profile.id],
     [
       choice('match', 'This fits my setup', next),
+      ...(profile.id === 'lite' ? [] : [choice('whatsapp', 'Govern an individual WhatsApp text', paired ? 'whatsapp-delivery' : 'whatsapp-candidate')]),
       ...(profile.messaging ? [choice('live-messaging', 'I need live Slack or Telegram delivery', 'outside-live-messaging')] : []),
       ...matchOptions
     ],
@@ -134,6 +135,12 @@ export function communityTree(matrix, install, lite, edges) {
     'outside-scope': outcome('outside-scope', 'This setup is outside current coverage',
       'Check the supported setups for your platform or share the coverage you need.',
       [matrixLink, giveFeedback]),
+    'whatsapp-candidate': outcome('needs-input', 'Review WhatsApp candidate compatibility',
+      'Use the explicit governed action for the selected runtime on the qualified macOS ARM64 host. The owner binds one individual recipient. Confirm channel availability before installation.',
+      [link('Review the WhatsApp matrix', compatibility + '#whatsapp-candidate'), link('Check release status', '/releases#whatsapp-candidate')]),
+    'whatsapp-delivery': outcome('outside-scope', 'Check WhatsApp delivery evidence separately',
+      'Lite has no qualified WhatsApp status reader. A signed API acceptance alone cannot establish delivery. Meta reported a subsequent account-restriction failure in the n8n test.',
+      [link('Read the qualification limits', compatibility + '#whatsapp-candidate')]),
     'outside-live-messaging': outcome('outside-scope', 'Live messaging is outside current coverage',
       profiles.openclaw.messaging,
       [link('Review OpenClaw messaging coverage', profiles.openclaw.product + '#eight-routes-under-local-control'), giveFeedback]),

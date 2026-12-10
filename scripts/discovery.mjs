@@ -95,8 +95,11 @@ export async function discoveryFiles(root, providedTree) {
     required(plans, '.grid + p').text,
     '### Public npm installations',
     packageSpecs.map(spec => '- `' + spec + '`').join('\n'),
+    '### WhatsApp prerelease versions',
+    'Use the [candidate release record](https://mcphersonai.com/releases#whatsapp-candidate) for versions, archive checksums and availability. Delivery and human acknowledgment require separate evidence.',
     '## Documentation',
     [
+      ['WhatsApp runtime qualification', '/observa/compatibility#whatsapp-candidate'],
       ['Community Tree decision graph (JSON)', tree.formats.json],
       ['Community Tree guide (Markdown)', tree.formats.markdown],
       ['Getting Started with the Community Tree', tree.path],

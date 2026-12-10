@@ -5,6 +5,10 @@ required. Every committed file is public; keep credentials, private documents,
 private infrastructure identifiers and unapproved customer material out of this
 repository.
 
+## WhatsApp release candidate discovery
+
+Getting Started offers the four governed WhatsApp runtime paths and a separate route for downstream delivery questions. The Community Tree JSON and Markdown, installation guide, compatibility matrix, and llms.txt use the same evidence limits. Check the public release record before installing a candidate.
+
 ## Local build and checks
 
 Node.js 22 or newer is required (the browser audit uses Node's WebSocket client).
