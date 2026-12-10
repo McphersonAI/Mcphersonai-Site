@@ -3,14 +3,27 @@ export const communityRoute = '/observa/community';
 const compatibility = '/observa/compatibility';
 const tests = '/observa/customer-tests';
 const feedback = '#feedback';
-const link = (label, href) => ({ label, href: href.startsWith('#') ? communityRoute + href : href });
+const link = (label, href, action) => ({ label, href: href.startsWith('#') ? communityRoute + href : href, ...(action && { action }) });
 const choice = (id, label, next, description) => ({ id, label, description, next });
-const question = (stage, title, description, choices, details, links) =>
-  ({ stage, title, description, choices, details, links });
+const question = (stage, title, description, choices, details, links, qualification) =>
+  ({ stage, title, description, choices, details, links, qualification });
 const outcome = (status, title, description, links, guidance, packages, requirements) =>
-  ({ stage: 'Next steps', status, title, description, links, guidance, packages, requirements });
-const confirmSetup = 'I’ve checked the requirements. Show install and test steps.';
-const matchSource = 'Match one of these source configurations.';
+  ({ stage: status === 'recommended' ? steps[3] : status === 'explore' ? steps[0] : steps[2],
+    status, title, description, links, guidance, packages, requirements });
+const steps = ['Goal', 'Workflow', 'Compatibility', 'Install & test'];
+const confirmSetup = 'My setup meets the requirements above.';
+const capability = {
+  openclaw: 'Preview selected file actions, a fixed command and simulated message sends before they run.',
+  n8n: 'Check whether a covered invoice review can go ahead in a published n8n workflow.',
+  'claude-messages': 'Check whether your app’s invoice tool can run in a supported Claude Messages conversation.',
+  'claude-agent': 'Check whether your app’s invoice tool can run in a supported Claude Agent session.',
+  lite: 'Read an authorized record or file and compare what you find with the expected result.'
+};
+const sourceBenefit = {
+  inventory: 'Check the inspection status of a lot at a depot.',
+  odoo: 'Check whether a lead is active for a selected company.',
+  local: 'Check the contents of a selected file or the status of an invoice.'
+};
 
 function required(root, selector) {
   const node = root.querySelector(selector);
@@ -40,14 +53,16 @@ export function communityTree(matrix, install, lite, edges) {
     const actions = edges[guide]?.querySelectorAll('[data-community-action]').map(node => node.text.trim()) ?? [];
     const binding = edges[guide] && required(edges[guide], '[data-community-binding]').text.trim();
     if (id !== 'lite' && (!actions.length || !binding)) throw new Error('Missing action or binding: ' + id);
-    return [id, { label, host, boundary, product, installLink, packageSpec, actions, binding }];
+    const messaging = id === 'openclaw' && required(edges[guide], '[data-community-messaging]').text.trim();
+    return [id, { id, label, host, boundary, product, installLink, packageSpec, actions, binding, messaging }];
   }));
   const matrixLink = link('Check the compatibility matrix', compatibility + '#qualified-installations');
   const limits = link('Read the evidence limits', '/evidence#limitations');
   const giveFeedback = link('Share a compatibility gap', feedback);
-  const standalone = link('Run the standalone test', tests + '#test-one-installation');
+  const standalone = link('Run your first test', tests + '#test-one-installation', 'test');
   const start = 'objective';
-  const authority = 'This guide checks fit from your answers. Setup, source access, pairing and any move from Shadow to Guard require the appropriate local owner authorization.';
+  const adoption = 'Observa Basic is free, runs locally and needs no account.';
+  const authority = 'Use a sample workflow for your first test. The installation owner authorizes setup, source access, pairing and any move from Shadow to Guard.';
   const matchOptions = [
     choice('outside-scope', 'Something differs', 'outside-scope'),
     choice('unknown', 'I still need to check', 'unknown-configuration')
@@ -75,48 +90,49 @@ export function communityTree(matrix, install, lite, edges) {
   const liteSourceChoices = ['inventory', 'odoo', 'local'].map(id => {
     const item = required(lite, `li[data-community-source="${id}"]`);
     const name = required(item, 'strong').text;
-    return choice(id, name.replace(/\.$/, ''), 'lite-source-ready', item.text.slice(name.length).trim());
+    return {
+      ...choice(id, name.replace(/\.$/, ''), 'lite-host-' + id, sourceBenefit[id]),
+      qualification: item.text.slice(name.length).trim()
+    };
   });
   const liteAuthorization = 'Confirm owner-authorized read access to the exact sample record or physical file you want to check.';
-  const fitQuestion = (profile, next) => question(
-    'Compatibility', `Does your setup match ${profile.label}’s qualified configuration?`,
-    'Check your host, versions and the specific action or source you plan to use.',
-    [choice('match', 'Everything matches', next), ...matchOptions],
-    setupRequirements(profile),
-    [link('Check the product guide', profile.product), matrixLink]
+  const fitQuestion = (profile, next, paired = false) => question(
+    steps[2], `Does ${profile.label} fit your workflow?`,
+    paired && profile.id === 'openclaw'
+      ? 'Pair Edge and Lite for an enrolled file write. Edge checks the request and Lite checks the resulting file.'
+      : capability[profile.id],
+    [
+      choice('match', 'This fits my setup', next),
+      ...(profile.messaging ? [choice('live-messaging', 'I need live Slack or Telegram delivery', 'outside-live-messaging')] : []),
+      ...matchOptions
+    ],
+    setupRequirements(profile).filter(requirement => requirement !== profile.messaging),
+    [link('Read the product guide', profile.product), matrixLink],
+    profile.messaging || undefined
   );
   const nodes = {
-    [start]: question('Objective', 'What do you want to govern?', undefined, [
-      choice('control', 'Control an agent action', 'edge-runtime', 'Use Edge to evaluate a covered request before it runs.'),
-      choice('verify', 'Verify a business outcome', 'lite-host', 'Use Lite to check what an authorized source actually shows.'),
-      choice('both', 'Control an action and verify its outcome', 'paired-runtime', 'Use Edge and Lite together when the action and source can pair.'),
-      choice('explore', 'Explore my options', 'explore', 'Compare your options before choosing a setup.')
+    [start]: question(steps[0], 'What would you like to do?', adoption, [
+      choice('control', 'Control an agent action', 'edge-runtime', 'Preview a covered action with Edge. The owner can enable Guard to refuse a request before it runs.'),
+      choice('verify', 'Check that work got done', 'lite-source', 'Choose Lite to check the result in an authorized record or file.'),
+      choice('both', 'Control the action and check the result', 'paired-runtime', 'Pair Edge and Lite for a supported action and source.'),
+      choice('explore', 'Compare my options', 'explore', 'See how the products fit different goals.')
     ]),
-    'edge-runtime': question('Compatibility', 'Where does the action run?', 'Select the runtime that runs the action you want to govern.', runtimeChoice('edge-')),
-    'paired-runtime': question('Compatibility', 'Where does the action run?', 'Select the runtime that runs the action you want to govern and verify.', runtimeChoice('paired-')),
-    'lite-host': fitQuestion(profiles.lite, 'lite-source'),
-    'lite-source': question('Compatibility', 'What source holds the outcome?', 'Select a source covered by the Lite product guide.', [
+    'edge-runtime': question(steps[1], 'Where does the action run?', 'Choose the platform that runs the action you want to control.', runtimeChoice('edge-')),
+    'paired-runtime': question(steps[1], 'Where does the action run?', 'Choose the platform that runs the action whose result you want to check.', runtimeChoice('paired-')),
+    'lite-source': question(steps[1], 'Where can you check the result?', 'Choose the record or file that shows whether the work happened.', [
       ...liteSourceChoices,
       ...sourceOptions
-    ], undefined, [link('Read the supported source guide', '/observa/lite#choose-a-supported-source')]),
-    'lite-source-ready': question('Compatibility', 'Can Lite read the selected source?', liteAuthorization, [
-      choice('ready', 'I have authorized read access', 'lite-result'), ...sourceReadyOptions
-    ]),
-    'lite-result': {
-      ...outcome('recommended', 'Observa Lite',
-        'Use Lite to make a fresh read and compare it with the expected state. A matching observation leaves causation unknown.',
-        [link('Install Lite', profiles.lite.installLink), standalone, link('Choose and configure your source', '/observa/lite#choose-a-supported-source'), limits],
-        ['Install and configure Lite in an owner-controlled local home.', 'Run the standalone test and inspect the signed observation.'],
-        [profiles.lite.packageSpec],
-        [...setupRequirements(profiles.lite), liteAuthorization]),
-      eligibleSources: liteSourceChoices.map(({ label, description }) => label + '. ' + description)
-    },
+    ], liteSourceChoices.map(({ label, qualification }) => label + '. ' + qualification),
+    [link('Read the supported source guide', '/observa/lite#choose-a-supported-source')]),
     explore: outcome('explore', 'Explore Observa',
       'Start with one covered action or one outcome you can check independently.',
       [link('Compare Edge and Lite', '/observa'), matrixLink, link('Review plans and pricing', '/observa#plans'), limits]),
-    'outside-scope': outcome('outside-scope', 'This configuration is outside the qualified matrix',
-      'Use the matrix and runtime guides to find a qualified host, version, surface and action or source.',
+    'outside-scope': outcome('outside-scope', 'This setup is outside current coverage',
+      'Check the supported setups for your platform or share the coverage you need.',
       [matrixLink, giveFeedback]),
+    'outside-live-messaging': outcome('outside-scope', 'Live messaging is outside current coverage',
+      profiles.openclaw.messaging,
+      [link('Review OpenClaw messaging coverage', profiles.openclaw.product + '#eight-routes-under-local-control'), giveFeedback]),
     'unknown-configuration': outcome('needs-input', 'Confirm the exact configuration',
       'Identify the runtime, host, installed versions and specific action or source, then return to the guide.',
       [matrixLink, giveFeedback]),
@@ -130,16 +146,35 @@ export function communityTree(matrix, install, lite, edges) {
       'Ask the source owner to authorize a scoped local read or choose a different qualified test source.',
       [link('Review supported source requirements', '/observa/lite#choose-a-supported-source'), matrixLink])
   };
+  for (const { id, label, qualification } of liteSourceChoices) {
+    const result = 'lite-result-' + id;
+    nodes['lite-host-' + id] = fitQuestion(profiles.lite, 'lite-source-ready-' + id);
+    nodes['lite-source-ready-' + id] = question(steps[2], 'Can Lite read this source?',
+      liteAuthorization,
+      [choice('ready', 'I have authorized read access', result), ...sourceReadyOptions],
+      [label + '. ' + qualification]);
+    nodes[result] = outcome('recommended', 'Set up Observa Lite',
+      sourceBenefit[id] + ' Use Lite to compare a fresh read with the outcome you expected.',
+      [link('Install Lite', profiles.lite.installLink, 'install'), standalone,
+        link('Choose and configure your source', '/observa/lite#choose-a-supported-source'), limits],
+      ['Install and configure Lite in an owner-controlled local home.',
+        'Run the standalone test and inspect the signed observation. A match describes the state of the source at the time of the read. Causation remains unknown.'],
+      [profiles.lite.packageSpec],
+      [...setupRequirements(profiles.lite), label + '. ' + qualification, liteAuthorization]);
+  }
   for (const [id, profile] of Object.entries(profiles).filter(([id]) => id !== 'lite')) {
     nodes['edge-' + id] = fitQuestion(profile, 'edge-result-' + id);
-    nodes['edge-result-' + id] = outcome('recommended', `Observa Edge for ${profile.label}`,
-      'Start in Shadow and inspect the covered request with zero target dispatches. Guard on the qualified route requires explicit local owner consent.',
-      [link('Install Edge', profile.installLink), standalone, link('Review runtime coverage', profile.product), limits],
-      ['Install Edge for your runtime.', 'Run the standalone test on a synthetic or staging target and inspect the result.'],
+    nodes['edge-result-' + id] = outcome('recommended', `Set up Observa Edge for ${profile.label}`,
+      'Preview how Edge would handle a covered action before it runs.',
+      [link('Install Edge', profile.installLink, 'install'), standalone, link('Review runtime coverage', profile.product), limits],
+      ['Start in Shadow and inspect the covered request with zero target dispatches. Guard requires explicit local owner consent.',
+        'Run the standalone test on a synthetic or staging target and inspect the result.'],
       [profile.packageSpec], setupRequirements(profile));
-    nodes['paired-' + id] = fitQuestion(profile, 'paired-source-' + id);
-    nodes['paired-source-' + id] = question('Compatibility', 'Can Lite read the paired source?',
-      'Confirm the Lite host requirements and the exact owner-authorized source for this action.',
+    nodes['paired-' + id] = fitQuestion(profile, 'paired-source-' + id, true);
+    nodes['paired-source-' + id] = question(steps[2], 'Can Lite read the result of this action?',
+      id === 'openclaw'
+        ? 'Pairing covers one enrolled file write. Lite needs authorized read access to that same file.'
+        : 'Lite needs authorized read access to the same invoice row the action targets.',
       [
         choice('ready', 'The Lite host and source match, and I have authorized access', 'paired-result-' + id),
         ...sourceReadyOptions, sourceOptions[0],
@@ -148,16 +183,17 @@ export function communityTree(matrix, install, lite, edges) {
       pairedRequirements(profile),
       [link('Review pairing scope', compatibility + '#membership-and-selection'), link('Review runtime coverage', profile.product)]
     );
-    nodes['paired-result-' + id] = outcome('recommended', `Edge for ${profile.label} and Lite`,
-      'Start both modules independently. Pair a separate Lite home to the same physical source as the covered Edge action. Edge and Lite supply distinct evidence, and causal attribution remains unknown.',
+    nodes['paired-result-' + id] = outcome('recommended', `Set up Edge for ${profile.label} and Lite`,
+      'Preview the covered action with Edge, then use Lite to independently check the result in the linked source.',
       [
-        link('Install Edge', profile.installLink), link('Install Lite', profiles.lite.installLink), standalone,
+        link('Install Edge', profile.installLink, 'install'), link('Install Lite', profiles.lite.installLink, 'install'), standalone,
         link('Enroll the matching source', tests + '#enroll-a-source-for-optional-pairing'),
         link('Run the reciprocal pairing checks', tests + '#reciprocal'), limits
       ],
       [
         'Use the coordinated package versions for both modules and start Edge in Shadow.',
-        'Run standalone tests, confirm the identities and binding locally, then pair and test in both directions. The readiness check dispatches zero business actions.'
+        'Run standalone tests, confirm the identities and binding locally, then pair and test in both directions. The readiness check dispatches zero business actions.',
+        'Edge records the action and Lite records the observed result. Causal attribution remains unknown.'
       ],
       [profile.packageSpec, profiles.lite.packageSpec],
       [...setupRequirements(profile), ...pairedRequirements(profile)]);
@@ -165,8 +201,9 @@ export function communityTree(matrix, install, lite, edges) {
   return {
     schemaVersion: 1,
     path: communityRoute,
-    instructions: 'Begin at start. At a question, select a choice only when the answer is known and follow next. Ask for missing information or use an explicit unknown choice. A recommendation requires a terminal node with status recommended and all of its requirements met. When eligibleSources is present, one source must match. Resolve href values against the site origin.',
+    instructions: 'Begin at start. At a question, select a choice only when the answer is known and follow next. Ask for missing information or use an explicit unknown choice. A recommendation requires a terminal node with status recommended and all of its requirements met. Resolve href values against the site origin.',
     authority,
+    steps,
     start,
     nodes,
     resources: {
@@ -175,8 +212,8 @@ export function communityTree(matrix, install, lite, edges) {
       journal: link('Engineering Journal', '/engineering-journal'),
       plans: link('Plans and pricing', '/observa#plans'),
       customization: link('Eligible customization', '/getting-started#dashboard-wizard'),
-      feedback: link('Private product feedback', feedback),
-      demo: { status: 'planned', ...link('n8n demonstration', '#n8n-demo'), guide: link('n8n runtime guide', '/observa/n8n') }
+      feedback: { ...link('Private product feedback', feedback), channel: link('Email private feedback', 'mailto:admin@mcphersonai.com?subject=Observa%20Community%20Tree%20feedback') },
+      demo: { status: 'planned', ...link('n8n demonstration', '#n8n-demo'), guide: link('Read the n8n runtime guide', '/observa/n8n') }
     }
   };
 }
@@ -187,35 +224,60 @@ function escapeHtml(value) {
 }
 
 const panelId = id => 'tree-' + id;
-const renderLink = ({ label, href }) => `<a href="${escapeHtml(href)}">${escapeHtml(label)}</a>`;
+function renderLink({ label, href, action }) {
+  const style = action ? ` class="btn${action === 'install' ? ' primary' : ''}"` : '';
+  return `<a${style} href="${escapeHtml(href)}">${escapeHtml(label)}</a>`;
+}
+
+function checklist(items, tag = 'ul') {
+  return `<${tag} class="tree-checklist">${items.map(item => `<li>${escapeHtml(item)}</li>`).join('')}</${tag}>`;
+}
+
+function progress(steps, current) {
+  return `<ol class="tree-progress" aria-label="Onboarding progress">${steps.map((step, index) =>
+    `<li${step === current ? ' aria-current="step"' : ''}><span aria-hidden="true">${index + 1}</span>${escapeHtml(step)}</li>`
+  ).join('')}</ol>`;
+}
 
 export function communityHtml(tree) {
+  const predecessors = Object.fromEntries(Object.keys(tree.nodes).map(id => [id, new Set()]));
+  for (const [id, node] of Object.entries(tree.nodes)) {
+    for (const option of node.choices || []) predecessors[option.next].add(id);
+  }
+
   return Object.entries(tree.nodes).map(([id, node]) => {
-    const list = (items, tag) => items?.length
-      ? `<${tag} class="tree-checklist">${items.map(item => `<li>${escapeHtml(item)}</li>`).join('')}</${tag}>`
-      : '';
+    const [previous] = predecessors[id];
+    const backId = predecessors[id].size === 1 ? previous : tree.start;
+    const back = id === tree.start ? '' :
+      `<a class="tree-back" href="#${panelId(backId)}" data-tree-back data-fallback="#${panelId(backId)}">${backId === tree.start ? 'Back to goals' : 'Back'}</a>`;
     const options = node.choices?.map(({ next, label, description }) =>
       `<li><a class="tree-choice" href="#${panelId(next)}"><strong>${escapeHtml(label)}</strong>${description ? `<span>${escapeHtml(description)}</span>` : ''}</a></li>`
     ).join('');
-    const actions = node.links ? `<ul class="tree-links">${node.links.map(action => `<li>${renderLink(action)}</li>`).join('')}</ul>` : '';
+    const actions = node.links ? `<ul class="tree-links${node.requirements ? ' tree-actions' : ''}">${node.links.map(action =>
+      `<li${action.action ? ' class="tree-action"' : ''}>${renderLink(action)}</li>`
+    ).join('')}</ul>` : '';
     const description = node.description ? `<p class="tree-description">${escapeHtml(node.description)}</p>` : '';
-    const eligibleSources = node.eligibleSources
-      ? `<p class="tree-condition">${matchSource}</p>${list(node.eligibleSources, 'ul')}`
-      : '';
+    const technical = node.details
+      ? `<details class="tree-technical"><summary>Review compatibility details</summary>${checklist(node.details)}</details>` : '';
     const nextSteps = node.requirements
-      ? `<p class="tree-condition">Recommended when your setup meets these requirements.</p>
-         ${list(node.requirements, 'ul')}
-         ${eligibleSources}
-         <details class="tree-confirm"><summary>${escapeHtml(confirmSetup)}</summary>${description}${list(node.guidance, 'ol')}${actions}</details>`
+      ? `<details class="tree-confirm"><summary>Confirm compatibility</summary>
+         ${checklist(node.requirements)}
+         <label class="tree-attest"><input type="checkbox" autocomplete="off"> ${escapeHtml(confirmSetup)}</label>
+         <div class="tree-ready">
+           ${actions}
+           <details class="tree-technical"><summary>First-test guidance</summary>${checklist(node.guidance, 'ol')}</details>
+         </div>
+       </details>`
       : actions;
     return `<section class="tree-panel${id === tree.start ? ' tree-start' : ''}" id="${panelId(id)}" tabindex="-1" aria-labelledby="${panelId(id)}-title">
-  <p class="tree-stage">${escapeHtml(node.stage)}</p>
+  ${progress(tree.steps, node.stage)}
+  ${back}
   <h2 id="${panelId(id)}-title">${escapeHtml(node.title)}</h2>
-  ${node.requirements ? '' : description}
-  ${list(node.details, 'ul')}
+  ${description}
+  ${node.qualification ? `<p class="tree-qualification">${escapeHtml(node.qualification)}</p>` : ''}
+  ${technical}
   ${options ? `<ul class="tree-choices">${options}</ul>` : ''}
   ${nextSteps}
-  ${id === tree.start ? '' : '<a class="tree-reset" href="#tree-objective">Change your objective</a>'}
 </section>`;
   }).join('\n');
 }
@@ -227,13 +289,16 @@ export function communityMarkdown(tree) {
     '# Observa Community Tree',
     `Decision schema version ${tree.schemaVersion}. [JSON decision tree](${path}.json) · [Interactive guide](${path})`,
     tree.instructions,
+    'Steps: ' + tree.steps.join(' → '),
     tree.authority,
     `Start at [${tree.nodes[tree.start].title}](${path}#${panelId(tree.start)}).`
   ];
   for (const [id, node] of Object.entries(tree.nodes)) {
     blocks.push(`## ${node.title} — \`${id}\``);
     if (node.status) blocks.push(`Status: \`${node.status}\``);
+    blocks.push('Step: ' + node.stage);
     if (node.description) blocks.push(node.description);
+    if (node.qualification) blocks.push(node.qualification);
     if (node.details) blocks.push(node.details.map(item => '- ' + item).join('\n'));
     if (node.choices) {
       blocks.push(node.choices.map(({ next, label, description }) =>
@@ -241,21 +306,23 @@ export function communityMarkdown(tree) {
       ).join('\n'));
     }
     if (node.requirements) {
-      blocks.push('Recommended when your setup meets these requirements.', node.requirements.map(item => '- ' + item).join('\n'));
+      blocks.push('Confirm that your setup meets these requirements before opening the install and test steps.', node.requirements.map(item => '- ' + item).join('\n'));
     }
-    if (node.eligibleSources) blocks.push(matchSource, node.eligibleSources.map(item => '- ' + item).join('\n'));
     if (node.packages) blocks.push(node.packages.map(spec => '- \`' + spec + '\`').join('\n'));
     if (node.guidance) blocks.push(node.guidance.map((item, index) => `${index + 1}. ${item}`).join('\n'));
     if (node.links) blocks.push(node.links.map(item => '- ' + markdownLink(item)).join('\n'));
   }
   const { demo, ...resources } = tree.resources;
   blocks.push('## Resources', Object.values(resources).map(item => '- ' + markdownLink(item)).join('\n'),
-    `- ${markdownLink(demo)} (planned). ${markdownLink(demo.guide)}`);
+    `- ${markdownLink(resources.feedback.channel)}`,
+    `- ${markdownLink(demo)} (${demo.status}). ${markdownLink(demo.guide)}`);
   return blocks.join('\n\n') + '\n';
 }
 
 export function communityPage(template, tree) {
   return template.replace('<!-- community-tree -->', communityHtml(tree))
     .replace('<!-- community-authority -->', escapeHtml(tree.authority))
+    .replace('<!-- community-feedback-action -->', renderLink(tree.resources.feedback.channel))
+    .replace('<!-- community-demo-action -->', renderLink(tree.resources.demo.guide))
     .replaceAll(/<!-- community-link:(\w+) -->/g, (_, name) => renderLink(tree.resources[name]));
 }

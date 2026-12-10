@@ -21,7 +21,9 @@ qualification scope, plan terms and release status on their source pages.
 The Community Tree builds the HTML guide, JSON and Markdown from the decision
 rules in `scripts/community-tree.mjs`. It reads runtime scope from the compatibility
 matrix and package pins from the install guide. Update those guides when
-qualification changes, then run the static and browser audits.
+qualification changes, then run the static and browser audits. The demo and
+private-feedback links use the stable `#n8n-demo` and `#feedback` sections in the
+Community Tree. Update the approved content and graph resource links together.
 
 Run every release-candidate check:
 
@@ -81,10 +83,10 @@ reduced motion. Failed or unavailable checks remain unresolved.
 | `/terms` | Founding Beta responsibilities, software licenses and service scope |
 | `/qsr-systems` | QSR origin, outside primary navigation |
 
-Primary navigation covers Products, Modular Governance, Getting Started, Documentation,
-Releases and Evidence & Trust. About and Contact are in
-the shared footer. Workflow qualification and the Founding Pilot retain their
-existing routes.
+The build renders primary navigation from `scripts/site-contract.mjs`. Products,
+Getting Started, Community Tree, Documentation, Engineering Journal and Dashboard
+are available across the site. About and Contact are in the shared footer.
+Workflow qualification and the Founding Pilot retain their existing routes.
 
 ## Coordinated release staging
 

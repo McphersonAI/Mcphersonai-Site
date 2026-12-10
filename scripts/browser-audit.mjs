@@ -130,6 +130,7 @@ try{
  }
  // Follow the release entry points using their visible page links.
  for(const [origin,destination] of [
+  ['/observa','/observa/community'],
   ['/observa','/observa/edge'],
   ['/observa','/observa/lite'],
   ['/observa/edge','/observa/openclaw'],
@@ -179,26 +180,80 @@ try{
     && [...document.querySelectorAll('.tree-panel')].filter(panel=>panel.getClientRects().length).length===1
     && document.documentElement.scrollWidth<=innerWidth+1`), 'no-JS keyboard choice: '+to);
  }
+ const enter = async () => {
+  await send('Input.dispatchKeyEvent',{type:'keyDown',key:'Enter',code:'Enter',windowsVirtualKeyCode:13,text:'\r'});
+  await send('Input.dispatchKeyEvent',{type:'keyUp',key:'Enter',code:'Enter',windowsVirtualKeyCode:13});
+ };
+ await evaluate(`document.querySelector('#tree-paired-result-n8n [data-tree-back]').focus()`);
+ await enter();
+ check(await evaluate(`location.hash==='#tree-paired-source-n8n' && document.activeElement.id==='tree-paired-source-n8n'`),
+   'no-JS Back returns to the prior step');
  for (const [id, install] of [
-  ['paired-result-n8n', '/observa/install#n8n'], ['lite-result', '/observa/install#lite'],
+  ['paired-result-n8n', '/observa/install#n8n'], ['lite-result-inventory', '/observa/install#lite'],
   ['edge-result-openclaw', '/observa/install#openclaw']
  ]) {
   await navigate('/observa/community#tree-' + id);
   const panel = '#tree-' + id;
   const installSelector = `${panel} a[href="${install}"]`;
-  check(await evaluate(`document.querySelector('${panel} .tree-condition').checkVisibility()
-    && !document.querySelector('${installSelector}').checkVisibility()`), 'direct result shows conditions and holds install actions: '+id);
-  await evaluate(`document.querySelector('${panel} summary').focus()`);
-  await send('Input.dispatchKeyEvent',{type:'keyDown',key:'Enter',code:'Enter',windowsVirtualKeyCode:13,text:'\r'});
-  await send('Input.dispatchKeyEvent',{type:'keyUp',key:'Enter',code:'Enter',windowsVirtualKeyCode:13});
+  check(await evaluate(`document.querySelector('${panel} .tree-confirm > summary').checkVisibility()
+    && !document.querySelector('${panel} .tree-checklist').checkVisibility()
+    && !document.querySelector('${installSelector}').checkVisibility()`), 'direct result discloses neither technical details nor install actions: '+id);
+  await evaluate(`document.querySelector('${panel} .tree-confirm > summary').focus()`);
+  await enter();
+  check(await evaluate(`document.querySelector('${panel} .tree-checklist').checkVisibility()
+    && !document.querySelector('${installSelector}').checkVisibility()`), 'reading compatibility does not confirm it: '+id);
+  await evaluate(`document.querySelector('${panel} .tree-attest input').focus()`);
+  await send('Input.dispatchKeyEvent',{type:'keyDown',key:' ',code:'Space',windowsVirtualKeyCode:32,text:' '});
+  await send('Input.dispatchKeyEvent',{type:'keyUp',key:' ',code:'Space',windowsVirtualKeyCode:32});
   check(await evaluate(`document.querySelector('${installSelector}').checkVisibility()
-    && document.documentElement.scrollWidth<=innerWidth+1`), 'requirement confirmation reveals install actions: '+id);
+    && document.querySelector('${panel} .tree-action a[href="/observa/customer-tests#test-one-installation"]').checkVisibility()
+    && document.documentElement.scrollWidth<=innerWidth+1`), 'keyboard confirmation reveals primary install and test actions: '+id);
   if (id === 'paired-result-n8n') {
    check(await evaluate(`document.querySelector('${panel} a[href="/observa/customer-tests#reciprocal"]').checkVisibility()`), 'paired path exposes reciprocal tests');
   }
  }
  check(await evaluate(`!document.querySelector('.community-tree form, .community-tree video, .community-tree iframe')`), 'no form or placeholder media');
+ await navigate('/observa/community#tree-lite-result-inventory');
+ for (const [from, selector, to] of [
+  ['lite-result-inventory', '[data-tree-back]', 'lite-source-ready-inventory'],
+  ['lite-source-ready-inventory', '[data-tree-back]', 'lite-host-inventory'],
+  ['lite-host-inventory', '[data-tree-back]', 'lite-source'],
+  ['lite-source', 'a[href="#tree-lite-host-odoo"]', 'lite-host-odoo'],
+  ['lite-host-odoo', 'a[href="#tree-lite-source-ready-odoo"]', 'lite-source-ready-odoo'],
+  ['lite-source-ready-odoo', 'a[href="#tree-lite-result-odoo"]', 'lite-result-odoo']
+ ]) {
+  await evaluate(`document.querySelector(${JSON.stringify('#tree-' + from + ' ' + selector)}).focus()`);
+  await enter();
+  check(await evaluate(`location.hash==='#tree-${to}'`), 'no-JS Lite source change: '+to);
+ }
+ check(await evaluate(`!document.querySelector('#tree-lite-result-odoo .tree-attest input').checked
+   && !document.querySelector('#tree-lite-result-odoo a[href="/observa/install#lite"]').checkVisibility()`),
+   'confirmation for Inventory does not carry over to Odoo');
  await send('Emulation.setScriptExecutionDisabled',{value:false});
+ await navigate('/observa/community');
+ for (const [from, to] of [
+  ['objective', 'edge-runtime'], ['edge-runtime', 'edge-openclaw'], ['edge-openclaw', 'outside-live-messaging']
+ ]) {
+  await evaluate(`document.querySelector('#tree-${from} a[href="#tree-${to}"]').click()`);
+  await pause(60);
+ }
+ check(await evaluate(`document.querySelector('#tree-outside-live-messaging [data-tree-back]').hash==='#tree-edge-openclaw'
+    && !document.querySelector('#tree-outside-live-messaging .tree-actions')`), 'live messaging exits without an install recommendation');
+ await evaluate(`document.querySelector('#tree-outside-live-messaging [data-tree-back]').focus()`);
+ await enter();
+ await pause(100);
+ check(await evaluate(`location.hash==='#tree-edge-openclaw' && document.activeElement.id==='tree-edge-openclaw'`),
+   'Back returns to the chosen runtime from a shared outcome');
+ await navigate('/observa/community#tree-edge-result-openclaw');
+ await evaluate(`document.querySelector('#tree-edge-result-openclaw summary').click();
+   document.querySelector('#tree-edge-result-openclaw input').click()`);
+ await evaluate(`document.querySelector('#tree-edge-result-openclaw [data-tree-back]').click()`);
+ await pause(60);
+ await evaluate(`document.querySelector('#tree-edge-openclaw a[href="#tree-edge-result-openclaw"]').click()`);
+ await pause(60);
+ check(await evaluate(`location.hash==='#tree-edge-result-openclaw'
+   && !document.querySelector('#tree-edge-result-openclaw input').checked`),
+   'return to a prior setup requires a new confirmation with JavaScript');
  await send('Emulation.setEmulatedMedia',{features:[{name:'prefers-reduced-motion',value:'reduce'}]});
  await navigate('/');
  check(await evaluate(`getComputedStyle(document.documentElement).scrollBehavior==='auto'`),'reduced motion');

@@ -139,7 +139,9 @@ const installMarkdown = await readFile(join(root, 'observa/install.md'), 'utf8')
 const graph = JSON.parse(await readFile(join(root, 'observa/community.json'), 'utf8'));
 const communityGuide = await readFile(join(root, 'observa/community.md'), 'utf8');
 const communityPage = parse(pages.get('observa/community.html') || '');
-check(graph.schemaVersion === 1 && graph.start === 'objective', 'Community Tree schema and initial question');
+check(graph.schemaVersion === 1 && graph.start === 'objective' && graph.steps.length === 4, 'Community Tree schema and initial question');
+check(Boolean(communityPage.querySelector('#primary-nav a[aria-current="page"][href="/observa/community"]')),
+  'Community Tree current primary navigation link');
 check(agentCatalog.includes('https://mcphersonai.com/observa/community.json') &&
   agentCatalog.includes('https://mcphersonai.com/observa/community.md'), 'Community Tree catalog discovery');
 const visited = new Set();
@@ -154,6 +156,17 @@ function visitTree(id, ancestors = []) {
   const panel = communityPage.querySelector('#tree-' + id);
   check(panel?.querySelector('h2')?.text === node.title && communityGuide.includes('## ' + node.title + ' — `' + id + '`'),
     'Community Tree node missing from HTML or Markdown: ' + id);
+  check(panel?.querySelector('.tree-progress li[aria-current="step"]')?.text.endsWith(node.stage) &&
+    communityGuide.includes('Step: ' + node.stage), 'Community Tree progress parity: ' + id);
+  check(id === graph.start || Boolean(panel?.querySelector('a[data-tree-back]')), 'Community Tree back navigation: ' + id);
+  if (node.qualification) {
+    check(panel?.querySelector('.tree-qualification')?.text === node.qualification && communityGuide.includes(node.qualification),
+      'Community Tree visible qualification parity: ' + id);
+  }
+  if (node.details) {
+    const details = panel?.querySelectorAll('details.tree-technical > ul.tree-checklist li').map(item => item.text);
+    check(JSON.stringify(details) === JSON.stringify(node.details), 'Community Tree technical detail parity: ' + id);
+  }
   const actual = panel?.querySelectorAll('.tree-choices a').map(a => [a.querySelector('strong')?.text, a.getAttribute('href')]);
   check(JSON.stringify(actual) === JSON.stringify((node.choices || []).map(choice => [choice.label, '#tree-' + choice.next])),
     'Community Tree HTML choice parity: ' + id);
@@ -167,11 +180,15 @@ function visitTree(id, ancestors = []) {
     'Community Tree HTML link parity: ' + id);
   check(Boolean(node.packages?.length) === (node.status === 'recommended'), 'Community Tree recommendation package scope: ' + id);
   if (node.status === 'recommended') {
-    const statedRequirements = panel?.querySelectorAll(':scope > .tree-checklist li').map(item => item.text);
-    const allRequirements = [...node.requirements, ...(node.eligibleSources || [])];
+    const statedRequirements = panel?.querySelectorAll('.tree-confirm > .tree-checklist li').map(item => item.text);
+    const allRequirements = node.requirements;
     check(JSON.stringify(statedRequirements) === JSON.stringify(allRequirements) &&
       allRequirements.every(requirement => communityGuide.includes(requirement)), 'Community Tree terminal requirements parity: ' + id);
-    check(Boolean(panel?.querySelector('details:not([open]) .tree-links')), 'Community Tree direct result waits for confirmation: ' + id);
+    check(Boolean(panel?.querySelector('details.tree-confirm:not([open]) .tree-attest input:not([checked])')) &&
+      Boolean(panel?.querySelector('.tree-attest + .tree-ready .tree-actions a.btn.primary')) &&
+      node.links.some(link => link.action === 'test'), 'Community Tree install and test actions require confirmation: ' + id);
+  } else {
+    check(!node.links?.some(link => link.action), 'Community Tree non-recommendation has no install or test action: ' + id);
   }
 
 }
@@ -181,13 +198,17 @@ check(visited.size === Object.keys(graph.nodes).length, 'Community Tree unreacha
 const graphCases = [
   [['explore'], 'explore'],
   [['control'], 'edge-runtime'],
-  [['verify', 'match'], 'lite-source'],
-  [['verify', 'match', 'inventory', 'ready'], 'lite-result'],
-  [['verify', 'match', 'odoo', 'ready'], 'lite-result'],
-  [['verify', 'match', 'local', 'ready'], 'lite-result'],
-  [['verify', 'match', 'local', 'unavailable'], 'source-unavailable'],
-  [['verify', 'match', 'unknown'], 'unknown-source'],
-  [['verify', 'match', 'outside-scope'], 'outside-source'],
+  [['verify'], 'lite-source'],
+  [['verify', 'inventory'], 'lite-host-inventory'],
+  [['verify', 'inventory', 'match', 'ready'], 'lite-result-inventory'],
+  [['verify', 'odoo', 'match', 'ready'], 'lite-result-odoo'],
+  [['verify', 'local', 'match', 'ready'], 'lite-result-local'],
+  [['verify', 'local', 'outside-scope'], 'outside-scope'],
+  [['verify', 'local', 'match', 'unavailable'], 'source-unavailable'],
+  [['verify', 'unknown'], 'unknown-source'],
+  [['verify', 'outside-scope'], 'outside-source'],
+  [['control', 'openclaw', 'live-messaging'], 'outside-live-messaging'],
+  [['both', 'openclaw', 'live-messaging'], 'outside-live-messaging'],
   [['control', 'other'], 'outside-scope'],
   [['both', 'unknown'], 'unknown-configuration']
 ];

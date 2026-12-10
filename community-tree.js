@@ -1,0 +1,57 @@
+(() => {
+  const panels = document.querySelector('.community-panels');
+  if (!panels) return;
+  let transition;
+  let activePanel;
+  let activeBack;
+  let returning;
+
+  // Keep native fragment navigation and record only the previous panel for this entry.
+  function syncBack() {
+    if (activeBack) {
+      activeBack.href = activeBack.dataset.fallback;
+      activeBack.textContent = activeBack.dataset.fallback === '#tree-objective' ? 'Back to goals' : 'Back';
+    }
+    const previous = history.state?.communityPrevious;
+    const target = panels.querySelector('.tree-panel:target');
+    if (activePanel && activePanel !== target) {
+      const confirmation = activePanel.querySelector('.tree-confirm');
+      if (confirmation) {
+        confirmation.open = false;
+        confirmation.querySelector('input').checked = false;
+      }
+    }
+    activePanel = target;
+    activeBack = target?.querySelector('[data-tree-back]');
+    if (activeBack && previous?.to === location.hash && document.getElementById(previous.from.slice(1))) {
+      activeBack.href = previous.from;
+      activeBack.textContent = 'Back';
+    }
+  }
+
+  panels.addEventListener('click', event => {
+    const anchor = event.target.closest('a');
+    if (!anchor || event.defaultPrevented || event.button !== 0 || event.metaKey ||
+        event.ctrlKey || event.shiftKey || event.altKey) return;
+    if (anchor.matches('.tree-choice')) {
+      transition = { from: '#' + anchor.closest('.tree-panel').id, to: anchor.hash };
+    } else if (anchor === activeBack && history.state?.communityPrevious?.to === location.hash) {
+      event.preventDefault();
+      returning = activeBack.hash;
+      history.back();
+    }
+  });
+
+  addEventListener('hashchange', () => {
+    if (transition?.to === location.hash) {
+      history.replaceState({ ...history.state, communityPrevious: transition }, '');
+    }
+    transition = undefined;
+    syncBack();
+    if (returning) {
+      document.getElementById(returning.slice(1))?.focus({ preventScroll: true });
+      returning = undefined;
+    }
+  });
+  syncBack();
+})();

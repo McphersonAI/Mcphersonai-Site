@@ -20,6 +20,7 @@ export const legacyRoutes = [
 export const primaryLinks = [
   ['/observa', 'Products'],
   ['/getting-started', 'Getting Started'],
+  ['/observa/community', 'Community Tree'],
   ['/docs', 'Documentation'],
   ['/engineering-journal', 'Engineering Journal'],
   ['https://app.mcphersonai.com', 'Dashboard']

@@ -2276,11 +2276,63 @@ legend { font-size: 21px; font-weight: 800; margin-bottom: 22px; }
   text-wrap: pretty;
 }
 
-.tree-stage {
-  color: var(--accent-ink);
+.tree-progress {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+  margin: 0 0 22px;
+  padding: 0;
+  list-style: none;
+}
+
+.tree-progress li {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  border-bottom: 2px solid var(--line);
+  padding: 0 0 10px;
+  color: var(--muted);
   font-size: 14px;
+  font-weight: 680;
+  line-height: 1.2;
+}
+
+.tree-progress span {
+  display: grid;
+  place-items: center;
+  flex: 0 0 23px;
+  height: 23px;
+  border-radius: 50%;
+  background: var(--surface);
+}
+
+.tree-progress [aria-current="step"] {
+  border-color: var(--accent);
+  color: var(--accent-ink);
   font-weight: 800;
-  margin-bottom: 7px;
+}
+
+.tree-progress [aria-current="step"] span {
+  background: var(--accent-ink);
+  color: var(--white);
+}
+
+.tree-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 40px;
+  margin: -8px 0 7px;
+  font-size: 15px;
+}
+
+.tree-back::before {
+  width: 7px;
+  height: 7px;
+  border-bottom: 2px solid currentColor;
+  border-left: 2px solid currentColor;
+  transform: rotate(45deg);
+  content: "";
 }
 
 .tree-description {
@@ -2356,45 +2408,86 @@ legend { font-size: 21px; font-weight: 800; margin-bottom: 22px; }
   margin-top: 6px;
 }
 
-.tree-condition {
+.tree-qualification {
+  border-inline-start: 3px solid var(--teal);
   margin-top: 16px;
-  font-weight: 750;
+  padding-inline-start: 12px;
+  color: var(--muted);
+  font-size: 15px;
 }
 
-.tree-confirm {
+.tree-confirm,
+.tree-technical {
   margin-top: 18px;
   border: 1px solid var(--line);
   border-radius: var(--radius-sm);
   padding: 12px 16px;
 }
 
-.tree-confirm summary {
+.tree-confirm > summary,
+.tree-technical > summary {
   color: var(--accent-ink);
   cursor: pointer;
-  font-weight: 700;
+  font-weight: 750;
 }
 
-.tree-links a,
-.tree-reset,
+.tree-confirm {
+  background: var(--accent-soft);
+}
+
+.tree-attest {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: fit-content;
+  margin-top: 18px;
+  font-weight: 750;
+  cursor: pointer;
+}
+
+.tree-attest input {
+  flex: 0 0 18px;
+  width: 18px;
+  height: 18px;
+  margin: 0;
+  accent-color: var(--accent-ink);
+}
+
+.tree-ready {
+  display: none;
+}
+
+.tree-attest:has(input:checked) + .tree-ready {
+  display: block;
+}
+
+.tree-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  border-top: 1px solid var(--line);
+  padding-top: 16px;
+}
+
+.tree-actions li + li {
+  margin-top: 0;
+}
+
+.tree-actions li:not(.tree-action) {
+  flex-basis: 100%;
+}
+
+.tree-links a:not(.btn),
+.tree-back,
 .community-demo a {
   color: var(--accent-ink);
   font-weight: 650;
 }
 
-.tree-links a:hover,
-.tree-reset:hover,
+.tree-links a:not(.btn):hover,
+.tree-back:hover,
 .community-demo a:hover {
   color: var(--navy);
-}
-
-.tree-reset {
-  display: inline-block;
-  margin-top: 22px;
-  font-size: 15px;
-}
-
-.community-authority {
-  margin-top: 15px;
 }
 
 .community-resources {
@@ -2438,6 +2531,22 @@ legend { font-size: 21px; font-weight: 800; margin-bottom: 22px; }
 }
 
 @media (max-width: 580px) {
+  .tree-progress {
+    gap: 7px;
+  }
+
+  .tree-progress li {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 5px;
+    font-size: 12px;
+  }
+
+  .tree-progress span {
+    flex-basis: auto;
+    width: 23px;
+  }
+
   .tree-choices,
   .community-resources,
   .community-participate {
