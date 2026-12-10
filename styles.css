@@ -2225,3 +2225,226 @@ legend { font-size: 21px; font-weight: 800; margin-bottom: 22px; }
 .wizard-film { margin: 0; }
 .wizard-film video { aspect-ratio: 4 / 5; }
 .wizard-film figcaption { text-align: center; }
+
+/* Community Tree */
+.community-hero {
+  padding-block: clamp(48px, 7vw, 88px) clamp(44px, 6vw, 72px);
+}
+
+.community-hero .hero-copy {
+  max-width: var(--wrap);
+}
+
+.community-hero .lead {
+  max-width: 690px;
+  margin-top: 18px;
+}
+
+.community-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(224px, 0.34fr);
+  gap: 24px;
+  align-items: start;
+  padding-top: clamp(26px, 4vw, 52px);
+}
+
+.community-guide {
+  min-width: 0;
+}
+
+.tree-panel {
+  display: none;
+  padding: clamp(20px, 4vw, 44px);
+  border: 1px solid var(--line);
+  border-top: 4px solid var(--teal);
+  border-radius: var(--radius);
+  background: var(--white);
+  scroll-margin-top: 16px;
+}
+
+.tree-panel:target,
+.tree-start {
+  display: block;
+}
+
+.community-panels:has(> .tree-panel:target) > .tree-start:not(:target) {
+  display: none;
+}
+
+.tree-panel h2 {
+  font-size: clamp(27px, 4.2vw, 42px);
+  text-wrap: pretty;
+}
+
+.tree-stage {
+  color: var(--accent-ink);
+  font-size: 14px;
+  font-weight: 800;
+  margin-bottom: 7px;
+}
+
+.tree-description {
+  margin-top: 12px;
+  color: var(--muted);
+}
+
+.tree-choices,
+.tree-links {
+  list-style: none;
+  margin: 20px 0 0;
+  padding: 0;
+}
+
+.tree-choices {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.tree-choice {
+  display: grid;
+  align-content: center;
+  gap: 6px;
+  position: relative;
+  min-height: 58px;
+  height: 100%;
+  padding: 14px 40px 14px 16px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  line-height: 1.4;
+  text-decoration: none;
+}
+
+.tree-choice::after {
+  position: absolute;
+  top: calc(50% - 4px);
+  right: 17px;
+  width: 8px;
+  height: 8px;
+  border-top: 2px solid currentColor;
+  border-right: 2px solid currentColor;
+  transform: rotate(45deg);
+  content: "";
+}
+
+.tree-choice:is(:hover, :focus-visible) {
+  border-color: var(--accent-ink);
+  background: var(--accent-soft);
+}
+
+.tree-choice span,
+.community-authority {
+  color: var(--muted);
+  font-size: 15px;
+}
+
+.tree-start .tree-choice {
+  min-height: 100px;
+}
+
+.tree-checklist {
+  overflow-wrap: anywhere;
+  padding: 12px 18px 12px 36px;
+  margin: 16px 0 0;
+  border-radius: var(--radius-sm);
+  background: var(--accent-soft);
+}
+
+.tree-checklist li + li,
+.tree-links li + li {
+  margin-top: 6px;
+}
+
+.tree-condition {
+  margin-top: 16px;
+  font-weight: 750;
+}
+
+.tree-confirm {
+  margin-top: 18px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  padding: 12px 16px;
+}
+
+.tree-confirm summary {
+  color: var(--accent-ink);
+  cursor: pointer;
+  font-weight: 700;
+}
+
+.tree-links a,
+.tree-reset,
+.community-demo a {
+  color: var(--accent-ink);
+  font-weight: 650;
+}
+
+.tree-links a:hover,
+.tree-reset:hover,
+.community-demo a:hover {
+  color: var(--navy);
+}
+
+.tree-reset {
+  display: inline-block;
+  margin-top: 22px;
+  font-size: 15px;
+}
+
+.community-authority {
+  margin-top: 15px;
+}
+
+.community-resources {
+  display: grid;
+  gap: 14px;
+}
+
+.community-resources .community-resource {
+  padding: 18px 20px;
+  font-size: 15px;
+}
+
+.community-resource h2,
+.community-participate h2 {
+  font-size: clamp(20px, 2.6vw, 25px);
+}
+
+.community-resource .tree-links {
+  margin-top: 9px;
+}
+
+.community-participate {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+  margin-block: 36px 58px;
+}
+
+.community-demo {
+  border-left: 3px solid var(--teal);
+}
+
+@media (max-width: 800px) {
+  .community-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .community-resources {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 580px) {
+  .tree-choices,
+  .community-resources,
+  .community-participate {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .tree-start .tree-choice {
+    min-height: 72px;
+  }
+}

@@ -1,3 +1,4 @@
+import { communityTree, communityMarkdown } from './community-tree.mjs';
 import { readFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import { parse } from 'node-html-parser';
@@ -50,11 +51,23 @@ function guideMarkdown(page) {
   return blocks.join('\n\n') + '\n';
 }
 
-export async function discoveryFiles(root) {
+async function readPage(root, name) {
+  return parse(await readFile(join(root, name + '.html'), 'utf8'), { blockTextElements: { script: true, style: true } });
+}
+
+export async function readCommunityTree(root) {
+  const edges = ['openclaw', 'n8n', 'claude'];
+  const guides = ['compatibility', 'install', 'lite', ...edges];
+  const [matrix, install, lite, ...edgePages] = await Promise.all(guides.map(name => readPage(root, 'observa/' + name)));
+  return communityTree(matrix, install, lite, Object.fromEntries(edges.map((name, index) => [name, edgePages[index]])));
+}
+
+export async function discoveryFiles(root, providedTree) {
   const pages = ['index', 'observa', 'observa/edge', 'observa/compatibility', 'observa/install', 'releases'];
   const [home, products, edge, compatibility, install, releases] = await Promise.all(
-    pages.map(async name => parse(await readFile(join(root, name + '.html'), 'utf8'), { blockTextElements: { script: true, style: true } }))
+    pages.map(name => readPage(root, name))
   );
+  const tree = providedTree ?? await readCommunityTree(root);
   const plans = required(products, 'section[aria-labelledby="plans"]');
   const offers = plans.querySelectorAll('article').map(card => {
     const [price, ...features] = card.querySelectorAll('p').map(node => node.text.trim());
@@ -84,6 +97,9 @@ export async function discoveryFiles(root) {
     packageSpecs.map(spec => '- `' + spec + '`').join('\n'),
     '## Documentation',
     [
+      ['Community Tree decision graph (JSON)', tree.path + '.json'],
+      ['Community Tree guide (Markdown)', tree.path + '.md'],
+      ['Interactive Community Tree', tree.path],
       ['Installation commands and local tests (Markdown)', '/observa/install.md'],
       ['Compatibility matrix and pairing scope (Markdown)', '/observa/compatibility.md'],
       ['Product documentation', '/docs'],
@@ -104,6 +120,8 @@ export async function discoveryFiles(root) {
 
   return new Map([
     ['llms.txt', catalog],
+    [tree.path.slice(1) + '.json', JSON.stringify(tree, null, 2) + '\n'],
+    [tree.path.slice(1) + '.md', communityMarkdown(tree)],
     ['observa/install.md', guideMarkdown(install)],
     ['observa/compatibility.md', guideMarkdown(compatibility)]
   ]);

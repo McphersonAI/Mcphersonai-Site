@@ -163,6 +163,41 @@ try{
   check(await evaluate(`document.querySelector('#primary-nav').getClientRects().length>0&&document.documentElement.scrollWidth<=innerWidth+1`),'no-JS navigation/layout');
   if(route==='/founding')check(await evaluate(`!document.querySelector('[data-founding-application]')`),'no-JS application remains paused');
  }
+
+ // Fragment choices must disclose one panel and transfer focus with scripts disabled.
+ await navigate('/observa/community');
+ const treeSteps = [
+  ['objective', 'paired-runtime'], ['paired-runtime', 'paired-n8n'],
+  ['paired-n8n', 'paired-source-n8n'], ['paired-source-n8n', 'paired-result-n8n']
+ ];
+ for (const [from, to] of treeSteps) {
+  const selector = `#tree-${from} a[href="#tree-${to}"]`;
+  await evaluate(`document.querySelector(${JSON.stringify(selector)}).focus()`);
+  await send('Input.dispatchKeyEvent',{type:'keyDown',key:'Enter',code:'Enter',windowsVirtualKeyCode:13,text:'\r'});
+  await send('Input.dispatchKeyEvent',{type:'keyUp',key:'Enter',code:'Enter',windowsVirtualKeyCode:13});
+  check(await evaluate(`location.hash==='#tree-${to}' && document.activeElement.id==='tree-${to}'
+    && [...document.querySelectorAll('.tree-panel')].filter(panel=>panel.getClientRects().length).length===1
+    && document.documentElement.scrollWidth<=innerWidth+1`), 'no-JS keyboard choice: '+to);
+ }
+ for (const [id, install] of [
+  ['paired-result-n8n', '/observa/install#n8n'], ['lite-result', '/observa/install#lite'],
+  ['edge-result-openclaw', '/observa/install#openclaw']
+ ]) {
+  await navigate('/observa/community#tree-' + id);
+  const panel = '#tree-' + id;
+  const installSelector = `${panel} a[href="${install}"]`;
+  check(await evaluate(`document.querySelector('${panel} .tree-condition').checkVisibility()
+    && !document.querySelector('${installSelector}').checkVisibility()`), 'direct result shows conditions and holds install actions: '+id);
+  await evaluate(`document.querySelector('${panel} summary').focus()`);
+  await send('Input.dispatchKeyEvent',{type:'keyDown',key:'Enter',code:'Enter',windowsVirtualKeyCode:13,text:'\r'});
+  await send('Input.dispatchKeyEvent',{type:'keyUp',key:'Enter',code:'Enter',windowsVirtualKeyCode:13});
+  check(await evaluate(`document.querySelector('${installSelector}').checkVisibility()
+    && document.documentElement.scrollWidth<=innerWidth+1`), 'requirement confirmation reveals install actions: '+id);
+  if (id === 'paired-result-n8n') {
+   check(await evaluate(`document.querySelector('${panel} a[href="/observa/customer-tests#reciprocal"]').checkVisibility()`), 'paired path exposes reciprocal tests');
+  }
+ }
+ check(await evaluate(`!document.querySelector('.community-tree form, .community-tree video, .community-tree iframe')`), 'no form or placeholder media');
  await send('Emulation.setScriptExecutionDisabled',{value:false});
  await send('Emulation.setEmulatedMedia',{features:[{name:'prefers-reduced-motion',value:'reduce'}]});
  await navigate('/');

@@ -58,12 +58,12 @@
 </section>
 <section class="section" aria-labelledby="an-application-owned-tool"><div class="wrap"><div class="section-head stacked">
 <h2 id="an-application-owned-tool">An application-owned tool</h2></div>
-<p>Bind <code>set_record_reviewed({record})</code> in the application that owns the conversation or Agent session. Messages SDK 1.14.0 dispatches the bound client tool. Agent SDK 0.3.332 exposes the corresponding session tool with its matching darwin-arm64, linux-arm64 or linux-x64 native companion and zod 4.6.7. Both use Node 24.18.0.</p>
-<p>The fixed two-row SQLite schema contains an ordinary and a protected invoice. In Guard the ordinary action can set the row to REVIEWED at the admitted next revision. The protected action is refused. Standalone Claude Code, arbitrary tools, remote MCP and direct writes by other applications are outside qualification.</p></div>
+<p><span data-community-action>Bind <code>set_record_reviewed({record})</code> in the application that owns the conversation or Agent session.</span> Messages SDK 1.14.0 dispatches the bound client tool. Agent SDK 0.3.332 exposes the corresponding session tool with its matching darwin-arm64, linux-arm64 or linux-x64 native companion and zod 4.6.7. Both use Node 24.18.0.</p>
+<p><span data-community-action>The fixed two-row SQLite schema contains an ordinary and a protected invoice. Standalone Claude Code, arbitrary tools, remote MCP and direct writes by other applications are outside qualification.</span> In Guard the ordinary action can set the row to REVIEWED at the admitted next revision. The protected action is refused.</p></div>
 </section>
 <section class="section" aria-labelledby="observe-either-sdk-surface"><div class="wrap"><div class="section-head stacked">
 <h2 id="observe-either-sdk-surface">Observe either SDK surface</h2></div>
-<p>For <code>invoice-status/1</code>, each Lite member selects its own row in the application’s bound physical database. Use a separate Lite home for the protected row and take a pre-action snapshot when witnessing a refusal. Both SDK surfaces have independently reviewed Guard completion and refusal fixtures.</p></div>
+<p><span data-community-binding>For <code>invoice-status/1</code>, each Lite member selects its own row in the application’s bound physical database.</span> Use a separate Lite home for the protected row and take a pre-action snapshot when witnessing a refusal. Both SDK surfaces have independently reviewed Guard completion and refusal fixtures.</p></div>
 </section>
 <section class="section" aria-labelledby="move-an-existing-application"><div class="wrap"><div class="section-head stacked">
 <h2 id="move-an-existing-application">Move an existing application</h2></div>

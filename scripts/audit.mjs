@@ -1,3 +1,4 @@
+import { parse } from 'node-html-parser';
 import { createHash } from 'node:crypto';
 import { readFile, readdir } from 'node:fs/promises';
 import { join, resolve, extname, relative } from 'node:path';
@@ -91,7 +92,7 @@ for(const [from,to] of legacyRoutes) {
 }
 const baselineText=await readFile(join(root,'assets/evidence/local-node-0.1.9/reference-baseline.txt'),'utf8');
 check(createHash('sha256').update(baselineText).digest('hex')==='acfb9ddbf5d6adadac1ae0f54141c5d7da8107e3e9dc93543a1dea67da6a8008','published baseline text identity');
-const publicText=(await Promise.all(files.filter(f=>['.html','.js','.css','.txt','.md','.xml'].includes(extname(f))).map(f=>readFile(f,'utf8')))).join('\n');
+const publicText=(await Promise.all(files.filter(f=>['.html','.js','.json','.css','.txt','.md','.xml'].includes(extname(f))).map(f=>readFile(f,'utf8')))).join('\n');
 for (const [label,pattern] of [
  ['private local path',/\/Users\//],
  ['private Drive URL',/(?:docs|drive)\.google\.com/i], ['private key',/BEGIN [A-Z ]*PRIVATE KEY/],
@@ -134,6 +135,79 @@ const installGuide = pages.get('observa/install.html') || '';
 const currentRelease = match(pages.get('releases.html'), /(<section[^>]*aria-labelledby="standard-release">[\s\S]*?<\/section>)/);
 const agentCatalog = await readFile(join(root, 'llms.txt'), 'utf8');
 const installMarkdown = await readFile(join(root, 'observa/install.md'), 'utf8');
+
+const graph = JSON.parse(await readFile(join(root, 'observa/community.json'), 'utf8'));
+const communityGuide = await readFile(join(root, 'observa/community.md'), 'utf8');
+const communityPage = parse(pages.get('observa/community.html') || '');
+check(graph.schemaVersion === 1 && graph.start === 'objective', 'Community Tree schema and initial question');
+check(agentCatalog.includes('https://mcphersonai.com/observa/community.json') &&
+  agentCatalog.includes('https://mcphersonai.com/observa/community.md'), 'Community Tree catalog discovery');
+const visited = new Set();
+function visitTree(id, ancestors = []) {
+  const node = graph.nodes[id];
+  if (!node || ancestors.includes(id)) {
+    check(false, 'Community Tree missing node or cycle: ' + id);
+    return;
+  }
+  if (visited.has(id)) return;
+  visited.add(id);
+  const panel = communityPage.querySelector('#tree-' + id);
+  check(panel?.querySelector('h2')?.text === node.title && communityGuide.includes('## ' + node.title + ' — `' + id + '`'),
+    'Community Tree node missing from HTML or Markdown: ' + id);
+  const actual = panel?.querySelectorAll('.tree-choices a').map(a => [a.querySelector('strong')?.text, a.getAttribute('href')]);
+  check(JSON.stringify(actual) === JSON.stringify((node.choices || []).map(choice => [choice.label, '#tree-' + choice.next])),
+    'Community Tree HTML choice parity: ' + id);
+  for (const choice of node.choices || []) {
+    check(communityGuide.includes('/observa/community#tree-' + choice.next + ') → `' + choice.next + '`'),
+      'Community Tree choice missing from Markdown: ' + choice.next);
+    visitTree(choice.next, [...ancestors, id]);
+  }
+  const steps = panel?.querySelectorAll('.tree-links a').map(a => [a.text, a.getAttribute('href')]);
+  check(JSON.stringify(steps) === JSON.stringify((node.links || []).map(link => [link.label, link.href])),
+    'Community Tree HTML link parity: ' + id);
+  check(Boolean(node.packages?.length) === (node.status === 'recommended'), 'Community Tree recommendation package scope: ' + id);
+  if (node.status === 'recommended') {
+    const statedRequirements = panel?.querySelectorAll(':scope > .tree-checklist li').map(item => item.text);
+    const allRequirements = [...node.requirements, ...(node.eligibleSources || [])];
+    check(JSON.stringify(statedRequirements) === JSON.stringify(allRequirements) &&
+      allRequirements.every(requirement => communityGuide.includes(requirement)), 'Community Tree terminal requirements parity: ' + id);
+    check(Boolean(panel?.querySelector('details:not([open]) .tree-links')), 'Community Tree direct result waits for confirmation: ' + id);
+  }
+
+}
+visitTree(graph.start);
+check(visited.size === Object.keys(graph.nodes).length, 'Community Tree unreachable nodes');
+
+const graphCases = [
+  [['explore'], 'explore'],
+  [['control'], 'edge-runtime'],
+  [['verify', 'match'], 'lite-source'],
+  [['verify', 'match', 'inventory', 'ready'], 'lite-result'],
+  [['verify', 'match', 'odoo', 'ready'], 'lite-result'],
+  [['verify', 'match', 'local', 'ready'], 'lite-result'],
+  [['verify', 'match', 'local', 'unavailable'], 'source-unavailable'],
+  [['verify', 'match', 'unknown'], 'unknown-source'],
+  [['verify', 'match', 'outside-scope'], 'outside-source'],
+  [['control', 'other'], 'outside-scope'],
+  [['both', 'unknown'], 'unknown-configuration']
+];
+for (const runtime of ['openclaw', 'n8n', 'claude-messages', 'claude-agent']) {
+  graphCases.push(
+    [['control', runtime, 'match'], 'edge-result-' + runtime],
+    [['control', runtime, 'outside-scope'], 'outside-scope'],
+    [['control', runtime, 'unknown'], 'unknown-configuration'],
+    [['both', runtime, 'match', 'ready'], 'paired-result-' + runtime],
+    [['both', runtime, 'match', 'unknown'], 'unknown-source'],
+    [['both', runtime, 'match', 'different-host'], 'outside-scope'],
+    [['both', runtime, 'match', 'outside-scope'], 'outside-source'],
+    [['both', runtime, 'match', 'unavailable'], 'source-unavailable']
+  );
+}
+for (const [answers, expected] of graphCases) {
+  const end = answers.reduce((id, answer) => graph.nodes[id]?.choices?.find(choice => choice.id === answer)?.next, graph.start);
+  check(end === expected, 'Community Tree decision outcome: ' + answers.join(' / '));
+}
+
 for (const [slug, packageName, version] of stablePackages) {
   const page = pages.get(`observa/${slug}.html`) || '';
   const visible = page.replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi, '');

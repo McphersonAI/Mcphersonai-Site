@@ -7,7 +7,7 @@ export const canonicalRoutes = [
   '/engineering-journal/building-modular-ai-governance',
   '/engineering-journal/why-a-deny-decision-isnt-enough', '/modular-governance',
   '/observa/edge', '/observa/openclaw', '/observa/n8n', '/observa/claude', '/observa/lite',
-  '/observa/compatibility', '/observa/install', '/observa/customer-tests', '/observa/licensing'
+  '/observa/community', '/observa/compatibility', '/observa/install', '/observa/customer-tests', '/observa/licensing'
 ];
 export const historicalRoutes = ['/white-paper', '/when-the-agent-acts', '/observa-audit-mode-schema-v0.1'];
 export const legacyRoutes = [

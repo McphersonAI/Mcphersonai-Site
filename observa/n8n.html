@@ -58,12 +58,12 @@
 </section>
 <section class="section" aria-labelledby="a-governed-invoice-review"><div class="wrap"><div class="section-head stacked">
 <h2 id="a-governed-invoice-review">A governed invoice review</h2></div>
-<p>In stock n8n 2.45.7 regular mode, a published Webhook POST connects to one terminal Observa Review Invoice node. The service owner binds that workflow, node, physical SQLite database and one invoice ID. On the admitted route Guard changes the selected row from NEW at revision 0 to REVIEWED at revision 1. A protected request is refused before the update.</p>
-<p>Qualification covers n8n 2.45.7 in a stock regular single-main process, with one item and the fixed invoice schema. Use that exact n8n version in staging for the documented tests. Other n8n versions are outside this release’s qualification. Evaluate them separately in staging. Other nodes, manual executions, queue workers and arbitrary SQL are outside this boundary.</p><p><a href="/trust#failure">Read failure behavior and recovery</a> before enabling Guard.</p></div>
+<p><span data-community-action>In stock n8n 2.45.7 regular mode, a published Webhook POST connects to one terminal Observa Review Invoice node. The service owner binds that workflow, node, physical SQLite database and one invoice ID.</span> On the admitted route Guard changes the selected row from NEW at revision 0 to REVIEWED at revision 1. A protected request is refused before the update.</p>
+<p><span data-community-action>Qualification covers n8n 2.45.7 in a stock regular single-main process, with one item and the fixed invoice schema.</span> Use that exact n8n version in staging for the documented tests. Other n8n versions are outside this release’s qualification. Evaluate them separately in staging. Other nodes, manual executions, queue workers and arbitrary SQL are outside this boundary.</p><p><a href="/trust#failure">Read failure behavior and recovery</a> before enabling Guard.</p></div>
 </section>
 <section class="section" aria-labelledby="verify-the-selected-row-with-lite"><div class="wrap"><div class="section-head stacked">
 <h2 id="verify-the-selected-row-with-lite">Verify the selected row with Lite</h2></div>
-<p>Pair a separate Lite home with the same physical database and a specific invoice row using <code>invoice-status/1</code>. Lite reads the row independently. A signed comparison records the observed status and revision. A refusal witness also requires a fresh pre-action snapshot.</p></div>
+<p><span data-community-binding>Pair a separate Lite home with the same physical database and a specific invoice row using <code>invoice-status/1</code>.</span> Lite reads the row independently. A signed comparison records the observed status and revision. A refusal witness also requires a fresh pre-action snapshot.</p></div>
 </section>
 <section class="section" aria-labelledby="observa-local-node-0-1-9"><div class="wrap"><div class="section-head stacked">
 <h2 id="observa-local-node-0-1-9">Observa Local Node 0.1.9</h2></div>

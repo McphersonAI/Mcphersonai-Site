@@ -18,6 +18,11 @@ The build also generates `/llms.txt`, `/observa/install.md` and
 `/observa/compatibility.md` from the public HTML. Maintain package commands,
 qualification scope, plan terms and release status on their source pages.
 
+The Community Tree builds the HTML guide, JSON and Markdown from the decision
+rules in `scripts/community-tree.mjs`. It reads runtime scope from the compatibility
+matrix and package pins from the install guide. Update those guides when
+qualification changes, then run the static and browser audits.
+
 Run every release-candidate check:
 
 ```sh
@@ -57,6 +62,7 @@ reduced motion. Failed or unavailable checks remain unresolved.
 | `/observa/edge`, `/observa/lite` | Product family and standalone verifier |
 | `/observa/openclaw`, `/observa/n8n`, `/observa/claude` | Versioned runtime scope |
 | `/observa/install`, `/observa/customer-tests` | Installation and customer tests |
+| `/observa/community` | Self-service onboarding for people and agents |
 | `/observa/compatibility`, `/observa/licensing` | Qualified configurations and stable distribution terms |
 | `/demos` | Synthetic walkthrough and version-scoped observer materials |
 | `/releases` | Stable package status, historical beta and observer records |

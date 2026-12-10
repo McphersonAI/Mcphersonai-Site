@@ -60,14 +60,14 @@
 <h2 id="eight-routes-under-local-control">Eight routes under local control</h2></div>
 <p>Use stock OpenClaw 2026.11.6, official Node 24.22.1 and Python 3 with a dedicated main-agent profile and loopback model. The owner enrolls the paths and destinations. Shadow previews withhold the requested operation. Guard requires local approval of those bindings.</p>
 <ul class="list">
-<li><strong>Files.</strong> Read, write, exact-match edit, patch an existing file against its original hash, or add one absent file. Applicable file operations are bounded to 4,096 bytes.</li>
-<li><strong>Command.</strong> One owner-enabled fixed printf route.</li>
-<li><strong>Messages.</strong> Telegram and Slack each have a bound loopback simulator route. A receipt reports simulator acceptance.</li>
+<li data-community-action><strong>Files.</strong> Read, write, exact-match edit, patch an existing file against its original hash, or add one absent file. Applicable file operations are bounded to 4,096 bytes.</li>
+<li data-community-action><strong>Command.</strong> One owner-enabled fixed printf route.</li>
+<li data-community-action><strong>Messages.</strong> Telegram and Slack each have a bound loopback simulator route. A receipt reports simulator acceptance.</li>
 </ul></div>
 </section>
 <section class="section" aria-labelledby="pair-the-write-route"><div class="wrap"><div class="section-head stacked">
 <h2 id="pair-the-write-route">Pair the write route</h2></div>
-<p>Lite can independently read one enrolled, existing, single-link file under the approved workspace and compare its byte count and SHA-256. Only this write route participates in the Loop. A refusal witness needs a fresh observation taken before the request.</p>
+<p><span data-community-binding>Lite can independently read one enrolled, existing, single-link file under the approved workspace and compare its byte count and SHA-256. Only this write route participates in the Loop.</span> A refusal witness needs a fresh observation taken before the request.</p>
 <p>Native tools, other agents, direct OS access, shells, concurrent path substitution and live messaging are outside this qualification. <a href="/observa/compatibility">Check the platform matrix.</a></p></div>
 </section>
 <section class="section" aria-labelledby="earlier-openclaw-editions"><div class="wrap"><div class="section-head stacked">

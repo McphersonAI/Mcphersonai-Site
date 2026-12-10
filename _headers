@@ -36,3 +36,9 @@
   Content-Type: text/markdown; charset=utf-8
 /observa/compatibility.md
   Content-Type: text/markdown; charset=utf-8
+/observa/community
+  Link: </observa/community.json>; rel="alternate"; type="application/json", </observa/community.md>; rel="alternate"; type="text/markdown", </llms.txt>; rel="describedby"
+/observa/community.json
+  Content-Type: application/json; charset=utf-8
+/observa/community.md
+  Content-Type: text/markdown; charset=utf-8

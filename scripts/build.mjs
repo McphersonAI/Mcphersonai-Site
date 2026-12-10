@@ -1,4 +1,5 @@
-import { discoveryFiles } from './discovery.mjs';
+import { communityPage, communityRoute } from './community-tree.mjs';
+import { discoveryFiles, readCommunityTree } from './discovery.mjs';
 import { canonicalRoutes, historicalRoutes, legacyRoutes, fileForRoute } from './site-contract.mjs';
 import { cp, mkdir, readFile, rm, writeFile } from "node:fs/promises";
 import { dirname, join } from "node:path";
@@ -94,6 +95,8 @@ function enrichMetadata(html, fileName) {
 await rm(outputRoot, { recursive: true, force: true });
 await mkdir(outputRoot, { recursive: true });
 
+const tree = await readCommunityTree(projectRoot);
+
 for (const relativePath of publicFiles) {
   const sourcePath = join(projectRoot, relativePath);
   const destinationPath = join(outputRoot, relativePath);
@@ -101,7 +104,8 @@ for (const relativePath of publicFiles) {
 
   if (relativePath.endsWith(".html")) {
     const source = await readFile(sourcePath, "utf8");
-    await writeFile(destinationPath, enrichMetadata(source, relativePath), "utf8");
+    const page = relativePath === fileForRoute(communityRoute) ? communityPage(source, tree) : source;
+    await writeFile(destinationPath, enrichMetadata(page, relativePath), "utf8");
   } else {
     await cp(sourcePath, destinationPath);
   }
@@ -111,7 +115,7 @@ for (const relativePath of publicDirectories) {
   await cp(join(projectRoot, relativePath), join(outputRoot, relativePath), { recursive: true });
 }
 
-const discovery = await discoveryFiles(outputRoot);
+const discovery = await discoveryFiles(outputRoot, tree);
 for (const [name, markdown] of discovery) {
   await writeFile(join(outputRoot, name), markdown);
 }
