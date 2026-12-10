@@ -18,7 +18,8 @@ The build also generates `/llms.txt`, `/observa/install.md` and
 `/observa/compatibility.md` from the public HTML. Maintain package commands,
 qualification scope, plan terms and release status on their source pages.
 
-The Community Tree builds the HTML guide, JSON and Markdown from the decision
+Getting Started presents the Community Tree. The build generates its HTML,
+JSON and Markdown from the decision
 rules in `scripts/community-tree.mjs`. It reads runtime scope from the compatibility
 matrix and package pins from the install guide. Update those guides when
 qualification changes, then run the static and browser audits. The demo and
@@ -64,7 +65,6 @@ reduced motion. Failed or unavailable checks remain unresolved.
 | `/observa/edge`, `/observa/lite` | Product family and standalone verifier |
 | `/observa/openclaw`, `/observa/n8n`, `/observa/claude` | Versioned runtime scope |
 | `/observa/install`, `/observa/customer-tests` | Installation and customer tests |
-| `/observa/community` | Self-service onboarding for people and agents |
 | `/observa/compatibility`, `/observa/licensing` | Qualified configurations and stable distribution terms |
 | `/demos` | Synthetic walkthrough and version-scoped observer materials |
 | `/releases` | Stable package status, historical beta and observer records |
@@ -72,7 +72,7 @@ reduced motion. Failed or unavailable checks remain unresolved.
 | `/evidence` | Release identities, benchmark standard and canonical limitations |
 | `/trust` | Factual data, authority, credential and operator-control boundaries |
 | `/about` | Founder and workflow-first company story |
-| `/getting-started` | Technical evaluation and activation |
+| `/getting-started` | Community Tree, installation and testing links, and setup references |
 | `/docs` | Technical documentation index |
 | `/observa/cli` | Package-specific command reference |
 | `/observa/pairing` | Access and pairing lifecycle |
@@ -84,7 +84,7 @@ reduced motion. Failed or unavailable checks remain unresolved.
 | `/qsr-systems` | QSR origin, outside primary navigation |
 
 The build renders primary navigation from `scripts/site-contract.mjs`. Products,
-Getting Started, Community Tree, Documentation, Engineering Journal and Dashboard
+Getting Started, Documentation, Engineering Journal and Dashboard
 are available across the site. About and Contact are in the shared footer.
 Workflow qualification and the Founding Pilot retain their existing routes.
 
@@ -118,7 +118,7 @@ its public copy and the coordinated website deployment.
 | `/observa-audit-mode-schema-v0.1` | Historical direct-link schema; noindex |
 | `/proof`, `/resources`, `/regulated-crm-proof` | Redirected to `/evidence` |
 | `/governance` | Redirected to `/observa` |
-| `/private-beta`, `/observa/getting-started` | Redirected to `/getting-started` |
+| `/private-beta`, `/observa/getting-started`, `/observa/community` | Redirected to `/getting-started` |
 | `/services`, `/what-we-build` | Redirected to `/how-it-works` |
 | `/pilot` | Redirected to `/founding` |
 | `/walkthrough` | Redirected to `/qsr-systems` |

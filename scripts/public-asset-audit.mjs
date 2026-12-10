@@ -23,13 +23,17 @@ for(const file of assets){
   const source = generated.get(relative(root, file)) ?? await readFile(resolve('.'+path));
   if(!served.length||hash(served)!==hash(built)||hash(built)!==hash(source)) errors.push(`${path}: source/build/served byte mismatch`);
 }
-for (const route of ['/observa/install', '/observa/compatibility', '/observa/community']) {
+for (const [route, markdown] of [
+  ['/observa/install', '/observa/install.md'],
+  ['/observa/compatibility', '/observa/compatibility.md'],
+  ['/getting-started', '/observa/community.md']
+]) {
   const response = await fetch(baseUrl + route, { method: 'HEAD', redirect: 'manual' });
   const link = response.headers.get('link') || '';
-  if (response.status !== 200 || !link.includes(`<${route}.md>; rel="alternate"; type="text/markdown"`) || !link.includes('</llms.txt>; rel="describedby"')) {
+  if (response.status !== 200 || !link.includes(`<${markdown}>; rel="alternate"; type="text/markdown"`) || !link.includes('</llms.txt>; rel="describedby"')) {
     errors.push(`${route}: missing Markdown or catalog discovery header`);
   }
-  if (route === '/observa/community' && !link.includes('</observa/community.json>; rel="alternate"; type="application/json"')) {
+  if (route === '/getting-started' && !link.includes('</observa/community.json>; rel="alternate"; type="application/json"')) {
     errors.push(`${route}: missing JSON discovery header`);
   }
 }

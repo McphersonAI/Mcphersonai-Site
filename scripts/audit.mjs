@@ -138,10 +138,29 @@ const installMarkdown = await readFile(join(root, 'observa/install.md'), 'utf8')
 
 const graph = JSON.parse(await readFile(join(root, 'observa/community.json'), 'utf8'));
 const communityGuide = await readFile(join(root, 'observa/community.md'), 'utf8');
-const communityPage = parse(pages.get('observa/community.html') || '');
+const communityPage = parse(getting || '');
 check(graph.schemaVersion === 1 && graph.start === 'objective' && graph.steps.length === 4, 'Community Tree schema and initial question');
-check(Boolean(communityPage.querySelector('#primary-nav a[aria-current="page"][href="/observa/community"]')),
-  'Community Tree current primary navigation link');
+check(graph.path === '/getting-started' &&
+  graph.formats.json === '/observa/community.json' && graph.formats.markdown === '/observa/community.md',
+  'Getting Started canonical route and stable agent formats');
+const alternate = type => communityPage.querySelector(`link[rel="alternate"][type="${type}"]`)?.getAttribute('href');
+check(alternate('application/json') === graph.formats.json && alternate('text/markdown') === graph.formats.markdown,
+  'Getting Started HTML advertises the same agent formats as the graph');
+check(graph.resources.feedback.href === graph.path + '#feedback' && graph.resources.demo.href === graph.path + '#n8n-demo',
+  'Getting Started community destinations also use the canonical route');
+check(Boolean(communityPage.querySelector('#primary-nav a[aria-current="page"][href="/getting-started"]')) &&
+  communityPage.querySelector('h1')?.text === 'Observa Community Tree',
+  'Getting Started current navigation and Community Tree branding');
+check(agentCatalog.includes('[Getting Started with the Community Tree](https://mcphersonai.com/getting-started)') &&
+  communityGuide.includes('[Getting Started](https://mcphersonai.com/getting-started)'),
+  'Agent guide and catalog link to the canonical onboarding page');
+check(![...pages.values()].some(html => /href="\/observa\/community(?:[?#/]|")/.test(html)),
+  'Site links to the canonical human guide rather than its redirect');
+for (const id of ['stable-guides', 'find-your-setup', 'upgrade', 'dashboard-wizard', 'edge-basic',
+  'before-starting', 'local-node', 'openclaw', 'access', 'pair', 'n8n-observation', 'first-evidence',
+  'technical-next', 'feedback', 'n8n-demo']) {
+  check(Boolean(communityPage.querySelector('#' + id)), 'Getting Started bookmark: ' + id);
+}
 check(agentCatalog.includes('https://mcphersonai.com/observa/community.json') &&
   agentCatalog.includes('https://mcphersonai.com/observa/community.md'), 'Community Tree catalog discovery');
 const visited = new Set();
@@ -171,7 +190,7 @@ function visitTree(id, ancestors = []) {
   check(JSON.stringify(actual) === JSON.stringify((node.choices || []).map(choice => [choice.label, '#tree-' + choice.next])),
     'Community Tree HTML choice parity: ' + id);
   for (const choice of node.choices || []) {
-    check(communityGuide.includes('/observa/community#tree-' + choice.next + ') → `' + choice.next + '`'),
+    check(communityGuide.includes('/getting-started#tree-' + choice.next + ') → `' + choice.next + '`'),
       'Community Tree choice missing from Markdown: ' + choice.next);
     visitTree(choice.next, [...ancestors, id]);
   }

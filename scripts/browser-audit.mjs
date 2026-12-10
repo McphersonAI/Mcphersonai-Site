@@ -130,14 +130,14 @@ try{
  }
  // Follow the release entry points using their visible page links.
  for(const [origin,destination] of [
-  ['/observa','/observa/community'],
+  ['/observa','/getting-started'],
   ['/observa','/observa/edge'],
   ['/observa','/observa/lite'],
   ['/observa/edge','/observa/openclaw'],
   ['/observa/edge','/observa/n8n'],
   ['/observa/edge','/observa/claude'],
-  ['/getting-started','/observa/install'],
-  ['/getting-started','/observa/customer-tests']
+  ['/docs','/observa/install'],
+  ['/docs','/observa/customer-tests']
  ]){
   await navigate(origin);
   const followed=await evaluate(`(()=>{const link=document.querySelector('main a[href="${destination}"]');if(!link)return false;link.click();return true;})()`);
@@ -152,7 +152,7 @@ try{
  }
  activeRoute='legacy contact campaign';
  await send('Page.navigate',{url:base+'/contact?utm_campaign=governance-v6-shadow-beta&ref=compat#governance-setup'});await ready('/getting-started');
- check(await evaluate(`location.hash==='#access'&&location.search.includes('ref=compat')`),'legacy campaign technical destination');
+ check(await evaluate(`location.hash==='#access'&&location.search.includes('ref=compat')&&document.querySelector('#access').checkVisibility()`),'legacy campaign technical destination');
  // Paused program has no active application form, with a contact path.
  await navigate('/founding');
  check(await evaluate(`!document.querySelector('[data-founding-application]') && document.body.textContent.includes('New Founding Pilot applications are temporarily paused while current candidates are reviewed.') && !!document.querySelector('main a[href="/contact"]')`),'paused application and contact path');
@@ -165,8 +165,26 @@ try{
   if(route==='/founding')check(await evaluate(`!document.querySelector('[data-founding-application]')`),'no-JS application remains paused');
  }
 
+ // Old human URLs retain campaign queries and land on the same visible bookmarks.
+ for (const [alias, fragment] of [
+  ['/observa/community', 'feedback'],
+  ['/observa/community/', 'n8n-demo'],
+  ['/observa/community.html', 'tree-paired-result-n8n']
+ ]) {
+  activeRoute = alias;
+  await send('Page.navigate',{url:base+alias+'?ref=old-tree#'+fragment});
+  await ready('/getting-started');
+  check(await evaluate(`location.hash==='#${fragment}' && location.search==='?ref=old-tree'
+    && document.getElementById('${fragment}').checkVisibility()`), 'old Community Tree query and fragment on canonical page');
+ }
+ for (const id of ['upgrade', 'dashboard-wizard', 'edge-basic', 'access', 'n8n-observation']) {
+  await navigate('/getting-started#' + id);
+  check(await evaluate(`location.hash==='#${id}' && document.getElementById('${id}').closest('details').open
+    && document.getElementById('${id}').checkVisibility()`), 'saved setup reference opens with scripts disabled: '+id);
+ }
+
  // Fragment choices must disclose one panel and transfer focus with scripts disabled.
- await navigate('/observa/community');
+ await navigate('/getting-started');
  const treeSteps = [
   ['objective', 'paired-runtime'], ['paired-runtime', 'paired-n8n'],
   ['paired-n8n', 'paired-source-n8n'], ['paired-source-n8n', 'paired-result-n8n']
@@ -192,7 +210,7 @@ try{
   ['paired-result-n8n', '/observa/install#n8n'], ['lite-result-inventory', '/observa/install#lite'],
   ['edge-result-openclaw', '/observa/install#openclaw']
  ]) {
-  await navigate('/observa/community#tree-' + id);
+  await navigate('/getting-started#tree-' + id);
   const panel = '#tree-' + id;
   const installSelector = `${panel} a[href="${install}"]`;
   check(await evaluate(`document.querySelector('${panel} .tree-confirm > summary').checkVisibility()
@@ -213,7 +231,7 @@ try{
   }
  }
  check(await evaluate(`!document.querySelector('.community-tree form, .community-tree video, .community-tree iframe')`), 'no form or placeholder media');
- await navigate('/observa/community#tree-lite-result-inventory');
+ await navigate('/getting-started#tree-lite-result-inventory');
  for (const [from, selector, to] of [
   ['lite-result-inventory', '[data-tree-back]', 'lite-source-ready-inventory'],
   ['lite-source-ready-inventory', '[data-tree-back]', 'lite-host-inventory'],
@@ -230,7 +248,7 @@ try{
    && !document.querySelector('#tree-lite-result-odoo a[href="/observa/install#lite"]').checkVisibility()`),
    'confirmation for Inventory does not carry over to Odoo');
  await send('Emulation.setScriptExecutionDisabled',{value:false});
- await navigate('/observa/community');
+ await navigate('/getting-started');
  for (const [from, to] of [
   ['objective', 'edge-runtime'], ['edge-runtime', 'edge-openclaw'], ['edge-openclaw', 'outside-live-messaging']
  ]) {
@@ -244,7 +262,7 @@ try{
  await pause(100);
  check(await evaluate(`location.hash==='#tree-edge-openclaw' && document.activeElement.id==='tree-edge-openclaw'`),
    'Back returns to the chosen runtime from a shared outcome');
- await navigate('/observa/community#tree-edge-result-openclaw');
+ await navigate('/getting-started#tree-edge-result-openclaw');
  await evaluate(`document.querySelector('#tree-edge-result-openclaw summary').click();
    document.querySelector('#tree-edge-result-openclaw input').click()`);
  await evaluate(`document.querySelector('#tree-edge-result-openclaw [data-tree-back]').click()`);
@@ -254,6 +272,31 @@ try{
  check(await evaluate(`location.hash==='#tree-edge-result-openclaw'
    && !document.querySelector('#tree-edge-result-openclaw input').checked`),
    'return to a prior setup requires a new confirmation with JavaScript');
+ // Follow the actual gated links into the existing install and test documents.
+ for (const [href, path, fragment] of [
+  ['/observa/install#n8n', '/observa/install', '#n8n'],
+  ['/observa/customer-tests#reciprocal', '/observa/customer-tests', '#reciprocal']
+ ]) {
+  await navigate('/getting-started#tree-paired-result-n8n');
+  await evaluate(`(() => {
+   const disclosure = document.querySelector('#tree-paired-result-n8n .tree-confirm');
+   const confirmation = disclosure.querySelector('input');
+   if (!disclosure.open) disclosure.querySelector('summary').click();
+   if (!confirmation.checked) confirmation.click();
+  })()`);
+  const available = await evaluate(`(() => {
+    const action = document.querySelector('#tree-paired-result-n8n a[href="${href}"]');
+    if (!action.checkVisibility()) return false;
+    action.click();
+    return true;
+  })()`);
+  check(available, 'paired outcome reveals ' + href);
+  if (available) {
+   await ready(path);
+   check(await evaluate(`location.hash===${JSON.stringify(fragment)} && document.querySelector('${fragment}').checkVisibility()`),
+     'paired outcome reaches unchanged documentation: '+href);
+  }
+ }
  await send('Emulation.setEmulatedMedia',{features:[{name:'prefers-reduced-motion',value:'reduce'}]});
  await navigate('/');
  check(await evaluate(`getComputedStyle(document.documentElement).scrollBehavior==='auto'`),'reduced motion');

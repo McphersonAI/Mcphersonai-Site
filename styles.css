@@ -2557,3 +2557,33 @@ legend { font-size: 21px; font-weight: 800; margin-bottom: 22px; }
     min-height: 72px;
   }
 }
+
+.community-reference {
+  margin-bottom: 58px;
+}
+
+.community-reference > h2 {
+  margin-bottom: 15px;
+  font-size: clamp(23px, 3vw, 30px);
+}
+
+.community-reference > details + details {
+  margin-top: 12px;
+}
+
+.community-reference summary {
+  cursor: pointer;
+  color: var(--accent-ink);
+  font-weight: 750;
+}
+
+.community-reference .section {
+  margin-top: 20px;
+  padding: 20px 0 0;
+  border-top: 1px solid var(--line);
+  background: transparent;
+}
+
+.community-reference .section > .wrap {
+  width: 100%;
+}

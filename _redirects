@@ -76,7 +76,9 @@
 /observa/n8n/ /observa/n8n 301
 /observa/claude/ /observa/claude 301
 /observa/lite/ /observa/lite 301
-/observa/community/ /observa/community 301
+/observa/community /getting-started 301
+/observa/community/ /getting-started 301
+/observa/community.html /getting-started 301
 /observa/compatibility/ /observa/compatibility 301
 /observa/install/ /observa/install 301
 /observa/customer-tests/ /observa/customer-tests 301

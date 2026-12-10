@@ -1,5 +1,9 @@
 const origin = 'https://mcphersonai.com';
-export const communityRoute = '/observa/community';
+export const communityRoute = '/getting-started';
+const communityFormats = {
+  json: '/observa/community.json',
+  markdown: '/observa/community.md'
+};
 const compatibility = '/observa/compatibility';
 const tests = '/observa/customer-tests';
 const feedback = '#feedback';
@@ -201,6 +205,7 @@ export function communityTree(matrix, install, lite, edges) {
   return {
     schemaVersion: 1,
     path: communityRoute,
+    formats: communityFormats,
     instructions: 'Begin at start. At a question, select a choice only when the answer is known and follow next. Ask for missing information or use an explicit unknown choice. A recommendation requires a terminal node with status recommended and all of its requirements met. Resolve href values against the site origin.',
     authority,
     steps,
@@ -287,7 +292,7 @@ export function communityMarkdown(tree) {
   const markdownLink = ({ label, href }) => `[${label}](${new URL(href, path).href})`;
   const blocks = [
     '# Observa Community Tree',
-    `Decision schema version ${tree.schemaVersion}. [JSON decision tree](${path}.json) · [Interactive guide](${path})`,
+    `Decision schema version ${tree.schemaVersion}. [JSON decision tree](${origin + tree.formats.json}) · [Getting Started](${path})`,
     tree.instructions,
     'Steps: ' + tree.steps.join(' → '),
     tree.authority,

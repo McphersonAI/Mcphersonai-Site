@@ -97,9 +97,9 @@ export async function discoveryFiles(root, providedTree) {
     packageSpecs.map(spec => '- `' + spec + '`').join('\n'),
     '## Documentation',
     [
-      ['Community Tree decision graph (JSON)', tree.path + '.json'],
-      ['Community Tree guide (Markdown)', tree.path + '.md'],
-      ['Interactive Community Tree', tree.path],
+      ['Community Tree decision graph (JSON)', tree.formats.json],
+      ['Community Tree guide (Markdown)', tree.formats.markdown],
+      ['Getting Started with the Community Tree', tree.path],
       ['Installation commands and local tests (Markdown)', '/observa/install.md'],
       ['Compatibility matrix and pairing scope (Markdown)', '/observa/compatibility.md'],
       ['Product documentation', '/docs'],
@@ -120,8 +120,8 @@ export async function discoveryFiles(root, providedTree) {
 
   return new Map([
     ['llms.txt', catalog],
-    [tree.path.slice(1) + '.json', JSON.stringify(tree, null, 2) + '\n'],
-    [tree.path.slice(1) + '.md', communityMarkdown(tree)],
+    [tree.formats.json.slice(1), JSON.stringify(tree, null, 2) + '\n'],
+    [tree.formats.markdown.slice(1), communityMarkdown(tree)],
     ['observa/install.md', guideMarkdown(install)],
     ['observa/compatibility.md', guideMarkdown(compatibility)]
   ]);
