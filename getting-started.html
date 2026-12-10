@@ -12,6 +12,7 @@
 <link rel="stylesheet" href="/styles.css">
 <script src="/site.js" defer></script>
 <script src="/community-tree.js" defer></script>
+<script src="/feedback.js" defer></script>
 <link rel="alternate" type="application/json" href="/observa/community.json" title="Community Tree decision graph">
 <link rel="alternate" type="text/markdown" href="/observa/community.md" title="Community Tree guide">
 <link rel="describedby" href="/llms.txt">
@@ -68,9 +69,32 @@
 </div>
 
 <div class="wrap community-participate">
-  <section class="card" aria-labelledby="feedback">
-    <h2 id="feedback" tabindex="-1">Help improve Observa</h2>
-    <p>Share a feature or integration idea, note any confusing installation steps, or report a product issue privately. Send a short, redacted description with the product and version. Leave out credentials, raw logs and customer records.</p>
+  <section class="card community-feedback" aria-labelledby="feedback">
+    <h2 id="feedback" tabindex="-1">Help Grow the Observa Ecosystem</h2>
+    <p>Share feedback privately with the Observa product team. Anyone can send feedback.</p>
+    <form class="feedback-form" method="post" data-feedback-form>
+      <fieldset class="feedback-fields">
+        <fieldset class="feedback-categories">
+          <legend>Choose a category</legend>
+          <label><input type="radio" name="kind" value="Product suggestion" required checked><span><strong>Product suggestion</strong><small>Suggest an improvement to Observa.</small></span></label>
+          <label><input type="radio" name="kind" value="Feature request" required><span><strong>Feature request</strong><small>Describe a capability you would like to use.</small></span></label>
+          <label><input type="radio" name="kind" value="Bug report" required><span><strong>Bug report</strong><small>Tell us what happened and what you expected.</small></span></label>
+          <label><input type="radio" name="kind" value="Integration request" required><span><strong>Integration request</strong><small>Suggest a tool or service Observa should work with.</small></span></label>
+        </fieldset>
+        <label class="feedback-field" for="feedback-product">Product <small>(optional)</small></label>
+        <select id="feedback-product" name="product">
+          <option value="">General feedback</option>
+          <option value="edge">Observa Edge</option>
+          <option value="lite">Observa Lite</option>
+        </select>
+        <label class="feedback-field" for="feedback-message">Your feedback</label>
+        <textarea id="feedback-message" name="message" rows="5" maxlength="2000" required aria-describedby="feedback-privacy"></textarea>
+        <p class="feedback-hint" id="feedback-privacy">Up to 2,000 characters. Leave out credentials, raw logs, customer records and other confidential information. <a href="/privacy#website-data">Read the privacy notice</a>.</p>
+        <div hidden><label>Website <input type="text" name="website" autocomplete="off" tabindex="-1"></label></div>
+      </fieldset>
+      <button type="submit" class="btn primary" disabled>Send feedback</button>
+      <p class="feedback-status" data-feedback-status role="status" tabindex="-1"></p>
+    </form>
     <ul class="tree-links">
       <li><!-- community-feedback-action --></li>
       <li><a href="/trust#security-contact">Report a security issue</a></li>

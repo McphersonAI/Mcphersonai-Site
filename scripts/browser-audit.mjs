@@ -230,7 +230,11 @@ try{
    check(await evaluate(`document.querySelector('${panel} a[href="/observa/customer-tests#reciprocal"]').checkVisibility()`), 'paired path exposes reciprocal tests');
   }
  }
- check(await evaluate(`!document.querySelector('.community-tree form, .community-tree video, .community-tree iframe')`), 'no form or placeholder media');
+ check(await evaluate(`document.querySelector('[data-feedback-form] button').disabled
+   && document.querySelector('[data-feedback-endpoint]').checkVisibility()
+   && !document.querySelector('.community-tree video, .community-tree iframe')`),
+   'no-JS feedback links to the hosted form and does not submit from the website');
+
  await navigate('/getting-started#tree-lite-result-inventory');
  for (const [from, selector, to] of [
   ['lite-result-inventory', '[data-tree-back]', 'lite-source-ready-inventory'],
@@ -297,6 +301,39 @@ try{
      'paired outcome reaches unchanged documentation: '+href);
   }
  }
+ // Test browser behavior against a disposable response fixture. Never post to the live queue.
+ await navigate('/getting-started#feedback');
+ const receipt = '981659bb-5397-4aa6-8e1e-55ec2d3db956';
+ await evaluate(`(() => {
+   const form = document.querySelector('[data-feedback-form]');
+   form.elements.kind.value = 'Bug report';
+   form.elements.product.value = 'lite';
+   form.elements.message.value = 'Synthetic website feedback for browser qualification';
+   window.feedbackCalls = [];
+   window.fetch = async (url, options) => {
+     window.feedbackCalls.push({url, body: String(options.body), credentials: options.credentials, redirect: options.redirect});
+     const first = window.feedbackCalls.length === 1;
+     return new Response(JSON.stringify(first ? {error: 'unavailable'} : {received: true, reference: '${receipt}'}),
+       {status: first ? 503 : 201, headers: {'content-type': 'application/json'}});
+   };
+   form.requestSubmit();
+   form.requestSubmit();
+ })()`);
+ check(await evaluate(`window.feedbackCalls.length===1
+   && document.querySelector('[data-feedback-form] textarea').value.startsWith('Synthetic')
+   && document.querySelector('[data-feedback-status]').dataset.state==='error'`), 'feedback retains draft on failure and blocks a second in-flight submission');
+ await evaluate(`document.querySelector('[data-feedback-form]').requestSubmit()`);
+ check(await evaluate(`(() => {
+   const [first, retry] = window.feedbackCalls;
+   const fields = new URLSearchParams(retry.body);
+   return first.body===retry.body && retry.url==='https://app.mcphersonai.com/feedback'
+     && retry.credentials==='omit' && retry.redirect==='error'
+     && fields.get('kind')==='Bug report' && fields.get('product')==='lite'
+     && fields.get('website')==='' && /^[0-9a-f-]{36}$/i.test(fields.get('submission_id'))
+     && document.querySelector('[data-feedback-form] textarea').value===''
+     && document.querySelector('[data-feedback-status]').textContent.includes('${receipt}')
+     && document.querySelector('[data-feedback-status]').dataset.state==='success';
+ })()`), 'feedback retry keeps its submission ID and acknowledges only a valid receipt');
  await send('Emulation.setEmulatedMedia',{features:[{name:'prefers-reduced-motion',value:'reduce'}]});
  await navigate('/');
  check(await evaluate(`getComputedStyle(document.documentElement).scrollBehavior==='auto'`),'reduced motion');

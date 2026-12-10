@@ -148,6 +148,21 @@ check(alternate('application/json') === graph.formats.json && alternate('text/ma
   'Getting Started HTML advertises the same agent formats as the graph');
 check(graph.resources.feedback.href === graph.path + '#feedback' && graph.resources.demo.href === graph.path + '#n8n-demo',
   'Getting Started community destinations also use the canonical route');
+const feedback = communityPage.querySelector('[data-feedback-form]');
+check(Boolean(feedback) &&
+  communityPage.querySelector('[data-feedback-endpoint]')?.getAttribute('href') === graph.resources.feedback.channel.href &&
+  graph.resources.feedback.channel.href === 'https://app.mcphersonai.com/feedback',
+  'The website feedback form and discovery point to the shared intake');
+check(JSON.stringify(feedback?.querySelectorAll('input[name="kind"]').map(input => input.getAttribute('value'))) ===
+  JSON.stringify(['Product suggestion', 'Feature request', 'Bug report', 'Integration request']),
+  'Website feedback uses the Dashboard categories');
+check(JSON.stringify(feedback?.querySelectorAll('select[name="product"] option').map(option => option.getAttribute('value'))) ===
+  JSON.stringify(['', 'edge', 'lite']), 'Website feedback uses the Dashboard product values');
+check(Boolean(feedback?.querySelector('textarea[required][maxlength="2000"][aria-describedby="feedback-privacy"]')) &&
+  Boolean(feedback?.querySelector('button[type="submit"][disabled]')) &&
+  Boolean(communityPage.querySelector('a[href="/trust#security-contact"]')),
+  'Website feedback requires bounded input, explicit sending and a separate security route');
+
 check(Boolean(communityPage.querySelector('#primary-nav a[aria-current="page"][href="/getting-started"]')) &&
   communityPage.querySelector('h1')?.text === 'Observa Community Tree',
   'Getting Started current navigation and Community Tree branding');

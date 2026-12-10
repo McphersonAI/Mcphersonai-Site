@@ -26,6 +26,11 @@ qualification changes, then run the static and browser audits. The demo and
 private-feedback links use the stable `#n8n-demo` and `#feedback` sections in the
 Community Tree. Update the approved content and graph resource links together.
 
+The inline feedback form submits to the account-free Hosted /feedback route and
+shows a receipt only after Hosted acknowledges the submission. Browser audits
+use a local response fixture. Qualify the shared Dashboard queue and admin
+notification on the Hosted staging lane before publishing the website change.
+
 Run every release-candidate check:
 
 ```sh

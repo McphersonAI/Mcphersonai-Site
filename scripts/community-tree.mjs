@@ -217,7 +217,7 @@ export function communityTree(matrix, install, lite, edges) {
       journal: link('Engineering Journal', '/engineering-journal'),
       plans: link('Plans and pricing', '/observa#plans'),
       customization: link('Eligible customization', '/getting-started#dashboard-wizard'),
-      feedback: { ...link('Private product feedback', feedback), channel: link('Email private feedback', 'mailto:admin@mcphersonai.com?subject=Observa%20Community%20Tree%20feedback') },
+      feedback: { ...link('Private product feedback', feedback), channel: link('Open the standalone feedback form', 'https://app.mcphersonai.com/feedback') },
       demo: { status: 'planned', ...link('n8n demonstration', '#n8n-demo'), guide: link('Read the n8n runtime guide', '/observa/n8n') }
     }
   };
@@ -229,9 +229,9 @@ function escapeHtml(value) {
 }
 
 const panelId = id => 'tree-' + id;
-function renderLink({ label, href, action }) {
+function renderLink({ label, href, action }, attributes = '') {
   const style = action ? ` class="btn${action === 'install' ? ' primary' : ''}"` : '';
-  return `<a${style} href="${escapeHtml(href)}">${escapeHtml(label)}</a>`;
+  return `<a${style}${attributes} href="${escapeHtml(href)}">${escapeHtml(label)}</a>`;
 }
 
 function checklist(items, tag = 'ul') {
@@ -327,7 +327,7 @@ export function communityMarkdown(tree) {
 export function communityPage(template, tree) {
   return template.replace('<!-- community-tree -->', communityHtml(tree))
     .replace('<!-- community-authority -->', escapeHtml(tree.authority))
-    .replace('<!-- community-feedback-action -->', renderLink(tree.resources.feedback.channel))
+    .replace('<!-- community-feedback-action -->', renderLink(tree.resources.feedback.channel, ' data-feedback-endpoint'))
     .replace('<!-- community-demo-action -->', renderLink(tree.resources.demo.guide))
     .replaceAll(/<!-- community-link:(\w+) -->/g, (_, name) => renderLink(tree.resources[name]));
 }

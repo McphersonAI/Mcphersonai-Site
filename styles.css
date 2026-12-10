@@ -2587,3 +2587,146 @@ legend { font-size: 21px; font-weight: 800; margin-bottom: 22px; }
 .community-reference .section > .wrap {
   width: 100%;
 }
+
+.community-participate {
+  align-items: start;
+}
+
+.feedback-form {
+  margin-top: 20px;
+}
+
+.feedback-fields,
+.feedback-categories {
+  min-inline-size: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.feedback-categories {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.feedback-categories legend,
+.feedback-field {
+  font-weight: 750;
+}
+
+.feedback-categories legend {
+  margin-bottom: 8px;
+}
+
+.feedback-categories label {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  padding: 10px 11px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  cursor: pointer;
+}
+
+.feedback-categories label:has(input:checked) {
+  border-color: var(--accent-ink);
+  background: var(--accent-soft);
+}
+
+.feedback-categories input {
+  flex: 0 0 auto;
+  width: 17px;
+  height: 17px;
+  margin: 4px 0 0;
+  accent-color: var(--accent-ink);
+}
+
+.feedback-categories span {
+  min-width: 0;
+}
+
+.feedback-categories strong,
+.feedback-categories small {
+  display: block;
+  line-height: 1.4;
+}
+
+.feedback-categories small,
+.feedback-field small,
+.feedback-hint {
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.feedback-field {
+  display: block;
+  margin-top: 16px;
+}
+
+.feedback-field small {
+  font-weight: 500;
+}
+
+.feedback-form select,
+.feedback-form textarea {
+  width: 100%;
+  margin-top: 4px;
+  padding: 9px 10px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  background: var(--white);
+  color: var(--ink);
+  font: inherit;
+}
+
+.feedback-form select {
+  min-height: 44px;
+}
+
+.feedback-form textarea {
+  display: block;
+  resize: vertical;
+}
+
+.feedback-form .feedback-hint {
+  margin-top: 8px;
+}
+
+.feedback-form button {
+  margin-top: 15px;
+  cursor: pointer;
+}
+
+.feedback-form button:disabled {
+  opacity: 0.67;
+  cursor: default;
+}
+
+.feedback-form .feedback-status {
+  overflow-wrap: anywhere;
+}
+
+.feedback-status:not(:empty) {
+  margin-top: 12px;
+  padding: 9px 12px;
+  border-left: 3px solid var(--line);
+  background: var(--surface);
+}
+
+.feedback-status[data-state="success"] {
+  border-left-color: var(--accent-ink);
+  background: var(--accent-soft);
+}
+
+.feedback-status[data-state="error"] {
+  border-left-color: var(--warning-ink);
+  color: var(--warning-ink);
+}
+
+@media (max-width: 580px) {
+  .feedback-categories {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

@@ -17,6 +17,7 @@ const publicFiles = [
   "release-status.js",
   "site.js",
   "community-tree.js",
+  "feedback.js",
   "favicon.ico",
   "favicon.svg",
   "observa-audit-mode-dogfood-demo-polished.pdf",
