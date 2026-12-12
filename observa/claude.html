@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Observa Edge for Claude | McPherson AI</title>
-<meta name="description" content="Govern the invoice tool your application exposes through the Claude Messages SDK or Agent SDK.">
+<meta name="description" content="Govern file, command, messaging and invoice tools through the Claude Messages application executor or an enrolled Agent SDK MCP tool.">
 <link rel="canonical" href="https://mcphersonai.com/observa/claude">
 <link rel="icon" href="/favicon.ico" type="image/x-icon">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
@@ -12,21 +12,21 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="McPherson AI">
 <meta property="og:title" content="Observa Edge for Claude | McPherson AI">
-<meta property="og:description" content="Govern the invoice tool your application exposes through the Claude Messages SDK or Agent SDK.">
+<meta property="og:description" content="Govern file, command, messaging and invoice tools through the Claude Messages application executor or an enrolled Agent SDK MCP tool.">
 <meta property="og:url" content="https://mcphersonai.com/observa/claude">
 <meta property="og:image" content="https://mcphersonai.com/og-governance.png">
 <meta property="og:image:alt" content="McPherson AI — Observa Modular Governance">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Observa Edge for Claude | McPherson AI">
-<meta name="twitter:description" content="Govern the invoice tool your application exposes through the Claude Messages SDK or Agent SDK.">
+<meta name="twitter:description" content="Govern file, command, messaging and invoice tools through the Claude Messages application executor or an enrolled Agent SDK MCP tool.">
 <meta name="twitter:image" content="https://mcphersonai.com/og-governance.png">
 <script type="application/ld+json">{
   "@context": "https://schema.org",
   "@type": "SoftwareApplication",
   "name": "Observa Edge for Claude",
-  "description": "Govern the invoice tool your application exposes through the Claude Messages SDK or Agent SDK.",
+  "description": "Govern file, command, messaging and invoice tools through the Claude Messages application executor or an enrolled Agent SDK MCP tool.",
   "url": "https://mcphersonai.com/observa/claude",
-  "softwareVersion": "0.3.1",
+  "softwareVersion": "0.5.0",
   "identifier": "@mcpherson-ai/observa-edge-basic-claude",
   "applicationCategory": "DeveloperApplication",
   "operatingSystem": "macOS ARM64, Debian 12 ARM64 (glibc), or Ubuntu 24.04 x64 (glibc with AVX and AVX2)",
@@ -48,13 +48,15 @@
 </header>
 <main id="main" tabindex="-1">
 <section class="hero"><div class="wrap"><div class="hero-copy">
-<p class="eyebrow">Observa Basic · 0.3.1</p><h1>Observa Edge for Claude</h1>
-<p class="lead">Govern the invoice tool your application exposes through the Claude Messages SDK or Agent SDK.</p><div class="cta-row"><a class="btn primary" href="/observa/install">Installation guide</a><a href="/observa/customer-tests">Customer tests</a></div></div></div>
+<p class="eyebrow">Observa Basic · 0.5.0</p><h1>Observa Edge for Claude</h1>
+<p class="lead">Govern file, command, messaging and invoice tools through the Claude Messages application executor or an enrolled Agent SDK MCP tool.</p><div class="cta-row"><a class="btn primary" href="/observa/install">Installation guide</a><a href="/observa/customer-tests">Customer tests</a></div></div></div>
 </section>
+<section class="section" aria-labelledby="protection"><div class="wrap"><p class="eyebrow">Stable release</p><h2 id="protection">Choose what to protect</h2><p><strong>Keep production Standard installations on their current exact versions. Active production-signed migration remains unverified.</strong> For eligible Basic installations, stop all participants and preserve state before a coordinated change. <a href="/observa/install#rollback-and-recovery">Review the restrictions</a>.</p><p>Use Claude Edge 0.5.0 on macOS ARM64 with Node 24.18.0. Register the Agent SDK 0.3.332 MCP tool with Claude Code 2.1.332 or use the Messages SDK 1.14.0 application executor. The eight new routes use local owner Guard and were tested with a loopback model. Invoice review and WhatsApp retain their separate scopes.</p><p>On n8n, OpenClaw, Claude Agent SDK and Claude Messages API, choose a file read, replacement, edit, patch to an existing file or patch to create a file. You can also govern a fixed non-elevated printf command or an enrolled Slack, Telegram or WhatsApp send. Invoice review is available on n8n and both Claude routes.</p><p>Only the enrolled execution paths are covered. Use an owner-controlled workspace without concurrent external writers. Slack and Telegram used controlled transport, as did Claude and OpenClaw WhatsApp. The historical n8n WhatsApp request reached Meta, then delivery failed with error 131031. Human acknowledgment and active production-signed Standard migration remain unverified.</p><p>Use exact versions from one release together. Use the stable set for new installations. Never mix stable and prerelease peers.</p><p><a href="/getting-started#tree-objective">Choose an operation</a> · <a href="/observa/compatibility#protection">Check runtime coverage</a> · <a href="/observa/install#protection">Install exact versions</a></p></div></section>
+
 <section class="section" aria-labelledby="package-and-platform"><div class="wrap"><div class="section-head stacked">
 <h2 id="package-and-platform">Package and platform</h2></div>
-<p><a href="https://registry.npmjs.org/@mcpherson-ai/observa-edge-basic-claude/0.3.1"><code>@mcpherson-ai/observa-edge-basic-claude@0.3.1</code></a></p>
-<p>macOS ARM64, Debian 12 ARM64 (glibc), or Ubuntu 24.04 x64 (glibc with AVX and AVX2). The Ubuntu qualification used full-system emulation. <a href="/observa/compatibility">See exact runtimes and pairing coverage.</a></p></div>
+<p><a href="https://registry.npmjs.org/@mcpherson-ai/observa-edge-basic-claude/0.5.0"><code>@mcpherson-ai/observa-edge-basic-claude@0.5.0</code></a></p>
+<p>Invoice scope only. macOS ARM64, Debian 12 ARM64 (glibc), or Ubuntu 24.04 x64 (glibc with AVX and AVX2). The Ubuntu qualification used full-system emulation. <a href="/observa/compatibility">See exact runtimes and pairing coverage.</a></p></div>
 </section>
 <section class="section" aria-labelledby="an-application-owned-tool"><div class="wrap"><div class="section-head stacked">
 <h2 id="an-application-owned-tool">An application-owned tool</h2></div>
@@ -70,7 +72,7 @@
 <p>The stable package uses the <code>@mcpherson-ai</code> scope. Migrate the application dependencies and both surface imports together while preserving its physical owner profile and signing identity. <a href="/observa/install#claude">Follow the scoped upgrade instructions.</a></p></div>
 </section>
 <section class="section" aria-labelledby="whatsapp-candidate"><div class="wrap"><h2 id="whatsapp-candidate">WhatsApp Business Cloud plaintext</h2>
-<p>Enroll Agent SDK and Messages API installations separately. The application resolves the customer credential at dispatch. Agent checks the session and single-use tool authorization. Messages checks the one returned tool call against the requested arguments. The Claude prompt includes the destination and message text.</p><p><a href="/observa/compatibility#whatsapp-candidate">Check the tested host and evidence</a>. <a href="/observa/install#whatsapp-candidate">Review the candidate installation path</a>.</p>
+<p>Enroll Agent SDK and Messages API installations separately. The application resolves the customer credential at dispatch. Agent checks the session and single-use tool authorization. Messages checks the one returned tool call against the requested arguments. The Claude prompt includes the destination and message text.</p><p><a href="/observa/compatibility#whatsapp-candidate">Check the tested host and evidence</a>. <a href="/observa/install#whatsapp-candidate">Review the stable installation path</a>.</p>
 </div></section>
 </main>
 <footer class="site-footer"><div class="wrap">

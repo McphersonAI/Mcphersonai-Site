@@ -1,3 +1,290 @@
+const protection = {
+  "status": "stable",
+  "entrySelection": "business-operation",
+  "pairing": {
+    "stable": {
+      "n8n": "1.7.0",
+      "claude": "0.5.0",
+      "openclaw": "1.5.0",
+      "lite": "0.4.3"
+    },
+    "previousStable": {
+      "n8n": "1.5.1",
+      "claude": "0.3.1",
+      "openclaw": "1.4.1",
+      "lite": "0.4.1"
+    },
+    "historicalMessaging": {
+      "n8n": "1.6.0-rc.5",
+      "claude": "0.4.0-rc.3",
+      "openclaw": "1.5.0-rc.3",
+      "lite": "0.4.2-rc.3"
+    }
+  },
+  "operations": [
+    {
+      "operation": "file.read",
+      "intent": "Read a file",
+      "destinations": [
+        {
+          "surface": "OpenClaw",
+          "scope": "Enrolled file operation",
+          "href": "/observa/openclaw"
+        },
+        {
+          "surface": "n8n",
+          "scope": "Enrolled file operation",
+          "href": "/observa/n8n"
+        },
+        {
+          "surface": "Claude Agent SDK",
+          "scope": "Enrolled file operation",
+          "href": "/observa/claude"
+        },
+        {
+          "surface": "Claude Messages API",
+          "scope": "Enrolled file operation",
+          "href": "/observa/claude"
+        }
+      ]
+    },
+    {
+      "operation": "file.write",
+      "intent": "Replace an existing file",
+      "destinations": [
+        {
+          "surface": "OpenClaw",
+          "scope": "Enrolled file operation",
+          "href": "/observa/openclaw"
+        },
+        {
+          "surface": "n8n",
+          "scope": "Enrolled file operation",
+          "href": "/observa/n8n"
+        },
+        {
+          "surface": "Claude Agent SDK",
+          "scope": "Enrolled file operation",
+          "href": "/observa/claude"
+        },
+        {
+          "surface": "Claude Messages API",
+          "scope": "Enrolled file operation",
+          "href": "/observa/claude"
+        }
+      ]
+    },
+    {
+      "operation": "file.edit",
+      "intent": "Edit a file",
+      "destinations": [
+        {
+          "surface": "OpenClaw",
+          "scope": "Enrolled file operation",
+          "href": "/observa/openclaw"
+        },
+        {
+          "surface": "n8n",
+          "scope": "Enrolled file operation",
+          "href": "/observa/n8n"
+        },
+        {
+          "surface": "Claude Agent SDK",
+          "scope": "Enrolled file operation",
+          "href": "/observa/claude"
+        },
+        {
+          "surface": "Claude Messages API",
+          "scope": "Enrolled file operation",
+          "href": "/observa/claude"
+        }
+      ]
+    },
+    {
+      "operation": "file.patch_existing",
+      "intent": "Patch an existing file",
+      "destinations": [
+        {
+          "surface": "OpenClaw",
+          "scope": "Enrolled file operation",
+          "href": "/observa/openclaw"
+        },
+        {
+          "surface": "n8n",
+          "scope": "Enrolled file operation",
+          "href": "/observa/n8n"
+        },
+        {
+          "surface": "Claude Agent SDK",
+          "scope": "Enrolled file operation",
+          "href": "/observa/claude"
+        },
+        {
+          "surface": "Claude Messages API",
+          "scope": "Enrolled file operation",
+          "href": "/observa/claude"
+        }
+      ]
+    },
+    {
+      "operation": "file.patch_new",
+      "intent": "Create a new file with a patch",
+      "destinations": [
+        {
+          "surface": "OpenClaw",
+          "scope": "Enrolled file operation",
+          "href": "/observa/openclaw"
+        },
+        {
+          "surface": "n8n",
+          "scope": "Enrolled file operation",
+          "href": "/observa/n8n"
+        },
+        {
+          "surface": "Claude Agent SDK",
+          "scope": "Enrolled file operation",
+          "href": "/observa/claude"
+        },
+        {
+          "surface": "Claude Messages API",
+          "scope": "Enrolled file operation",
+          "href": "/observa/claude"
+        }
+      ]
+    },
+    {
+      "operation": "exec",
+      "intent": "Run the fixed command",
+      "destinations": [
+        {
+          "surface": "OpenClaw",
+          "scope": "fixed non-elevated printf",
+          "href": "/observa/openclaw"
+        },
+        {
+          "surface": "n8n",
+          "scope": "fixed non-elevated printf",
+          "href": "/observa/n8n"
+        },
+        {
+          "surface": "Claude Agent SDK",
+          "scope": "fixed non-elevated printf",
+          "href": "/observa/claude"
+        },
+        {
+          "surface": "Claude Messages API",
+          "scope": "fixed non-elevated printf",
+          "href": "/observa/claude"
+        }
+      ]
+    },
+    {
+      "operation": "slack",
+      "intent": "Send a Slack channel message",
+      "destinations": [
+        {
+          "surface": "OpenClaw",
+          "scope": "controlled transport",
+          "href": "/observa/openclaw"
+        },
+        {
+          "surface": "n8n",
+          "scope": "controlled transport",
+          "href": "/observa/n8n"
+        },
+        {
+          "surface": "Claude Agent SDK",
+          "scope": "controlled transport",
+          "href": "/observa/claude"
+        },
+        {
+          "surface": "Claude Messages API",
+          "scope": "controlled transport",
+          "href": "/observa/claude"
+        }
+      ]
+    },
+    {
+      "operation": "telegram",
+      "intent": "Send a Telegram chat message",
+      "destinations": [
+        {
+          "surface": "OpenClaw",
+          "scope": "controlled transport",
+          "href": "/observa/openclaw"
+        },
+        {
+          "surface": "n8n",
+          "scope": "controlled transport",
+          "href": "/observa/n8n"
+        },
+        {
+          "surface": "Claude Agent SDK",
+          "scope": "controlled transport",
+          "href": "/observa/claude"
+        },
+        {
+          "surface": "Claude Messages API",
+          "scope": "controlled transport",
+          "href": "/observa/claude"
+        }
+      ]
+    },
+    {
+      "operation": "whatsapp",
+      "intent": "Send a WhatsApp message",
+      "destinations": [
+        {
+          "surface": "OpenClaw",
+          "scope": "controlled transport",
+          "href": "/observa/openclaw"
+        },
+        {
+          "surface": "n8n",
+          "scope": "historical Meta API acceptance, delivery failed with error 131031",
+          "href": "/observa/n8n"
+        },
+        {
+          "surface": "Claude Agent SDK",
+          "scope": "controlled transport",
+          "href": "/observa/claude"
+        },
+        {
+          "surface": "Claude Messages API",
+          "scope": "controlled transport",
+          "href": "/observa/claude"
+        }
+      ]
+    },
+    {
+      "operation": "set_record_reviewed",
+      "intent": "Mark an invoice reviewed",
+      "destinations": [
+        {
+          "surface": "n8n",
+          "scope": "Enrolled invoice review",
+          "href": "/observa/n8n"
+        },
+        {
+          "surface": "Claude Agent SDK",
+          "scope": "Enrolled invoice review",
+          "href": "/observa/claude"
+        },
+        {
+          "surface": "Claude Messages API",
+          "scope": "Enrolled invoice review",
+          "href": "/observa/claude"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "href": "/observa/compatibility",
+    "scope": "Use Lite for its existing independently verified sources."
+  }
+};
+protection.hosts = {"n8n": "Use n8n Edge 1.7.0 with stock n8n 2.45.7, regular single-main execution and a single-item webhook on macOS ARM64 with Node 24.18.0. Invoice review retains its existing supported hosts.", "claude": "Use Claude Edge 0.5.0 on macOS ARM64 with Node 24.18.0. Register the Agent SDK 0.3.332 MCP tool with Claude Code 2.1.332 or use the Messages SDK 1.14.0 application executor. The eight new routes use local owner Guard and were tested with a loopback model. Invoice review and WhatsApp retain their separate scopes.", "openclaw": "Use OpenClaw Edge 1.5.0 in the dedicated main-agent profile on stock OpenClaw 2026.11.6 and Node 24.22.1. Eight routes cover Apple silicon macOS and Ubuntu 24.04 x64. The optional WhatsApp tool covers Apple silicon macOS only. Invoice review is unavailable.", "lite": "Use Lite 0.4.3 only with the matching stable Edge versions. Lite independently reads enrolled invoice and file sources. A command result or messaging receipt alone cannot establish a downstream outcome."};
+protection.limits = "Only the enrolled execution paths are covered. Use an owner-controlled workspace without concurrent external writers. Slack and Telegram used controlled transport, as did Claude and OpenClaw WhatsApp. The historical n8n WhatsApp request reached Meta, then delivery failed with error 131031. Human acknowledgment and active production-signed Standard migration remain unverified.";
 const origin = 'https://mcphersonai.com';
 export const communityRoute = '/getting-started';
 const communityFormats = {
@@ -116,8 +403,9 @@ export function communityTree(matrix, install, lite, edges) {
     profile.messaging || undefined
   );
   const nodes = {
-    [start]: question(steps[0], 'What would you like to do?', adoption, [
-      choice('control', 'Control an agent action', 'edge-runtime', 'Preview a covered action with Edge. The owner can enable Guard to refuse a request before it runs.'),
+    [start]: question(steps[0], 'Which operation do you want to protect?', adoption, [
+      ...protection.operations.map((op, i) => choice('protect-' + i, op.intent, 'protect-' + i, 'Choose a qualified runtime')),
+      choice('control', 'Check an existing Edge setup', 'edge-runtime', 'Preview a covered action with Edge. The owner can enable Guard to refuse a request before it runs.'),
       choice('verify', 'Check that work got done', 'lite-source', 'Choose Lite to check the result in an authorized record or file.'),
       choice('both', 'Control the action and check the result', 'paired-runtime', 'Pair Edge and Lite for a supported action and source.'),
       choice('explore', 'Compare my options', 'explore', 'See how the products fit different goals.')
@@ -135,9 +423,9 @@ export function communityTree(matrix, install, lite, edges) {
     'outside-scope': outcome('outside-scope', 'This setup is outside current coverage',
       'Check the supported setups for your platform or share the coverage you need.',
       [matrixLink, giveFeedback]),
-    'whatsapp-candidate': outcome('needs-input', 'Review WhatsApp candidate compatibility',
+    'whatsapp-candidate': outcome('needs-input', 'Review WhatsApp compatibility',
       'Use the explicit governed action for the selected runtime on the qualified macOS ARM64 host. The owner binds one individual recipient. Confirm channel availability before installation.',
-      [link('Review the WhatsApp matrix', compatibility + '#whatsapp-candidate'), link('Check release status', '/releases#whatsapp-candidate')]),
+      [link('Review the WhatsApp matrix', compatibility + '#whatsapp-candidate'), link('Check release status', '/releases#standard-release')]),
     'whatsapp-delivery': outcome('outside-scope', 'Check WhatsApp delivery evidence separately',
       'Lite has no qualified WhatsApp status reader. A signed API acceptance alone cannot establish delivery. Meta reported a subsequent account-restriction failure in the n8n test.',
       [link('Read the qualification limits', compatibility + '#whatsapp-candidate')]),
@@ -209,7 +497,32 @@ export function communityTree(matrix, install, lite, edges) {
       [profile.packageSpec, profiles.lite.packageSpec],
       [...setupRequirements(profile), ...pairedRequirements(profile)]);
   }
+  for (const [i, op] of protection.operations.entries()) {
+    nodes['protect-' + i] = question(steps[1], op.intent, 'Choose the exact execution path. Review its host and enrollment requirements before installing.',
+      op.destinations.filter(d => d.scope !== 'unavailable').map((d, j) => {
+        const id = 'route-' + i + '-' + j;
+        const key = d.href.split('/').pop();
+        const invoice = op.operation === 'set_record_reviewed';
+        const profile = profiles[{'n8n':'n8n','OpenClaw':'openclaw','Claude Agent SDK':'claude-agent','Claude Messages API':'claude-messages'}[d.surface]];
+        const route = invoice ? 'Use the bound invoice tool. ' + profile.host
+          : key === 'claude'
+            ? 'Use macOS ARM64 and Node 24.18.0 with ' + (d.surface === 'Claude Agent SDK'
+              ? 'the registered MCP tool, Agent SDK 0.3.332 and Claude Code 2.1.332.'
+              : 'the application tool executor and Messages SDK 1.14.0.')
+            : protection.hosts[key];
+        const evidence = op.operation.startsWith('file.') ? 'Use an owner-controlled workspace without concurrent external writers.'
+          : invoice ? 'Lite can check the selected invoice row with authorized access.'
+          : op.operation === 'exec' ? 'Only the enrolled non-elevated printf invocation is covered.'
+          : 'Provider responses do not establish delivery or human acknowledgment.';
+        nodes[id] = outcome('needs-input', d.surface + ' · ' + op.intent,
+          [d.scope + '.', route, evidence, 'For pairing use ' + profile.packageSpec + ' with Lite 0.4.3.',
+            'Keep production Standard installations pinned. Active production-signed migration remains unverified.'].join(' '),
+          [link('Check the runtime', d.href + '#protection'), link('Review the matrix', compatibility + '#protection'), link('Install the stable release', '/observa/install#protection')]);
+        return choice(id, d.surface, id, d.scope);
+      }), [], [], op.intent.includes('invoice') ? 'Invoice review is unavailable on OpenClaw.' : undefined);
+  }
   return {
+    protection,
     schemaVersion: 1,
     path: communityRoute,
     formats: communityFormats,

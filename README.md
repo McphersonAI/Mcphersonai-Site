@@ -1,11 +1,19 @@
 # McPherson AI — mcphersonai.com
 
+## Stable protection release
+
+Choose a bounded file operation, fixed non-elevated printf or an enrolled Slack, Telegram or WhatsApp tool on n8n, OpenClaw, Claude Agent SDK or Claude Messages API. Invoice review covers n8n and both Claude paths. OpenClaw invoice review is unavailable.
+
+Use n8n Edge 1.7.0, Claude Edge 0.5.0 or OpenClaw Edge 1.5.0 with Lite 0.4.3. Connector 0.11.0 includes the exact OpenClaw Edge 1.5.0 installer. Use a fresh observation profile on OpenClaw 2026.10.9. Keep the dedicated Edge profile separate. The launcher reports its embedded build 1.5.0-rc.3. Confirm the installed package version with npm ls.
+
+Keep production Standard installations on their current exact versions. Active production-signed migration remains unverified. [Installation and rollback](https://mcphersonai.com/observa/install) · [Coverage](https://mcphersonai.com/observa/compatibility) · [Choose an operation](https://mcphersonai.com/getting-started)
+
 Public static HTML website. No framework, CMS, database or application server is
 required. Every committed file is public; keep credentials, private documents,
 private infrastructure identifiers and unapproved customer material out of this
 repository.
 
-## WhatsApp release candidate discovery
+## Historical WhatsApp release candidate discovery
 
 Getting Started offers the four governed WhatsApp runtime paths and a separate route for downstream delivery questions. The Community Tree JSON and Markdown, installation guide, compatibility matrix, and llms.txt use the same evidence limits. Check the public release record before installing a candidate.
 

@@ -126,10 +126,10 @@ const beta = pages.get('observa/edge-basic.html');
 check(beta.includes('Guard enrollment was restricted') && beta.includes('without beta enrollment'), 'archived beta and current Guard enrollment must be distinguished');
 
 const stablePackages = [
-  ['openclaw', '@mcpherson-ai/observa-edge-basic-openclaw', '1.4.1'],
-  ['n8n', '@mcpherson-ai/observa-edge-n8n', '1.5.1'],
-  ['claude', '@mcpherson-ai/observa-edge-basic-claude', '0.3.1'],
-  ['lite', '@mcpherson-ai/observa-lite', '0.4.1']
+  ['openclaw', '@mcpherson-ai/observa-edge-basic-openclaw', '1.5.0'],
+  ['n8n', '@mcpherson-ai/observa-edge-n8n', '1.7.0'],
+  ['claude', '@mcpherson-ai/observa-edge-basic-claude', '0.5.0'],
+  ['lite', '@mcpherson-ai/observa-lite', '0.4.3']
 ];
 const installGuide = pages.get('observa/install.html') || '';
 const currentRelease = match(pages.get('releases.html'), /(<section[^>]*aria-labelledby="standard-release">[\s\S]*?<\/section>)/);
@@ -228,6 +228,33 @@ function visitTree(id, ancestors = []) {
 }
 visitTree(graph.start);
 check(visited.size === Object.keys(graph.nodes).length, 'Community Tree unreachable nodes');
+
+const coverage = graph.protection;
+check(coverage.status === 'stable' && coverage.operations.length === 10, 'Stable operation catalog');
+let qualified = 0;
+for (const [index, operation] of coverage.operations.entries()) {
+  const path = graph.nodes[graph.start].choices.find(c => c.label === operation.intent);
+  const options = graph.nodes[path.next].choices;
+  const expected = ['n8n', 'Claude Agent SDK', 'Claude Messages API'];
+  if (operation.operation !== 'set_record_reviewed') expected.push('OpenClaw');
+  check(JSON.stringify(options.map(c => c.label).sort()) === JSON.stringify(expected.sort()), operation.intent + ' qualified destinations');
+  for (const option of options) {
+    const target = graph.nodes[option.next];
+    const id = option.label.startsWith('Claude') ? 'claude' : option.label.toLowerCase();
+    const [, name, version] = stablePackages.find(([slug]) => slug === id);
+    check(target.description.includes(name + '@' + version) && target.description.includes('Lite 0.4.3') &&
+      target.description.includes('production Standard installations pinned') && target.links.some(l => l.href === '/observa/' + id + '#protection'),
+      operation.intent + ' install boundary for ' + option.label);
+    qualified++;
+  }
+}
+check(qualified === 39, '39 verified routes across four surfaces');
+for (const [slug, name, version] of stablePackages) {
+  check(coverage.pairing.stable[slug] === version, 'Community release identity ' + slug);
+  for (const match of installMarkdown.matchAll(/npm install [^\n]+/g)) {
+    if (match[0].includes(name)) check(match[0].includes(name + '@' + version), 'install version ' + name);
+  }
+}
 
 const graphCases = [
   [['explore'], 'explore'],
