@@ -257,6 +257,8 @@ for (const [slug, name, version] of stablePackages) {
 }
 
 const pairGuide = coverage.pairing;
+check(pairGuide.checkEveryMember === true && pairGuide.onFailure === 'stop-and-preserve' &&
+  pairGuide.instructions.includes('Check every enrolled Lite member'), 'Require reciprocal checks for every member');
 check(pairGuide.selection === 'exact-cohort' && pairGuide.productionStandardMigration === false, 'Pairing restrictions');
 check(pairGuide.routes.length === 4 && new Set(pairGuide.routes.map(r => r.runtime)).size === 4, 'Pairing runtime coverage');
 for (const route of pairGuide.routes) {
