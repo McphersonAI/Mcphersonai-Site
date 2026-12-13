@@ -1,3 +1,4 @@
+import held from './held-coverage.json' with {type:'json'};
 const protection = {
   "status": "stable",
   "entrySelection": "business-operation",
@@ -545,6 +546,7 @@ export function communityTree(matrix, install, lite, edges) {
   }
   return {
     protection,
+    pendingProtections:held,
     schemaVersion: 1,
     path: communityRoute,
     formats: communityFormats,
@@ -621,6 +623,7 @@ export function communityHtml(tree) {
   ${back}
   <h2 id="${panelId(id)}-title">${escapeHtml(node.title)}</h2>
   ${description}
+  ${id === tree.start ? '<p class="tree-qualification">Looking for new controls? <a href="/observa/edge#upcoming-controls">Check the private qualification scope</a>. These operations are unavailable in stable installs.</p>' : ''}
   ${node.qualification ? `<p class="tree-qualification">${escapeHtml(node.qualification)}</p>` : ''}
   ${technical}
   ${options ? `<ul class="tree-choices">${options}</ul>` : ''}
@@ -637,6 +640,9 @@ export function communityMarkdown(tree) {
     `Decision schema version ${tree.schemaVersion}. [JSON decision tree](${origin + tree.formats.json}) · [Getting Started](${path})`,
     tree.instructions,
     tree.protection.pairing.instructions,
+    '### Private qualification · Do not install',
+    'OpenClaw · Basic invoice review. Keep existing Standard installations pinned.',
+    ...tree.pendingProtections.standard.map(c=>'Claude Messages API · Standard · '+c.label+' — '+c.description),
     ...tree.protection.pairing.routes.map(r => r.runtime + " · " + r.edge + " with " + r.lite + " · " + r.source),
     'Steps: ' + tree.steps.join(' → '),
     tree.authority,

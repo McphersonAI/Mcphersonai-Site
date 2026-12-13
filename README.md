@@ -179,3 +179,8 @@ Hosting is managed outside the repository. The production branch assumption is
 merge or deployment requires Blake's explicit approval. Local builds, previews
 and commits do not authorize publication. No hosting or DNS management commands
 are part of this workflow.
+
+
+## Held protection expansion
+
+Private qualification only. OpenClaw invoice review and the five Claude Messages Standard controls are unavailable for installation. Keep existing Standard installations pinned. The Community Tree separates held operations from stable recommendations. Reconcile registry identities before changing the stable matrix.

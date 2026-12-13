@@ -91,6 +91,7 @@ export async function discoveryFiles(root, providedTree) {
     '**' + required(edge, '#start-in-shadow').text + '.** ' + required(edge, 'section[aria-labelledby="start-in-shadow"] p').text,
     required(compatibility, 'section[aria-labelledby="membership-and-selection"] p').text,
     tree.protection.pairing.instructions,
+    'Private qualification only. OpenClaw invoice review and the five Claude Messages Standard controls are unavailable for installation. Keep existing Standard installations pinned.',
     '### Availability and plans',
     inline(required(releases, 'section[aria-labelledby="standard-release"] p')),
     ...offers,

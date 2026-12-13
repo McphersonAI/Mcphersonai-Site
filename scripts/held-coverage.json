@@ -1,0 +1,61 @@
+{
+  "status": "held",
+  "installable": false,
+  "standardSurface": "Claude Messages API",
+  "standard": [
+    {
+      "id": "crm.update",
+      "label": "Update a CRM record",
+      "category": "Records",
+      "actionClass": "reversible_internal_write",
+      "description": "Set one local lead stage from new to reviewed.",
+      "primary": "Lead A",
+      "secondary": "Lead B",
+      "surface": "Claude Messages API"
+    },
+    {
+      "id": "http.get",
+      "label": "Restricted HTTP request",
+      "category": "Network",
+      "actionClass": "external_outbound",
+      "description": "GET one status document on the enrolled loopback service. No redirects or credentials.",
+      "primary": "Health status",
+      "secondary": "Readiness status",
+      "surface": "Claude Messages API"
+    },
+    {
+      "id": "file.delete",
+      "label": "Delete an enrolled file",
+      "category": "Files",
+      "actionClass": "destructive_irreversible",
+      "description": "Remove one unchanged regular file in the dedicated private workspace.",
+      "primary": "First export",
+      "secondary": "Second export",
+      "surface": "Claude Messages API"
+    },
+    {
+      "id": "invoice.draft",
+      "label": "Create a draft invoice",
+      "category": "Finance",
+      "actionClass": "reversible_internal_write",
+      "description": "Create one local draft for an enrolled account. No sending or payment.",
+      "primary": "Account A · USD 10",
+      "secondary": "Account B · USD 25",
+      "surface": "Claude Messages API"
+    },
+    {
+      "id": "program.run",
+      "label": "Run an approved program",
+      "category": "Programs",
+      "actionClass": "command_execution",
+      "description": "Run the pinned system date program in UTC without a shell.",
+      "primary": "UTC date",
+      "secondary": "UTC time",
+      "surface": "Claude Messages API"
+    }
+  ],
+  "basic": {
+    "id": "set_record_reviewed",
+    "surface": "OpenClaw"
+  }
+}
