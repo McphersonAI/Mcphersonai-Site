@@ -257,6 +257,8 @@ for (const [slug, name, version] of stablePackages) {
 }
 
 const pairGuide = coverage.pairing;
+check(pairGuide.requireOfficialDistribution && pairGuide.requireMatchingSourceReader &&
+  pairGuide.instructions.includes('Use official packages'), 'Verify distribution and source reader');
 check(pairGuide.checkOn.join(',') === 'installation,pairing,package-update,trust-change' &&
   pairGuide.offlineRevocationDiscovery === false && pairGuide.instructions.includes('Offline installations cannot discover'),
   'Offline revocation limits and verification events');
