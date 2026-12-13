@@ -3,9 +3,11 @@ const protection = {
   "entrySelection": "business-operation",
   "pairing": {
     "selection": "exact-cohort",
-    "instructions": "Choose the exact Edge and Lite versions listed for your runtime. A newer version number alone cannot establish compatibility. Check every enrolled Lite member in both directions before resuming work. If a check fails, stop and preserve the existing installation and evidence. Keep production Standard installations pinned.",
+    "instructions": "Choose the exact Edge and Lite versions listed for your runtime. A newer version number alone cannot establish compatibility. Check compatibility at installation, pairing, package updates and trust changes. Offline installations cannot discover new revocations on their own. Stop affected operations when a restriction becomes known. Check every enrolled Lite member in both directions before resuming work. If a check fails, stop and preserve the existing installation and evidence. Keep production Standard installations pinned.",
     "productionStandardMigration": false,
     "checkEveryMember": true,
+    "checkOn": ["installation", "pairing", "package-update", "trust-change"],
+    "offlineRevocationDiscovery": false,
     "onFailure": "stop-and-preserve",
     "stable": {
       "n8n": "1.7.0",

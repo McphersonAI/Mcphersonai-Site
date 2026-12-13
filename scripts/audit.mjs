@@ -257,6 +257,9 @@ for (const [slug, name, version] of stablePackages) {
 }
 
 const pairGuide = coverage.pairing;
+check(pairGuide.checkOn.join(',') === 'installation,pairing,package-update,trust-change' &&
+  pairGuide.offlineRevocationDiscovery === false && pairGuide.instructions.includes('Offline installations cannot discover'),
+  'Offline revocation limits and verification events');
 check(pairGuide.checkEveryMember === true && pairGuide.onFailure === 'stop-and-preserve' &&
   pairGuide.instructions.includes('Check every enrolled Lite member'), 'Require reciprocal checks for every member');
 check(pairGuide.selection === 'exact-cohort' && pairGuide.productionStandardMigration === false, 'Pairing restrictions');
