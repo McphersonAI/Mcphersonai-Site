@@ -2,6 +2,9 @@ const protection = {
   "status": "stable",
   "entrySelection": "business-operation",
   "pairing": {
+    "selection": "exact-cohort",
+    "instructions": "Choose the exact Edge and Lite versions listed for your runtime. A newer version number alone cannot establish compatibility. Verify the installed pair in both directions before resuming work. Keep production Standard installations pinned.",
+    "productionStandardMigration": false,
     "stable": {
       "n8n": "1.7.0",
       "claude": "0.5.0",
@@ -283,6 +286,19 @@ const protection = {
     "scope": "Use Lite for its existing independently verified sources."
   }
 };
+
+// Discovery describes verified public installations. It cannot grant membership.
+const stable = protection.pairing.stable;
+protection.pairing.routes = [
+  ['n8n', 'n8n', 'Invoice status'],
+  ['Claude Agent SDK', 'claude', 'Invoice status'],
+  ['Claude Messages API', 'claude', 'Invoice status'],
+  ['OpenClaw', 'openclaw', 'File SHA-256']
+].map(([runtime, product, source]) => ({
+  runtime, product, source, edge: stable[product], lite: stable.lite,
+  ownerConfirmationRequired: true,
+  guide: '/observa/compatibility#membership-and-selection'
+}));
 protection.hosts = {"n8n": "Use n8n Edge 1.7.0 with stock n8n 2.45.7, regular single-main execution and a single-item webhook on macOS ARM64 with Node 24.18.0. Invoice review retains its existing supported hosts.", "claude": "Use Claude Edge 0.5.0 on macOS ARM64 with Node 24.18.0. Register the Agent SDK 0.3.332 MCP tool with Claude Code 2.1.332 or use the Messages SDK 1.14.0 application executor. The eight new routes use local owner Guard and were tested with a loopback model. Invoice review and WhatsApp retain their separate scopes.", "openclaw": "Use OpenClaw Edge 1.5.0 in the dedicated main-agent profile on stock OpenClaw 2026.11.6 and Node 24.22.1. Eight routes cover Apple silicon macOS and Ubuntu 24.04 x64. The optional WhatsApp tool covers Apple silicon macOS only. Invoice review is unavailable.", "lite": "Use Lite 0.4.3 only with the matching stable Edge versions. Lite independently reads enrolled invoice and file sources. A command result or messaging receipt alone cannot establish a downstream outcome."};
 protection.limits = "Only the enrolled execution paths are covered. Use an owner-controlled workspace without concurrent external writers. Slack and Telegram used controlled transport, as did Claude and OpenClaw WhatsApp. The historical n8n WhatsApp request reached Meta, then delivery failed with error 131031. Human acknowledgment and active production-signed Standard migration remain unverified.";
 const origin = 'https://mcphersonai.com';
@@ -614,6 +630,8 @@ export function communityMarkdown(tree) {
     '# Observa Community Tree',
     `Decision schema version ${tree.schemaVersion}. [JSON decision tree](${origin + tree.formats.json}) · [Getting Started](${path})`,
     tree.instructions,
+    tree.protection.pairing.instructions,
+    ...tree.protection.pairing.routes.map(r => r.runtime + " · " + r.edge + " with " + r.lite + " · " + r.source),
     'Steps: ' + tree.steps.join(' → '),
     tree.authority,
     `Start at [${tree.nodes[tree.start].title}](${path}#${panelId(tree.start)}).`

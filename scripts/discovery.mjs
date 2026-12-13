@@ -90,6 +90,7 @@ export async function discoveryFiles(root, providedTree) {
     inline(required(products, '#n8n-coverage-summary')),
     '**' + required(edge, '#start-in-shadow').text + '.** ' + required(edge, 'section[aria-labelledby="start-in-shadow"] p').text,
     required(compatibility, 'section[aria-labelledby="membership-and-selection"] p').text,
+    tree.protection.pairing.instructions,
     '### Availability and plans',
     inline(required(releases, 'section[aria-labelledby="standard-release"] p')),
     ...offers,

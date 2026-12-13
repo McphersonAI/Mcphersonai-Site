@@ -256,6 +256,15 @@ for (const [slug, name, version] of stablePackages) {
   }
 }
 
+const pairGuide = coverage.pairing;
+check(pairGuide.selection === 'exact-cohort' && pairGuide.productionStandardMigration === false, 'Pairing restrictions');
+check(pairGuide.routes.length === 4 && new Set(pairGuide.routes.map(r => r.runtime)).size === 4, 'Pairing runtime coverage');
+for (const route of pairGuide.routes) {
+  check(route.edge === pairGuide.stable[route.product] && route.lite === pairGuide.stable.lite &&
+    route.ownerConfirmationRequired && route.source === (route.product === 'openclaw' ? 'File SHA-256' : 'Invoice status'),
+    'Pair selection for ' + route.runtime);
+}
+
 const graphCases = [
   [['explore'], 'explore'],
   [['control'], 'edge-runtime'],

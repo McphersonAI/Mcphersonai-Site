@@ -1,5 +1,9 @@
 # McPherson AI — mcphersonai.com
 
+## Pairing discovery
+
+The Community Tree lists the source type and verified Edge and Lite versions for each supported runtime. Choose the exact Edge and Lite versions listed for your runtime. A newer version number alone cannot establish compatibility. Verify the installed pair in both directions before resuming work. Keep production Standard installations pinned.
+
 ## Stable protection release
 
 Choose a bounded file operation, fixed non-elevated printf or an enrolled Slack, Telegram or WhatsApp tool on n8n, OpenClaw, Claude Agent SDK or Claude Messages API. Invoice review covers n8n and both Claude paths. OpenClaw invoice review is unavailable.
