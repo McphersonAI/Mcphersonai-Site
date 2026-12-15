@@ -39,8 +39,9 @@ function guideMarkdown(page) {
     inline(required(main, '.lead'))
   ];
   for (const section of main.querySelectorAll('section[aria-labelledby]')) {
-    for (const node of section.querySelectorAll('h2, p, pre, table')) {
+    for (const node of section.querySelectorAll('h2, h3, p, pre, table')) {
       switch (node.tagName) {
+        case 'H3': blocks.push('### ' + node.text); break;
         case 'H2': blocks.push('## ' + node.text); break;
         case 'PRE': blocks.push('```sh\n' + node.text + '\n```'); break;
         case 'TABLE': blocks.push(tableMarkdown(node)); break;

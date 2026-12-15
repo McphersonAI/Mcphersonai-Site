@@ -242,7 +242,9 @@ for (const [index, operation] of coverage.operations.entries()) {
     const target = graph.nodes[option.next];
     const id = option.label.startsWith('Claude') ? 'claude' : option.label.toLowerCase();
     const [, name, version] = stablePackages.find(([slug]) => slug === id);
-    check(target.description.includes(name + '@' + version) && target.description.includes('Lite 0.5.0') &&
+    check(target.description.includes(name + '@' + version) && target.description.includes(
+      (operation.operation === 'set_record_reviewed' && id !== 'openclaw') || (operation.operation === 'file.write' && id === 'openclaw')
+        ? 'Optional pairing with Lite 0.5.0' : 'No paired Lite reader for this action.') &&
       target.description.includes('production Standard installations pinned') && target.links.some(l => l.href === '/observa/' + id + '#protection'),
       operation.intent + ' install boundary for ' + option.label);
     qualified++;
@@ -260,6 +262,9 @@ check(graph.standard?.status === 'stable' && graph.standard.additionalControls.l
 for (const item of graph.standard.additionalControls) {
   const choice = graph.nodes[graph.start].choices.find(c => c.label === item.label);
   check(graph.nodes[choice?.next]?.description.includes('Only the enrolled Claude Messages API'), 'Standard selection ' + item.label);
+}
+for (const cmd of ['observa-edge-n8n-operations upgrade', 'observa-claude-tools workflow upgrade', 'observa-edge upgrade --profile', 'observa-lite upgrade', 'observa-n8n-whatsapp configure']) {
+  check(installMarkdown.includes(cmd), 'Standard install guide missing ' + cmd);
 }
 const pairGuide = coverage.pairing;
 check(pairGuide.requireOfficialDistribution && pairGuide.requireMatchingSourceReader &&
