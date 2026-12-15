@@ -91,14 +91,15 @@ export async function discoveryFiles(root, providedTree) {
     '**' + required(edge, '#start-in-shadow').text + '.** ' + required(edge, 'section[aria-labelledby="start-in-shadow"] p').text,
     required(compatibility, 'section[aria-labelledby="membership-and-selection"] p').text,
     tree.protection.pairing.instructions,
-    'Private qualification only. OpenClaw invoice review and the five Claude Messages Standard controls are unavailable for installation. Keep existing Standard installations pinned.',
+    'For these stable versions, follow this guide for Standard enrollment. References to private qualification or test-only enrollment in bundled guides describe pre-release testing. Existing production Standard profiles must stay pinned.',
+    tree.standard.pricing, tree.standard.setup, tree.standard.filesystem, tree.standard.messaging, tree.standard.limits, ...tree.standard.additionalControls.map(c => c.surface + ' · ' + c.label + ' · ' + c.description),
     '### Availability and plans',
     inline(required(releases, 'section[aria-labelledby="standard-release"] p')),
     ...offers,
     required(plans, '.grid + p').text,
     '### Public npm installations',
     Array.from(new Set(packageSpecs)).map(spec => '- `' + spec + '`').join('\n'),
-    "### Stable installation limits\n\nChoose a bounded file operation, fixed non-elevated printf or an enrolled Slack, Telegram or WhatsApp tool on n8n, OpenClaw, Claude Agent SDK or Claude Messages API. Invoice review covers n8n and both Claude paths. OpenClaw invoice review is unavailable. Keep production Standard installations on their current exact versions. Active production-signed migration remains unverified. Connector 0.11.0 includes the exact OpenClaw Edge 1.5.0 installer. Use a fresh observation profile on OpenClaw 2026.10.9. Keep the dedicated Edge profile separate. The launcher reports its embedded build 1.5.0-rc.3. Confirm the installed package version with npm ls. Use the matching stable versions listed above. Do not select next for pairing. Controlled messaging does not prove delivery. Historical n8n Meta acceptance ended in delivery failure 131031.",
+    "### Stable installation limits\n\nChoose a bounded file operation, fixed non-elevated printf or an enrolled Slack, Telegram or WhatsApp tool on n8n, OpenClaw, Claude Agent SDK or Claude Messages API. All four support enrolled invoice review under Basic. Keep production Standard installations on their current exact versions. Active production-signed migration remains unverified. Connector 0.12.0 includes the exact OpenClaw Edge 1.6.0 installer. Use a fresh observation profile on OpenClaw 2026.10.9. Keep the dedicated Edge profile separate. Check the installed CLI version with observa-edge --version. Confirm the installed package version with npm ls. Use the matching stable versions listed above. Do not select next for pairing. Controlled messaging does not prove delivery. Historical n8n Meta acceptance ended in delivery failure 131031.",
     '## Documentation',
     [
       ['WhatsApp runtime qualification', '/observa/compatibility#whatsapp-candidate'],
@@ -120,7 +121,7 @@ export async function discoveryFiles(root, providedTree) {
     ].map(([label, path]) => '- [' + label + '](' + origin + path + ')').join('\n'),
     '## Public GitHub resources',
     '- [McPherson AI on GitHub](https://github.com/McphersonAI)\n' +
-      '- [Stable OpenClaw Governance Connector 0.11.0](https://github.com/McphersonAI/mcpherson-governance-openclaw)'
+      '- [Stable OpenClaw Governance Connector 0.12.0](https://github.com/McphersonAI/mcpherson-governance-openclaw)'
   ].join('\n\n') + '\n';
 
   return new Map([
