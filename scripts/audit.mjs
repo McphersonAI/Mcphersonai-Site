@@ -98,7 +98,7 @@ for (const [label,pattern] of [
  ['private Drive URL',/(?:docs|drive)\.google\.com/i], ['private key',/BEGIN [A-Z ]*PRIVATE KEY/],
  ['cloud token',/\b(?:AKIA[0-9A-Z]{16}|gh[pousr]_[A-Za-z0-9_]{20,}|sk-[A-Za-z0-9_-]{20,})\b/],
  ['private IPv4',/\b(?:10\.(?:\d{1,3}\.){2}\d{1,3}|192\.168\.\d{1,3}\.\d{1,3}|172\.(?:1[6-9]|2\d|3[01])\.\d{1,3}\.\d{1,3})\b/],
- ['stale current version',/\bv?0\.6\.\d+\b|\bv?0\.7\.[23]\b|\b0\.1\.[678]\b/],
+ ['stale current version',/\bv?0\.6\.(?!0\b)\d+\b|\bv?0\.7\.[23]\b|\b0\.1\.[678]\b/],
  ['obsolete licensing warning',/no declared software license/i],
  ['future placeholder',/coming soon|public roadmap/i],['legacy beta CTA',/Request Private Beta Access|Install the Free Plugin/],
  ['unearned universal claim',/universally safe|universally verified|zero latency|zero technical impact|independently audited|production-ready/]
@@ -126,10 +126,10 @@ const beta = pages.get('observa/edge-basic.html');
 check(beta.includes('Guard enrollment was restricted') && beta.includes('without beta enrollment'), 'archived beta and current Guard enrollment must be distinguished');
 
 const stablePackages = [
-  ['openclaw', '@mcpherson-ai/observa-edge-basic-openclaw', '1.5.0'],
-  ['n8n', '@mcpherson-ai/observa-edge-n8n', '1.7.0'],
-  ['claude', '@mcpherson-ai/observa-edge-basic-claude', '0.5.0'],
-  ['lite', '@mcpherson-ai/observa-lite', '0.4.3']
+  ['openclaw', '@mcpherson-ai/observa-edge-basic-openclaw', '1.6.0'],
+  ['n8n', '@mcpherson-ai/observa-edge-n8n', '1.8.0'],
+  ['claude', '@mcpherson-ai/observa-edge-basic-claude', '0.6.0'],
+  ['lite', '@mcpherson-ai/observa-lite', '0.5.0']
 ];
 const installGuide = pages.get('observa/install.html') || '';
 const currentRelease = match(pages.get('releases.html'), /(<section[^>]*aria-labelledby="standard-release">[\s\S]*?<\/section>)/);
@@ -236,24 +236,50 @@ for (const [index, operation] of coverage.operations.entries()) {
   const path = graph.nodes[graph.start].choices.find(c => c.label === operation.intent);
   const options = graph.nodes[path.next].choices;
   const expected = ['n8n', 'Claude Agent SDK', 'Claude Messages API'];
-  if (operation.operation !== 'set_record_reviewed') expected.push('OpenClaw');
+  expected.push('OpenClaw');
   check(JSON.stringify(options.map(c => c.label).sort()) === JSON.stringify(expected.sort()), operation.intent + ' qualified destinations');
   for (const option of options) {
     const target = graph.nodes[option.next];
     const id = option.label.startsWith('Claude') ? 'claude' : option.label.toLowerCase();
     const [, name, version] = stablePackages.find(([slug]) => slug === id);
-    check(target.description.includes(name + '@' + version) && target.description.includes('Lite 0.4.3') &&
+    check(target.description.includes(name + '@' + version) && target.description.includes(
+      (operation.operation === 'set_record_reviewed' && id !== 'openclaw') || (operation.operation === 'file.write' && id === 'openclaw')
+        ? 'Optional pairing with Lite 0.5.0' : 'No paired Lite reader for this action.') &&
       target.description.includes('production Standard installations pinned') && target.links.some(l => l.href === '/observa/' + id + '#protection'),
       operation.intent + ' install boundary for ' + option.label);
     qualified++;
   }
 }
-check(qualified === 39, '39 verified routes across four surfaces');
+check(qualified === 40, '40 verified routes across four surfaces');
 for (const [slug, name, version] of stablePackages) {
   check(coverage.pairing.stable[slug] === version, 'Community release identity ' + slug);
   for (const match of installMarkdown.matchAll(/npm install [^\n]+/g)) {
     if (match[0].includes(name)) check(match[0].includes(name + '@' + version), 'install version ' + name);
   }
+}
+
+check(graph.standard?.status === 'stable' && graph.standard.additionalControls.length === 5 && graph.standard.additionalControls.every(item=>item.surface==='Claude Messages API') && graph.standard.messaging.includes('WhatsApp') && graph.standard.filesystem.includes('256 KiB'), 'Standard scoped permissions and runtime restrictions');
+for (const item of graph.standard.additionalControls) {
+  const choice = graph.nodes[graph.start].choices.find(c => c.label === item.label);
+  check(graph.nodes[choice?.next]?.description.includes('Only the enrolled Claude Messages API'), 'Standard selection ' + item.label);
+}
+for (const cmd of ['observa-edge-n8n-operations upgrade', 'observa-claude-tools workflow upgrade', 'observa-edge upgrade --profile', 'observa-lite upgrade', 'observa-n8n-whatsapp configure']) {
+  check(installMarkdown.includes(cmd), 'Standard install guide missing ' + cmd);
+}
+const pairGuide = coverage.pairing;
+check(pairGuide.requireOfficialDistribution && pairGuide.requireMatchingSourceReader &&
+  pairGuide.instructions.includes('Use official packages'), 'Verify distribution and source reader');
+check(pairGuide.checkOn.join(',') === 'installation,pairing,package-update,trust-change' &&
+  pairGuide.offlineRevocationDiscovery === false && pairGuide.instructions.includes('Offline installations cannot discover'),
+  'Offline revocation limits and verification events');
+check(pairGuide.checkEveryMember === true && pairGuide.onFailure === 'stop-and-preserve' &&
+  pairGuide.instructions.includes('Check every enrolled Lite member'), 'Require reciprocal checks for every member');
+check(pairGuide.selection === 'exact-cohort' && pairGuide.productionStandardMigration === false, 'Pairing restrictions');
+check(pairGuide.routes.length === 4 && new Set(pairGuide.routes.map(r => r.runtime)).size === 4, 'Pairing runtime coverage');
+for (const route of pairGuide.routes) {
+  check(route.edge === pairGuide.stable[route.product] && route.lite === pairGuide.stable.lite &&
+    route.ownerConfirmationRequired && route.source === (route.product === 'openclaw' ? 'File SHA-256' : 'Invoice status'),
+    'Pair selection for ' + route.runtime);
 }
 
 const graphCases = [
@@ -344,6 +370,15 @@ const releaseSource=await readFile(join(root,'release-status.js'),'utf8');
 const sandbox={window:{}}; vm.runInNewContext(releaseSource,sandbox); const release=sandbox.window.MCPHERSON_RELEASE_STATUS;
 check(release.openClawVersion==='0.7.4'&&release.localNodeVersion==='0.1.9','release versions');
 for(const key of ['openClawSha256','localNodeSha256','openClawCommit']) check(evidence.includes(release[key]),'Evidence differs from release identity '+key);
+
+const shipped = sandbox.window.OBSERVA_STABLE_RELEASE;
+for (const [slug,name,version] of stablePackages) {
+  const item = shipped.npm[slug];
+  check(item.name === name && item.version === version && /^[a-f0-9]{64}$/.test(item.sha256) &&
+    publicText.includes(item.sha256) && shipped.channel === 'latest', 'Stable public identity ' + slug);
+}
+check(shipped.connector.version === '0.12.0' && shipped.connector.embeddedEdgeSha256 === shipped.npm.openclaw.sha256 &&
+  shipped.productionStandardMigration === false, 'Connector and migration contract');
 
 // Recompute public result tables from the exact package-shipped CSV.
 const csv=await readFile(join(root,'assets/evidence/local-node-0.1.9/reference-baseline.csv'),'utf8');
