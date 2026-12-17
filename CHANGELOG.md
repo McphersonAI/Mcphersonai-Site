@@ -2,7 +2,7 @@
 
 ## Stable Basic installers · December 17
 
-Use n8n 1.9.0, Claude 0.7.0 or OpenClaw 1.7.0 with Lite 0.6.0. The [Governance Connector 0.13.0 and secondary installer 1.7.0](https://mcphersonai.com/observa/install#clawhub) contain the same OpenClaw Edge 1.7.0 archive as npm. Confirm the package version with npm ls. The OpenClaw Edge launcher displays 1.6.0. See release-status.js for checksums. Keep production Standard profiles on their existing packages.
+Use n8n 1.9.0, Claude 0.7.0 or OpenClaw 1.7.0 with Lite 0.6.1. The [Governance Connector 0.13.0 and secondary installer 1.7.0](https://mcphersonai.com/observa/install#clawhub) contain the same OpenClaw Edge 1.7.0 archive as npm. Confirm the package version with npm ls. The OpenClaw Edge launcher displays 1.6.0. See release-status.js for checksums. Keep production Standard profiles on their existing packages.
 
 ## Historical Standard release for the versions listed below
 
