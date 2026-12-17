@@ -126,9 +126,9 @@ const beta = pages.get('observa/edge-basic.html');
 check(beta.includes('Guard enrollment was restricted') && beta.includes('without beta enrollment'), 'archived beta and current Guard enrollment must be distinguished');
 
 const stablePackages = [
-  ['openclaw', '@mcpherson-ai/observa-edge-basic-openclaw', '1.6.0'],
-  ['n8n', '@mcpherson-ai/observa-edge-n8n', '1.8.0'],
-  ['claude', '@mcpherson-ai/observa-edge-basic-claude', '0.6.0'],
+  ['openclaw', '@mcpherson-ai/observa-edge-basic-openclaw', '1.7.0'],
+  ['n8n', '@mcpherson-ai/observa-edge-n8n', '1.9.0'],
+  ['claude', '@mcpherson-ai/observa-edge-basic-claude', '0.7.0'],
   ['lite', '@mcpherson-ai/observa-lite', '0.6.0']
 ];
 const installGuide = pages.get('observa/install.html') || '';
@@ -380,8 +380,9 @@ for (const [slug,name,version] of stablePackages) {
   check(item.name === name && item.version === version && /^[a-f0-9]{64}$/.test(item.sha256) &&
     publicText.includes(item.sha256) && shipped.channel === 'latest', 'Stable public identity ' + slug);
 }
-check(shipped.connector.version === '0.12.0' && shipped.connector.embeddedEdgeSha256 === '3de1c4f66e598d2565629ac262e21353ef8ee48bbc7eb6b630b8f42244515e09' &&
-  shipped.connector.sha256 === '89b25d28e45c738913c0a41ac52291b0f7d04dafda3c018d186a1ae33fe1ec16' && shipped.npm.openclaw.sha256 === '3de1c4f66e598d2565629ac262e21353ef8ee48bbc7eb6b630b8f42244515e09' &&
+check(shipped.secondaryInstaller.version === '1.7.0' && shipped.secondaryInstaller.sha256 === '5ca70ad7fcd87de3bd2e8da5a7093a2503ebaddd1e3c858b714fb50fdf97e9b5' && shipped.secondaryInstaller.embeddedEdgeSha256 === shipped.npm.openclaw.sha256 && publicText.includes(shipped.secondaryInstaller.sha256), 'Secondary installer parity');
+check(shipped.connector.version === '0.13.0' && shipped.connector.embeddedEdgeSha256 === '8d91734ee064af242f73c57f716d770fbc0a48f53e08be17648fa515c83c1f17' &&
+  shipped.connector.sha256 === '6ea6bf68533d8e947137b4156d6b6203f1b1ee5b5f1414431e9078657efe9b7c' && shipped.npm.openclaw.sha256 === '8d91734ee064af242f73c57f716d770fbc0a48f53e08be17648fa515c83c1f17' &&
   shipped.productionStandardMigration === false, 'Connector and migration contract');
 
 // Recompute public result tables from the exact package-shipped CSV.

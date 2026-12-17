@@ -26,21 +26,21 @@ window.OBSERVA_STABLE_RELEASE = Object.freeze({
   "npm": {
     "n8n": {
       "name": "@mcpherson-ai/observa-edge-n8n",
-      "version": "1.8.0",
-      "sha256": "6064aaf9685751924f1a4f5c8b9808905f5f0488fd99f2496917f917ecdad5e8",
-      "integrity": "sha512-qWVylK7xpJYppZDXruaX5jehgm48PDxgEHpL8lO4JG7RTAKq6ru/bwYQ3cplgCptGsKnQj6HuPHVEiO5jwWFWA=="
+      "version": "1.9.0",
+      "sha256": "bb8976582743ec25b5a26154e8ab9e5aedd3d17019d8f9927220dacb50832c44",
+      "integrity": "sha512-Q4XTIN8C9HPuvV//X0eEdmmyB6urTIcadtSOtqVl8rjyfzwfJRicb6q9GUhXK4VH+k7PD6vYIhqeBNQCQkoSHg=="
     },
     "claude": {
       "name": "@mcpherson-ai/observa-edge-basic-claude",
-      "version": "0.6.0",
-      "sha256": "4ae27d92c5bcdbd8b26646e3c50b76bba740817e3b2dcd1562cfdb934e8deffd",
-      "integrity": "sha512-tj4YhvHlnrSrNJ1MsZHwC1UZAHMChl8TI7jh5aja3/BCF2neF5B+PkHh2GRdZ2ZAmOgZEXJu5i/fS+uMx5rnrA=="
+      "version": "0.7.0",
+      "sha256": "bf851b887dd23b53378495cd16a9e0576d783a3c38b11fe41476c9efac47e518",
+      "integrity": "sha512-as0PpgIMVULGjpo8n4FNrdABMNpcHsjKG5YaN7Z26g4E7JIHlzOtJP0ssbOP6s9vmNtbX2F5rXXsPTyhwD9cjw=="
     },
     "openclaw": {
       "name": "@mcpherson-ai/observa-edge-basic-openclaw",
-      "version": "1.6.0",
-      "sha256": "3de1c4f66e598d2565629ac262e21353ef8ee48bbc7eb6b630b8f42244515e09",
-      "integrity": "sha512-WN7D8Zv/WhILJdrIkizyNO+uP61nezJqUIqC3g7P3ufdOirShuANfYeIhR9u/pulWPcRL1WhDLSFwPRf9GBN7w=="
+      "version": "1.7.0",
+      "sha256": "8d91734ee064af242f73c57f716d770fbc0a48f53e08be17648fa515c83c1f17",
+      "integrity": "sha512-A8ZPx/Z+XNnpBme9R+31eoa2zT1sf9rqcJ1nDd7ex9Qy3vRutA2LEHYJ7XvaCeC2CdbvmhoYnX0sy+XTUd8IEg=="
     },
     "lite": {
       "name": "@mcpherson-ai/observa-lite",
@@ -49,10 +49,11 @@ window.OBSERVA_STABLE_RELEASE = Object.freeze({
       "integrity": "sha512-FaAMvBT7+kDfGcb/I6wjA0EKF6QGqmZVjqGHYqxwRKcTjaNdLj5tvRhH01LEopuXxmwn2FphBKepi/xFe/tLXA=="
     }
   },
+  "secondaryInstaller": {"name": "@mcphersonai/observa-edge-basic-openclaw", "version": "1.7.0", "sha256": "5ca70ad7fcd87de3bd2e8da5a7093a2503ebaddd1e3c858b714fb50fdf97e9b5", "embeddedEdgeSha256": "8d91734ee064af242f73c57f716d770fbc0a48f53e08be17648fa515c83c1f17"},
   "connector": {
     "name": "@mcphersonai/mcpherson-governance-openclaw",
-    "version": "0.12.0",
-    "sha256": "89b25d28e45c738913c0a41ac52291b0f7d04dafda3c018d186a1ae33fe1ec16",
-    "embeddedEdgeSha256": "3de1c4f66e598d2565629ac262e21353ef8ee48bbc7eb6b630b8f42244515e09"
+    "version": "0.13.0",
+    "sha256": "6ea6bf68533d8e947137b4156d6b6203f1b1ee5b5f1414431e9078657efe9b7c",
+    "embeddedEdgeSha256": "8d91734ee064af242f73c57f716d770fbc0a48f53e08be17648fa515c83c1f17"
   }
 });
