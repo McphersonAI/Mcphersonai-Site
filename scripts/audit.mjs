@@ -347,6 +347,9 @@ check(!/SHADOW ONLY|AUTHORITY NONE|ENFORCEMENT OFF/.test([...pages.values()].map
 // Only these articles may enter the website candidate. Publication requires founder clearance.
 const candidateJournalArticles = new Set([
   '/engineering-journal/why-a-deny-decision-isnt-enough',
+  '/engineering-journal/guardrails-vs-downstream-verification',
+  '/engineering-journal/why-ai-agent-governance-should-not-be-metered',
+  '/engineering-journal/when-an-agent-acts-but-loses-its-response',
   '/engineering-journal/building-modular-ai-governance'
 ]);
 for (const route of canonicalRoutes.filter(route => route.startsWith('/engineering-journal/'))) {
