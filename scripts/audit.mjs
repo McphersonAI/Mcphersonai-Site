@@ -106,8 +106,9 @@ for (const [label,pattern] of [
   // A negated zero-impact statement is required; only positive claims are banned.
   if(label==='unearned universal claim'){
     check(!/universally safe|universally verified|independently audited|production-ready/.test(publicText),label);
-  }else { const scoped=label==='stale current version'?publicText.replace(baselineText,'EXACT_PUBLISHED_REFERENCE_WITH_LABELLED_HISTORY').replace(/<section class="section mist" aria-labelledby="historical-v018">[\s\S]*?<\/section>/g,'HISTORICAL_VERSION_CONTEXT'):publicText; check(!pattern.test(scoped),label+' in public output'); }
+  }else { const scoped=label==='stale current version'?publicText.replace(/(Lite |observa-lite[@/]|Observa Basic · |"(?:lite|softwareVersion|version)": "|(?:1\.9\.0|0\.7\.0|1\.7\.[01]) with )0\.6\.1\b/g,'$1LITE_MAINTENANCE').replace(baselineText,'EXACT_PUBLISHED_REFERENCE_WITH_LABELLED_HISTORY').replace(/<section class="section mist" aria-labelledby="historical-v018">[\s\S]*?<\/section>/g,'HISTORICAL_VERSION_CONTEXT'):publicText; check(!pattern.test(scoped),label+' in public output'); }
 }
+check(!/(?:Lite |observa-lite[@/])0\.6\.0\b/.test(publicText) && !/(?:Claude Edge |observa-edge-basic-claude[@/])0\.6\.1\b/.test(publicText),'Lite Basic and Claude Standard version separation');
 check(!/\.ts\.net|:944[36]\b/i.test(publicText),'private endpoint in public output');
 for(const forbidden of ['.git','project-docs','node_modules','scripts','.env','package.json']) check(!files.some(f=>relative(root,f).split('/').includes(forbidden)),'internal file in dist: '+forbidden);
 const home=pages.get('index.html'), evidence=pages.get('evidence.html'), founding=pages.get('founding.html'), getting=pages.get('getting-started.html');
@@ -129,7 +130,7 @@ const stablePackages = [
   ['openclaw', '@mcpherson-ai/observa-edge-basic-openclaw', '1.7.0'],
   ['n8n', '@mcpherson-ai/observa-edge-n8n', '1.9.0'],
   ['claude', '@mcpherson-ai/observa-edge-basic-claude', '0.7.0'],
-  ['lite', '@mcpherson-ai/observa-lite', '0.6.0']
+  ['lite', '@mcpherson-ai/observa-lite', '0.6.1']
 ];
 const installGuide = pages.get('observa/install.html') || '';
 const currentRelease = match(pages.get('releases.html'), /(<section[^>]*aria-labelledby="standard-release">[\s\S]*?<\/section>)/);
@@ -244,7 +245,7 @@ for (const [index, operation] of coverage.operations.entries()) {
     const [, name, version] = stablePackages.find(([slug]) => slug === id);
     check(target.description.includes(name + '@' + version) && target.description.includes(
       (operation.operation === 'set_record_reviewed' && id !== 'openclaw') || (operation.operation === 'file.write' && id === 'openclaw')
-        ? 'Optional pairing with Lite 0.6.0' : 'No paired Lite reader for this action.') &&
+        ? 'Optional pairing with Lite 0.6.1' : 'No paired Lite reader for this action.') &&
       target.description.includes('production Standard installations pinned') && target.links.some(l => l.href === '/observa/' + id + '#protection'),
       operation.intent + ' install boundary for ' + option.label);
     qualified++;

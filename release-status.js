@@ -47,9 +47,9 @@ window.OBSERVA_STABLE_RELEASE = Object.freeze({
     },
     "lite": {
       "name": "@mcpherson-ai/observa-lite",
-      "version": "0.6.0",
-      "sha256": "9ffe5d5b9123f3306f12869e872d58847d29dcb65a293bd0f0aa6ccf6f72b59e",
-      "integrity": "sha512-FaAMvBT7+kDfGcb/I6wjA0EKF6QGqmZVjqGHYqxwRKcTjaNdLj5tvRhH01LEopuXxmwn2FphBKepi/xFe/tLXA=="
+      "version": "0.6.1",
+      "sha256": "c699fd0eb843d652c8a1573b645c87d78cdd31f7619d380118dca5230ca71b94",
+      "integrity": "sha512-pqBicBxg8ybYIsxQc1JAuGfR/l/m8olN5AT7Ek4RJcqPXIsL5ZJJNNRcWurOAqvuOQkTBgaeWX/t7Y/c8iO0fQ=="
     }
   },
   "secondaryInstaller": {"name": "@mcphersonai/observa-edge-basic-openclaw", "version": "1.7.0", "sha256": "5ca70ad7fcd87de3bd2e8da5a7093a2503ebaddd1e3c858b714fb50fdf97e9b5", "embeddedEdgeSha256": "8d91734ee064af242f73c57f716d770fbc0a48f53e08be17648fa515c83c1f17"},

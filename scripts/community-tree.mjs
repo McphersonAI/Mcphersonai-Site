@@ -16,7 +16,7 @@ const protection = {
       "n8n": "1.9.0",
       "claude": "0.7.0",
       "openclaw": "1.7.0",
-      "lite": "0.6.0"
+      "lite": "0.6.1"
     },
     "previousStable": {"n8n":"1.8.0","claude":"0.6.0","openclaw":"1.6.0","lite":"0.5.0","connector":"0.12.0"},
     "earlierStable": {
@@ -308,7 +308,7 @@ protection.pairing.routes = [
   ownerConfirmationRequired: true,
   guide: '/observa/compatibility#membership-and-selection'
 }));
-protection.hosts = {"n8n": "Use n8n Edge 1.9.0 with stock n8n 2.45.7, regular single-main execution and a single-item webhook on macOS ARM64 with Node 24.18.0.", "claude": "Use Claude Edge 0.7.0 on macOS ARM64 with Node 24.18.0. Register the Agent SDK 0.3.332 MCP tool with Claude Code 2.1.332 or use the Messages SDK 1.14.0 application executor. The eight new routes use local owner Guard and were tested with a loopback model. Invoice review and WhatsApp retain their separate scopes.", "openclaw": "Use OpenClaw Edge 1.7.0 in the dedicated main-agent profile on stock OpenClaw 2026.11.6 and Node 24.22.1. This release was tested on Apple silicon macOS. The optional WhatsApp tool covers Apple silicon macOS only. Basic invoice review requires the optional local invoice adapter.", "lite": "Lite 0.6.0 works independently. When pairing, use an authenticated compatible Edge installation and check every member. Lite independently reads enrolled invoice and file sources. A command result or messaging receipt alone cannot establish a downstream outcome."};
+protection.hosts = {"n8n": "Use n8n Edge 1.9.0 with stock n8n 2.45.7, regular single-main execution and a single-item webhook on macOS ARM64 with Node 24.18.0.", "claude": "Use Claude Edge 0.7.0 on macOS ARM64 with Node 24.18.0. Register the Agent SDK 0.3.332 MCP tool with Claude Code 2.1.332 or use the Messages SDK 1.14.0 application executor. The eight new routes use local owner Guard and were tested with a loopback model. Invoice review and WhatsApp retain their separate scopes.", "openclaw": "Use OpenClaw Edge 1.7.0 in the dedicated main-agent profile on stock OpenClaw 2026.11.6 and Node 24.22.1. This release was tested on Apple silicon macOS. The optional WhatsApp tool covers Apple silicon macOS only. Basic invoice review requires the optional local invoice adapter.", "lite": "Lite 0.6.1 works independently. When pairing, use an authenticated compatible Edge installation and check every member. Lite independently reads enrolled invoice and file sources. A command result or messaging receipt alone cannot establish a downstream outcome."};
 protection.limits = "Only the enrolled execution paths are covered. Use an owner-controlled workspace without concurrent external writers. Slack and Telegram used controlled transport, as did Claude and OpenClaw WhatsApp. The historical n8n WhatsApp request reached Meta, then delivery failed with error 131031. Human acknowledgment and active production-signed Standard migration remain unverified.";
 const origin = 'https://mcphersonai.com';
 export const communityRoute = '/getting-started';
@@ -551,7 +551,7 @@ export function communityTree(matrix, install, lite, edges) {
             ...(op.intent.includes('WhatsApp') ? [standard.messaging] : []), ...(op.operation === 'file.patch_new' ? ['Basic only. Standard directory controls apply to existing files.'] : []),
             profile.packageSpec + '.',
             (invoice && key !== 'openclaw') || (key === 'openclaw' && op.operation === 'file.write')
-              ? 'Optional pairing with Lite 0.6.0 covers only the enrolled ' + (invoice ? 'invoice-status reader.' : 'exact-file write and digest reader. Directory profiles must stay unpaired.')
+              ? 'Optional pairing with Lite 0.6.1 covers only the enrolled ' + (invoice ? 'invoice-status reader.' : 'exact-file write and digest reader. Directory profiles must stay unpaired.')
               : 'No paired Lite reader for this action.',
             'Keep production Standard installations pinned. Active production-signed migration remains unverified.'].join(' '),
           [link('Check the runtime', d.href + '#protection'), link('Review the matrix', compatibility + '#protection'), link('Install the stable release', '/observa/install#protection')]);
