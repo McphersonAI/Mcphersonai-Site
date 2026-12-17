@@ -100,7 +100,7 @@ export async function discoveryFiles(root, providedTree) {
     required(plans, '.grid + p').text,
     '### Public npm installations',
     Array.from(new Set(packageSpecs)).map(spec => '- `' + spec + '`').join('\n'),
-    "### Stable installation limits\n\nChoose a bounded file operation, fixed non-elevated printf or an enrolled Slack, Telegram or WhatsApp tool on n8n, OpenClaw, Claude Agent SDK or Claude Messages API. All four support enrolled invoice review under Basic. Keep production Standard installations on their current exact versions. Active production-signed migration remains unverified. Connector 0.13.0 includes the exact OpenClaw Edge 1.7.0 installer. Use a fresh observation profile on OpenClaw 2026.10.9. Keep the dedicated Edge profile separate.  Check the installed CLI version with observa-edge --version. Use the matching stable versions listed above. Do not select next for pairing. Controlled messaging does not prove delivery. Historical n8n Meta acceptance ended in delivery failure 131031.",
+    "### Stable installation limits\n\nChoose a bounded file operation, fixed non-elevated printf or an enrolled Slack, Telegram or WhatsApp tool on n8n, OpenClaw, Claude Agent SDK or Claude Messages API. All four support enrolled invoice review under Basic. Keep production Standard installations on their current exact versions. Active production-signed migration remains unverified. Connector 0.13.0 includes the exact OpenClaw Edge 1.7.0 installer. Use a fresh observation profile on OpenClaw 2026.10.9. Keep the dedicated Edge profile separate. The secondary Edge Basic installer 1.7.0 exports the same archive. Confirm the package with npm ls because the launcher displays 1.6.0. Use the matching stable versions listed above. Do not select next for pairing. Controlled messaging does not prove delivery. Historical n8n Meta acceptance ended in delivery failure 131031.",
     '## Documentation',
     [
       ['WhatsApp runtime qualification', '/observa/compatibility#whatsapp-candidate'],
@@ -122,7 +122,8 @@ export async function discoveryFiles(root, providedTree) {
     ].map(([label, path]) => '- [' + label + '](' + origin + path + ')').join('\n'),
     '## Public GitHub resources',
     '- [McPherson AI on GitHub](https://github.com/McphersonAI)\n' +
-      '- [Stable OpenClaw Governance Connector 0.13.0](https://github.com/McphersonAI/mcpherson-governance-openclaw)'
+      '- [Stable OpenClaw Governance Connector 0.13.0](https://github.com/McphersonAI/mcpherson-governance-openclaw/releases/tag/v0.13.0)',
+      '- [Edge Basic installer 1.7.0 and ClawHub instructions](https://mcphersonai.com/observa/install#clawhub)'
   ].join('\n\n') + '\n';
 
   return new Map([
