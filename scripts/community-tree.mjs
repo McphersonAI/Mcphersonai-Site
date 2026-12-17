@@ -13,12 +13,12 @@ const protection = {
     "offlineRevocationDiscovery": false,
     "onFailure": "stop-and-preserve",
     "stable": {
-      "n8n": "1.8.0",
-      "claude": "0.6.0",
-      "openclaw": "1.6.0",
+      "n8n": "1.9.0",
+      "claude": "0.7.0",
+      "openclaw": "1.7.0",
       "lite": "0.6.0"
     },
-    "previousStable": {"n8n":"1.7.0","claude":"0.5.0","openclaw":"1.5.0","lite":"0.5.0","connector":"0.11.0"},
+    "previousStable": {"n8n":"1.8.0","claude":"0.6.0","openclaw":"1.6.0","lite":"0.5.0","connector":"0.12.0"},
     "earlierStable": {
       "n8n": "1.5.1",
       "claude": "0.3.1",
@@ -308,7 +308,7 @@ protection.pairing.routes = [
   ownerConfirmationRequired: true,
   guide: '/observa/compatibility#membership-and-selection'
 }));
-protection.hosts = {"n8n": "Use n8n Edge 1.8.0 with stock n8n 2.45.7, regular single-main execution and a single-item webhook on macOS ARM64 with Node 24.18.0. Invoice review retains its existing supported hosts.", "claude": "Use Claude Edge 0.6.0 on macOS ARM64 with Node 24.18.0. Register the Agent SDK 0.3.332 MCP tool with Claude Code 2.1.332 or use the Messages SDK 1.14.0 application executor. The eight new routes use local owner Guard and were tested with a loopback model. Invoice review and WhatsApp retain their separate scopes.", "openclaw": "Use OpenClaw Edge 1.6.0 in the dedicated main-agent profile on stock OpenClaw 2026.11.6 and Node 24.22.1. Eight routes cover Apple silicon macOS and Ubuntu 24.04 x64. The optional WhatsApp tool covers Apple silicon macOS only. Basic invoice review requires the optional local invoice adapter.", "lite": "Lite 0.6.0 works independently. When pairing, use an authenticated compatible Edge installation and check every member. Lite independently reads enrolled invoice and file sources. A command result or messaging receipt alone cannot establish a downstream outcome."};
+protection.hosts = {"n8n": "Use n8n Edge 1.9.0 with stock n8n 2.45.7, regular single-main execution and a single-item webhook on macOS ARM64 with Node 24.18.0.", "claude": "Use Claude Edge 0.7.0 on macOS ARM64 with Node 24.18.0. Register the Agent SDK 0.3.332 MCP tool with Claude Code 2.1.332 or use the Messages SDK 1.14.0 application executor. The eight new routes use local owner Guard and were tested with a loopback model. Invoice review and WhatsApp retain their separate scopes.", "openclaw": "Use OpenClaw Edge 1.7.0 in the dedicated main-agent profile on stock OpenClaw 2026.11.6 and Node 24.22.1. This release was tested on Apple silicon macOS. The optional WhatsApp tool covers Apple silicon macOS only. Basic invoice review requires the optional local invoice adapter.", "lite": "Lite 0.6.0 works independently. When pairing, use an authenticated compatible Edge installation and check every member. Lite independently reads enrolled invoice and file sources. A command result or messaging receipt alone cannot establish a downstream outcome."};
 protection.limits = "Only the enrolled execution paths are covered. Use an owner-controlled workspace without concurrent external writers. Slack and Telegram used controlled transport, as did Claude and OpenClaw WhatsApp. The historical n8n WhatsApp request reached Meta, then delivery failed with error 131031. Human acknowledgment and active production-signed Standard migration remain unverified.";
 const origin = 'https://mcphersonai.com';
 export const communityRoute = '/getting-started';
@@ -526,9 +526,8 @@ export function communityTree(matrix, install, lite, edges) {
   for (const control of standard.additionalControls) {
     const id = 'standard-' + control.id.replace('.', '-');
     nodes[id] = outcome('needs-input', control.label + ' · Standard',
-      control.description + ' Only the enrolled Claude Messages API executor supports this control. Start with ' +
-      profiles['claude-messages'].packageSpec + '. ' + standard.setup,
-      [link('Check the Claude runtime', '/observa/claude#protection'), link('Review local permissions', '/observa/edge#upcoming-controls'), link('Install Basic', '/observa/install#protection')]);
+      control.description + ' Only the enrolled Claude Messages API executor supports this control. Use @mcpherson-ai/observa-edge-basic-claude@0.6.0. Keep this version pinned for Standard.',
+      [link('Check Standard setup', '/observa/install#standard-setup'), link('Review local permissions', '/observa/edge#upcoming-controls')]);
   }
   for (const [i, op] of protection.operations.entries()) {
     nodes['protect-' + i] = question(steps[1], op.intent, 'Choose the exact execution path. Review its host and enrollment requirements before installing.',
