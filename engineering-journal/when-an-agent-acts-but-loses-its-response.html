@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>When an Agent Acts but Loses Its Response | McPherson AI</title>
+<meta name="description" content="A lost response can hide a completed write. Two controlled tests show why a retry can duplicate an action and how to investigate first.">
+<link rel="canonical" href="https://mcphersonai.com/engineering-journal/when-an-agent-acts-but-loses-its-response">
+
+<link rel="icon" href="/favicon.ico" type="image/x-icon">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/styles.css">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="McPherson AI">
+<meta property="og:title" content="When an Agent Acts but Loses Its Response | McPherson AI">
+<meta property="og:description" content="A lost response can hide a completed write. Two controlled tests show why a retry can duplicate an action and how to investigate first.">
+<meta property="og:url" content="https://mcphersonai.com/engineering-journal/when-an-agent-acts-but-loses-its-response">
+<meta property="og:image" content="https://mcphersonai.com/og-governance.png">
+<meta property="og:image:alt" content="McPherson AI — governance for action-taking AI agents">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="When an Agent Acts but Loses Its Response | McPherson AI">
+<meta name="twitter:description" content="A lost response can hide a completed write. Two controlled tests show why a retry can duplicate an action and how to investigate first.">
+<meta name="twitter:image" content="https://mcphersonai.com/og-governance.png">
+<script src="/site.js" defer></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap header-inner">
+<a class="brand" href="/" aria-label="McPherson AI home"><span class="brand-mark" aria-hidden="true">M</span>McPherson <strong>AI</strong></a>
+<button class="nav-toggle" type="button" data-nav-toggle aria-expanded="false" aria-controls="primary-nav">Menu</button>
+<nav id="primary-nav" class="site-nav" aria-label="Primary"><a href="/observa">Products</a><a href="/getting-started">Getting Started</a><a href="/docs">Documentation</a><a href="/engineering-journal">Engineering Journal</a><a href="https://app.mcphersonai.com">Dashboard</a></nav>
+</div>
+</header>
+<main id="main" tabindex="-1">
+<article aria-labelledby="article-title">
+<section class="hero"><div class="wrap"><div class="hero-copy">
+<p><a href="/engineering-journal">Engineering Journal</a></p>
+<h1 id="article-title">When an Agent Acts but Loses Its Response</h1>
+<p class="lead"><time datetime="2026-12-17">December 17, 2026</time></p>
+</div></div></section>
+<div class="section"><div class="wrap"><div class="journal-prose">
+<p>An AI agent requests an operation. The system starts performing it. Then the process exits, the response is lost, or the completion record fails to persist. Was the action completed? Should it be retried? Those questions cannot always be answered by looking at the agent&#x27;s last message.</p>
+<p>Imagine an automated workflow submitting an invoice to a financial application. This is an illustrative example, not a tested Observa integration. The invoice may have been accepted before the response was lost. Repeating the request might create a second invoice. Treating the absence of a response as success might leave a missing invoice unnoticed. Both responses are guesses.</p>
+<p>I&#x27;m building Observa to preserve uncertainty rather than quietly resolve it in whichever direction makes the dashboard look cleaner.</p>
+<h2>How a permitted action can end in UNKNOWN</h2>
+<p>A governance system can record that a particular operation was admitted under a current policy before the effect begins. Completion requires a separate record tied to that admitted occurrence and evidence of the result. When the effect may have occurred but the completion evidence is missing, the operation remains UNKNOWN. That status is not a synonym for failure, and it is not an instruction to repeat the action.</p>
+<h2>What happened after restart</h2>
+<p>A private predecessor of Observa Edge Basic was independently reviewed on stock OpenClaw 2026.11.6 and Node.js 24.22.1. On Ubuntu 24.04 x64, a disposable enrolled agent ran a small, explicitly permitted command. The reviewer observed one child process complete and its expected output. A controlled fault prevented the completion record from being persisted, and the stock worker was terminated.</p>
+<p>Fresh stock processes using the same persistent installation subsequently attempted the operation. The reviewer observed zero additional child launches and an unchanged signed evidence prefix. The operation remained UNKNOWN even after the owner disabled Guard. The Linux recovery check remained on HOLD. The reviewer did not manufacture a completion from the observed exit. Independent replay verified 48 signed records across eight chains, including the outstanding admission.</p>
+<p>A second controlled test on macOS arm64 examined an eligible file overwrite. One test wrote the entire requested content before terminal persistence failed. Another intentionally produced a partial write. Independent readback established different file states, but both lacked a completed terminal record. Fresh processes withheld further writes. Neither case was automatically retried or rolled back.</p>
+<p>The lesson is not that software never fails. It is that the system needs to know what it cannot safely conclude after a failure.</p>
+<h2>What safe recovery requires</h2>
+<p>Before another consequential action is attempted, the operator needs the original admission, enough correlation to identify the affected operation, and authoritative evidence of the destination&#x27;s state. For some operations a provider&#x27;s idempotency or reconciliation interface can assist. For others, manual inspection may be required. These are recovery requirements, not claims that every integration already supports them.</p>
+<p>In one bounded macOS command test, an independent reviewer witnessed a separate signed owner recovery receipt after the original processes had exited and the required checks passed. The receipt preserved the original UNKNOWN rather than rewriting it to completed. Recovery returned the covered route to Shadow and a fresh owner activation was required. When the signed child-process evidence was missing, recovery held. Linux command recovery and ambiguous file and message recovery remain narrower or unqualified.</p>
+<h2>Limits matter</h2>
+<p>These tests covered specific operations in earlier builds. They tell us how those processes behaved after an interruption. They do not establish protection against every power failure or guarantee that a partial write can be undone.</p>
+<h2>Operator takeaway</h2>
+<p>If an agent reports an error after a write, a send or a transaction, do not assume it is safe to rerun. Preserve the evidence, inspect the authoritative destination where permitted, and determine whether the operation can be retried without duplicating its effect. Ask any governance system how it represents incomplete evidence and what it actually prevents after restart.</p>
+<p>See <a href="/evidence">Evidence</a> and <a href="/trust">Trust</a> for the scope and limits of current releases.</p>
+</div></div></div>
+</article>
+</main>
+<footer class="site-footer"><div class="wrap">
+<a class="brand" href="/" aria-label="McPherson AI home"><span class="brand-mark" aria-hidden="true">M</span>McPherson <strong>AI</strong></a>
+<p class="footer-copy">Observa by McPherson AI</p>
+<nav class="launch-footer" aria-label="Footer"><a href="/modular-governance">Modular Governance</a><a href="/releases">Releases</a><a href="/docs">Documentation</a><a href="/getting-started">Getting Started</a><a href="/evidence">Evidence &amp; Trust</a><a href="/observa/support">Support</a><a href="/about">About</a><a href="/contact">Contact</a><a href="/privacy">Privacy</a><a href="/terms">Terms</a></nav>
+<div class="footer-bottom"><span>© <span data-current-year>2026</span> McPherson AI LLC · San Diego, CA</span></div>
+</div>
+</footer>
+</body>
+</html>

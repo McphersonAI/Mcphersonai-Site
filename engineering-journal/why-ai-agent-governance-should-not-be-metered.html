@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Why AI agent governance should not be metered | McPherson AI</title>
+<meta name="description" content="Why I want builders to decide how often to check an action or verify an outcome based on business risk, without counting governance credits.">
+<link rel="canonical" href="https://mcphersonai.com/engineering-journal/why-ai-agent-governance-should-not-be-metered">
+
+<link rel="icon" href="/favicon.ico" type="image/x-icon">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/styles.css">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="McPherson AI">
+<meta property="og:title" content="Why AI agent governance should not be metered | McPherson AI">
+<meta property="og:description" content="Why I want builders to decide how often to check an action or verify an outcome based on business risk, without counting governance credits.">
+<meta property="og:url" content="https://mcphersonai.com/engineering-journal/why-ai-agent-governance-should-not-be-metered">
+<meta property="og:image" content="https://mcphersonai.com/og-governance.png">
+<meta property="og:image:alt" content="McPherson AI — governance for action-taking AI agents">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Why AI agent governance should not be metered | McPherson AI">
+<meta name="twitter:description" content="Why I want builders to decide how often to check an action or verify an outcome based on business risk, without counting governance credits.">
+<meta name="twitter:image" content="https://mcphersonai.com/og-governance.png">
+<script src="/site.js" defer></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap header-inner">
+<a class="brand" href="/" aria-label="McPherson AI home"><span class="brand-mark" aria-hidden="true">M</span>McPherson <strong>AI</strong></a>
+<button class="nav-toggle" type="button" data-nav-toggle aria-expanded="false" aria-controls="primary-nav">Menu</button>
+<nav id="primary-nav" class="site-nav" aria-label="Primary"><a href="/observa">Products</a><a href="/getting-started">Getting Started</a><a href="/docs">Documentation</a><a href="/engineering-journal">Engineering Journal</a><a href="https://app.mcphersonai.com">Dashboard</a></nav>
+</div>
+</header>
+<main id="main" tabindex="-1">
+<article aria-labelledby="article-title">
+<section class="hero"><div class="wrap"><div class="hero-copy">
+<p><a href="/engineering-journal">Engineering Journal</a></p>
+<h1 id="article-title">Why AI agent governance should not be metered</h1>
+<p class="lead"><time datetime="2026-12-17">December 17, 2026</time></p>
+</div></div></section>
+<div class="section"><div class="wrap"><div class="journal-prose">
+<p>If an AI workflow needs a policy check before an action, why should its owner have to think about the cost of that check every time the workflow runs?</p>
+<p>For a developer or automation agency, a successful workflow may run hundreds of times one day and only a few times the next. Retries, scheduled jobs and unexpected bursts are part of operating software. I want the decision to govern an action or verify an outcome to depend on business risk, not on whether the customer has enough governance credits left.</p>
+<p>That is why I am building Observa around a local-first model.</p>
+<h2>Make the basic control available where the workflow runs</h2>
+<p>Observa has two products. Edge evaluates supported runtime actions against policy and can enforce those policies at qualified action boundaries when the owner activates Guard. Lite reads an authorized downstream source and checks whether the observed state agrees with an expected outcome. They can be used separately or paired locally where supported.</p>
+<p>Basic is free to install and operate locally. It uses bundled policies or verification schemas on supported integrations, rather than requiring a subscription or vendor account for ordinary local operation. I do not charge by the number of local actions or verification checks. This is not a promise of unlimited hardware capacity or universal compatibility.</p>
+<p>For an agency, that distinction matters. If a client needs a workflow to check a record after each permitted update, the agency can make that check part of its design without budgeting a new Observa fee for every check.</p>
+<h2>A read-only check should be routine</h2>
+<p>One of the tests that helped shape this model was an earlier private qualification of Lite. The same installed reader ran on macOS with Node 24.18.0 against a synthetic Odoo 18 CRM environment and a separate inventory API backed by SQLite.</p>
+<p>The independent review observed MATCH, MISMATCH and UNKNOWN results on both sources. The inventory database stayed byte-identical, and the monitored CRM table's write counters did not change during the suite. That evidence supported a bounded read-only verification design rather than a system that needs to modify business records to establish their state.</p>
+<p>This is a synthetic engineering result, not a customer deployment or a throughput benchmark. It also does not establish which action caused a matching state. Attribution remained UNKNOWN. But it demonstrates why I treat verification as a normal part of a workflow, not an occasional premium event.</p>
+<h2>What customization adds</h2>
+<p>My aim is to let a builder evaluate a real supported integration before deciding whether a paid configuration is useful. The Basic product provides a fixed starting point. Standard is designed to let owners customize an Edge policy or a Lite verification schema using the Observa Wizard, review the result and approve signed delivery to the selected installation.</p>
+<p>Edge and Lite have separate Standard subscriptions. Owners can check <a href="/observa">current pricing and eligibility</a> before enrolling an installation. Purchasing Standard leaves Guard activation in the owner’s hands.</p>
+<p>A workflow that runs ten times on Monday and a thousand times on Tuesday can keep the same checks in place on both days.</p>
+<h2>What local checks still cost</h2>
+<p>Local operation still consumes CPU, memory and storage. Basic has retention and coverage limits. A third-party agent model or source API may have its own fees, quotas and availability constraints. Hosted configuration and any future hosted processing require infrastructure and service limits of their own. Local execution is not a promise of unlimited hosted storage, inference or verification.</p>
+<p>I want owners to be able to test a supported integration before deciding whether a custom policy or verification schema would help.</p>
+<p>If you are building an action-taking workflow, start with one synthetic or staging integration. Try the free Basic products and decide which checks your workflow actually needs.</p>
+<p><a href="/getting-started">Get started with Observa Basic</a></p>
+</div></div></div>
+</article>
+</main>
+<footer class="site-footer"><div class="wrap">
+<a class="brand" href="/" aria-label="McPherson AI home"><span class="brand-mark" aria-hidden="true">M</span>McPherson <strong>AI</strong></a>
+<p class="footer-copy">Observa by McPherson AI</p>
+<nav class="launch-footer" aria-label="Footer"><a href="/modular-governance">Modular Governance</a><a href="/releases">Releases</a><a href="/docs">Documentation</a><a href="/getting-started">Getting Started</a><a href="/evidence">Evidence &amp; Trust</a><a href="/observa/support">Support</a><a href="/about">About</a><a href="/contact">Contact</a><a href="/privacy">Privacy</a><a href="/terms">Terms</a></nav>
+<div class="footer-bottom"><span>© <span data-current-year>2026</span> McPherson AI LLC · San Diego, CA</span></div>
+</div>
+</footer>
+</body>
+</html>
