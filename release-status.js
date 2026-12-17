@@ -21,7 +21,10 @@ window.MCPHERSON_RELEASE_STATUS = Object.freeze({
 window.OBSERVA_STABLE_RELEASE = Object.freeze({
   "channel": "latest",
   "currency": "USD",
-  "monthlyPerProductInstallation": "9.99",
+  "monthlyPerProductInstallation": "14.99",
+  "monthlyForOneEdgeAndOneLite": "29.98",
+  "newStandardPurchases": false,
+  "existingSubscriptionTermsPreserved": true,
   "productionStandardMigration": false,
   "npm": {
     "n8n": {

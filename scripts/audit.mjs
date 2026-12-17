@@ -282,13 +282,16 @@ for (const route of pairGuide.routes) {
     'Pair selection for ' + route.runtime);
 }
 
+for (const [path,body] of pages) check(!/odoo/i.test(body), 'Unqualified Lite source on ' + path);
+check(!/odoo/i.test(JSON.stringify(graph)), 'Unqualified Lite source in the decision graph');
+check(Object.keys(graph.nodes).filter(k=>k.startsWith('lite-result-')).sort().join(',')===
+  'lite-result-inventory,lite-result-local', 'Expected inventory and local verification options');
 const graphCases = [
   [['explore'], 'explore'],
   [['control'], 'edge-runtime'],
   [['verify'], 'lite-source'],
   [['verify', 'inventory'], 'lite-host-inventory'],
   [['verify', 'inventory', 'match', 'ready'], 'lite-result-inventory'],
-  [['verify', 'odoo', 'match', 'ready'], 'lite-result-odoo'],
   [['verify', 'local', 'match', 'ready'], 'lite-result-local'],
   [['verify', 'local', 'outside-scope'], 'outside-scope'],
   [['verify', 'local', 'match', 'unavailable'], 'source-unavailable'],

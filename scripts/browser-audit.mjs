@@ -240,17 +240,17 @@ try{
   ['lite-result-inventory', '[data-tree-back]', 'lite-source-ready-inventory'],
   ['lite-source-ready-inventory', '[data-tree-back]', 'lite-host-inventory'],
   ['lite-host-inventory', '[data-tree-back]', 'lite-source'],
-  ['lite-source', 'a[href="#tree-lite-host-odoo"]', 'lite-host-odoo'],
-  ['lite-host-odoo', 'a[href="#tree-lite-source-ready-odoo"]', 'lite-source-ready-odoo'],
-  ['lite-source-ready-odoo', 'a[href="#tree-lite-result-odoo"]', 'lite-result-odoo']
+  ['lite-source', 'a[href="#tree-lite-host-local"]', 'lite-host-local'],
+  ['lite-host-local', 'a[href="#tree-lite-source-ready-local"]', 'lite-source-ready-local'],
+  ['lite-source-ready-local', 'a[href="#tree-lite-result-local"]', 'lite-result-local']
  ]) {
   await evaluate(`document.querySelector(${JSON.stringify('#tree-' + from + ' ' + selector)}).focus()`);
   await enter();
   check(await evaluate(`location.hash==='#tree-${to}'`), 'no-JS Lite source change: '+to);
  }
- check(await evaluate(`!document.querySelector('#tree-lite-result-odoo .tree-attest input').checked
-   && !document.querySelector('#tree-lite-result-odoo a[href="/observa/install#lite"]').checkVisibility()`),
-   'confirmation for Inventory does not carry over to Odoo');
+ check(await evaluate(`!document.querySelector('#tree-lite-result-local .tree-attest input').checked
+   && !document.querySelector('#tree-lite-result-local a[href="/observa/install#lite"]').checkVisibility()`),
+   'confirmation for Inventory does not carry over to Local file or invoice');
  await send('Emulation.setScriptExecutionDisabled',{value:false});
  await navigate('/getting-started');
  for (const [from, to] of [
