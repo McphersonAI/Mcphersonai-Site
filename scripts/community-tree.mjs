@@ -337,7 +337,6 @@ const capability = {
 };
 const sourceBenefit = {
   inventory: 'Check the inspection status of a lot at a depot.',
-  odoo: 'Check whether a lead is active for a selected company.',
   local: 'Check the contents of a selected file or the status of an invoice.'
 };
 
@@ -403,7 +402,7 @@ export function communityTree(matrix, install, lite, edges) {
     'Confirm authorized read access to the same physical source and the exact record or file for this action.',
     profile.binding
   ];
-  const liteSourceChoices = ['inventory', 'odoo', 'local'].map(id => {
+  const liteSourceChoices = ['inventory', 'local'].map(id => {
     const item = required(lite, `li[data-community-source="${id}"]`);
     const name = required(item, 'strong').text;
     return {

@@ -92,7 +92,7 @@ export async function discoveryFiles(root, providedTree) {
     '**' + required(edge, '#start-in-shadow').text + '.** ' + required(edge, 'section[aria-labelledby="start-in-shadow"] p').text,
     required(compatibility, 'section[aria-labelledby="membership-and-selection"] p').text,
     tree.protection.pairing.instructions,
-    'For these stable versions, follow this guide for Standard enrollment. References to private qualification or test-only enrollment in bundled guides describe pre-release testing. Existing production Standard profiles must stay pinned.',
+    'Earlier enrollment commands are for historical reference only. Do not use them to start a purchase. References to private qualification or test-only enrollment in bundled guides describe pre-release testing. Existing production Standard profiles must stay pinned.',
     tree.standard.pricing, tree.standard.setup, tree.standard.filesystem, tree.standard.messaging, tree.standard.limits, ...tree.standard.additionalControls.map(c => c.surface + ' · ' + c.label + ' · ' + c.description),
     '### Availability and plans',
     inline(required(releases, 'section[aria-labelledby="standard-release"] p')),
