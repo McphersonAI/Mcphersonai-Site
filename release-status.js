@@ -44,9 +44,9 @@ window.OBSERVA_STABLE_RELEASE = Object.freeze({
     },
     "lite": {
       "name": "@mcpherson-ai/observa-lite",
-      "version": "0.5.0",
-      "sha256": "d6dec2df2eab26bf322f67e48a7e643eb3888bc34b07cfb1727188485b7368dc",
-      "integrity": "sha512-9v8zPHd0a9v1dmNRbvvp+jDgOoB5JiNokiimq1EgHVTB04OW0rXzDclSE4wpbpEMwwSg+/FZoi4nnbSNXzVdRg=="
+      "version": "0.6.0",
+      "sha256": "9ffe5d5b9123f3306f12869e872d58847d29dcb65a293bd0f0aa6ccf6f72b59e",
+      "integrity": "sha512-FaAMvBT7+kDfGcb/I6wjA0EKF6QGqmZVjqGHYqxwRKcTjaNdLj5tvRhH01LEopuXxmwn2FphBKepi/xFe/tLXA=="
     }
   },
   "connector": {
