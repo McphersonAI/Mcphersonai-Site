@@ -44,31 +44,34 @@
 </section>
 <section class="section" aria-labelledby="test-one-installation"><div class="wrap"><div class="section-head stacked">
 <h2 id="test-one-installation">Test one installation</h2></div>
+<p id="openclaw-notice"><strong>Pause OpenClaw setup and pairing.</strong> OpenClaw Edge 1.7.0 and 1.7.1 can fail the standalone test. Version 1.7.1 can also block membership and pairing commands. Pause new OpenClaw setup and pairing. Keep existing profiles, keys and receipts intact. If you see <code>TEST_PREFLIGHT_FAILED</code> or a request to reinstall the verified loop package, stop the affected workflow. Do not enable Guard or delete local state. <a href="/observa/support">Contact support</a> with your package version and the redacted error. The OpenClaw commands below are for reference only.</p>
 <p>Select the configured owner and run only the command for your module. Replace names, IDs and absolute paths with those shown by your local installation. For n8n, export <code>OBSERVA_EDGE_HOME</code> to the owner state directory and put the stock n8n launcher on PATH. Run Claude commands from its application.</p>
 <pre><code>observa-lite auth &quot;$LITE_HOME&quot;
 observa-lite test &quot;$LITE_HOME&quot;</code></pre>
 <p>Lite authenticates a fresh sample read. A business MISMATCH can still mean the source was read successfully. Latest displays the signed observation.</p>
-<pre><code>observa-edge test --profile &quot;$NAME&quot;
+<pre><code># OpenClaw reference only. Do not run while checks are paused.
+# observa-edge test --profile &quot;$NAME&quot;
 observa-edge-n8n test
 node_modules/.bin/observa-claude test --name &quot;$NAME&quot;</code></pre>
-<p>OpenClaw authenticates all eight route histories and previews a protected write without dispatch. The n8n and Claude paths also exercise isolated disposable fixtures. Default Shadow scenarios check both decisions with zero target dispatches.</p></div>
+<p>The n8n and Claude paths exercise isolated disposable fixtures. Default Shadow scenarios check both decisions with zero target dispatches.</p></div>
 </section>
 <section class="section" aria-labelledby="enroll-a-source-for-optional-pairing"><div class="wrap"><div class="section-head stacked">
 <h2 id="enroll-a-source-for-optional-pairing">Enroll a source for optional pairing</h2></div>
-<p>Use a separate Lite home and choose the same physical source as the Edge route. Choose one of the following source commands. Use a physical existing file on OpenClaw or the specific invoice row on n8n or Claude.</p>
+<p>Use a separate Lite home and choose the same physical source as the Edge route. Choose one of the following source commands. Use the specific invoice row on n8n or Claude. The OpenClaw file example is for reference only.</p>
 <pre><code>observa-lite connect-source &quot;$LITE_HOME&quot; file-sha256/1 &quot;$FILE&quot;
 observa-lite connect-source &quot;$LITE_HOME&quot; invoice-status/1 &quot;$INVOICE_DB&quot; &quot;$ROW_ID&quot;</code></pre>
-<p>Initiate pairing from either installation. From Lite, set EDGE_CTL and LITE_CTL to the trusted absolute executable paths. For OpenClaw use the following command. Substitute <code>--edge-home "$EDGE_HOME"</code> for n8n or <code>--name "$NAME"</code> for Claude in place of the profile selector.</p>
+<p>Initiate pairing from either installation. From Lite, set EDGE_CTL and LITE_CTL to the trusted absolute executable paths. The OpenClaw profile selector below is for reference only. Substitute <code>--edge-home "$EDGE_HOME"</code> for n8n or <code>--name "$NAME"</code> for Claude in place of the profile selector.</p>
 <pre><code>observa-lite pair edge &quot;$LITE_HOME&quot; --edge-ctl &quot;$EDGE_CTL&quot; -- --profile &quot;$NAME&quot; --lite-ctl &quot;$LITE_CTL&quot;</code></pre>
 <p>Review both identities, the route, source and target before typing PAIR. Each Lite member has its own identity. Retrieve the selected ID with <code>observa-lite members "$LITE_HOME"</code>.</p></div>
 </section>
 <section class="section" aria-labelledby="reciprocal"><div class="wrap"><div class="section-head stacked">
 <h2 id="reciprocal">Check both directions</h2></div>
-<p>Run the appropriate Edge check with the selected Lite ID. With zero members the paired check returns UNPAIRED. With multiple members it requires an explicit member. Missing or inconsistent selection returns HOLD.</p>
-<pre><code>observa-edge test pair --profile &quot;$NAME&quot; --member &quot;$ID&quot;
+<p>Run the n8n or Claude check with the selected Lite ID. OpenClaw checks are paused. With zero members the paired check returns UNPAIRED. With multiple members it requires an explicit member. Missing or inconsistent selection returns HOLD.</p>
+<pre><code># OpenClaw reference only. Do not run while checks are paused.
+# observa-edge test pair --profile &quot;$NAME&quot; --member &quot;$ID&quot;
 observa-edge-n8n test pair --member &quot;$ID&quot;
 node_modules/.bin/observa-claude test pair --name &quot;$NAME&quot; --member &quot;$ID&quot;</code></pre>
-<p>Check back from Lite using the matching selector.</p>
+<p>Check back from Lite using the n8n or Claude selector. The OpenClaw example is for reference only.</p>
 <pre><code>observa-lite test pair &quot;$LITE_HOME&quot; --member &quot;$ID&quot; --edge-ctl &quot;$EDGE_CTL&quot; -- --profile &quot;$NAME&quot;
 # n8n selector: --edge-home &quot;$EDGE_HOME&quot;
 # Claude selector: --name &quot;$NAME&quot;</code></pre>
