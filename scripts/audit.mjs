@@ -230,6 +230,10 @@ function visitTree(id, ancestors = []) {
 visitTree(graph.start);
 check(visited.size === Object.keys(graph.nodes).length, 'Community Tree unreachable nodes');
 
+for (const id of ['edge-result-openclaw','paired-result-openclaw']) {
+  const n=graph.nodes[id];
+  check(n.status==='needs-input' && !n.packages?.length && n.description.includes('Pause new OpenClaw setup and pairing.') && n.links.every(l=>l.href==='/observa/customer-tests#openclaw-notice'), 'OpenClaw incident '+id);
+}
 const coverage = graph.protection;
 check(coverage.status === 'stable' && coverage.operations.length === 10, 'Stable operation catalog');
 let qualified = 0;
@@ -244,7 +248,7 @@ for (const [index, operation] of coverage.operations.entries()) {
     const id = option.label.startsWith('Claude') ? 'claude' : option.label.toLowerCase();
     const [, name, version] = stablePackages.find(([slug]) => slug === id);
     check(target.description.includes(name + '@' + version) && target.description.includes(
-      (operation.operation === 'set_record_reviewed' && id !== 'openclaw') || (operation.operation === 'file.write' && id === 'openclaw')
+      id === 'openclaw' ? 'Pause new OpenClaw setup and pairing.' : operation.operation === 'set_record_reviewed'
         ? 'Optional pairing with Lite 0.6.1' : 'No paired Lite reader for this action.') &&
       target.description.includes('production Standard installations pinned') && target.links.some(l => l.href === '/observa/' + id + '#protection'),
       operation.intent + ' install boundary for ' + option.label);

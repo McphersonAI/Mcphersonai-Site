@@ -208,7 +208,7 @@ try{
    'no-JS Back returns to the prior step');
  for (const [id, install] of [
   ['paired-result-n8n', '/observa/install#n8n'], ['lite-result-inventory', '/observa/install#lite'],
-  ['edge-result-openclaw', '/observa/install#openclaw']
+  ['edge-result-n8n', '/observa/install#n8n']
  ]) {
   await navigate('/getting-started#tree-' + id);
   const panel = '#tree-' + id;
@@ -266,15 +266,19 @@ try{
  await pause(100);
  check(await evaluate(`location.hash==='#tree-edge-openclaw' && document.activeElement.id==='tree-edge-openclaw'`),
    'Back returns to the chosen runtime from a shared outcome');
- await navigate('/getting-started#tree-edge-result-openclaw');
- await evaluate(`document.querySelector('#tree-edge-result-openclaw summary').click();
-   document.querySelector('#tree-edge-result-openclaw input').click()`);
- await evaluate(`document.querySelector('#tree-edge-result-openclaw [data-tree-back]').click()`);
+ for(const id of ['edge-result-openclaw','paired-result-openclaw']){
+  await navigate('/getting-started#tree-'+id);
+  check(await evaluate("document.querySelector('#tree-"+id+" a[href*=openclaw-notice]').checkVisibility() && !document.querySelector('#tree-"+id+" .tree-confirm')"),'OpenClaw notice '+id);
+ }
+ await navigate('/getting-started#tree-edge-result-n8n');
+ await evaluate(`document.querySelector('#tree-edge-result-n8n summary').click();
+   document.querySelector('#tree-edge-result-n8n input').click()`);
+ await evaluate(`document.querySelector('#tree-edge-result-n8n [data-tree-back]').click()`);
  await pause(60);
- await evaluate(`document.querySelector('#tree-edge-openclaw a[href="#tree-edge-result-openclaw"]').click()`);
+ await evaluate(`document.querySelector('#tree-edge-n8n a[href="#tree-edge-result-n8n"]').click()`);
  await pause(60);
- check(await evaluate(`location.hash==='#tree-edge-result-openclaw'
-   && !document.querySelector('#tree-edge-result-openclaw input').checked`),
+ check(await evaluate(`location.hash==='#tree-edge-result-n8n'
+   && !document.querySelector('#tree-edge-result-n8n input').checked`),
    'return to a prior setup requires a new confirmation with JavaScript');
  // Follow the actual gated links into the existing install and test documents.
  for (const [href, path, fragment] of [
