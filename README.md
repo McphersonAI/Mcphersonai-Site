@@ -6,7 +6,7 @@ Use n8n 1.9.0, Claude 0.7.0 or OpenClaw 1.7.0 with Lite 0.6.1. The [Governance C
 
 ## Historical Standard release for the versions listed below
 
-Edge Standard and Lite Standard each cost $14.99 per month per product installation. One installation of each costs $29.98 per month together. New purchases are closed. Existing subscriptions keep their agreed terms. Basic includes predefined guardrails. Ordinary qualified local operations are unmetered. Keep existing production Standard installations pinned.
+Edge Standard and Lite Standard each cost $14.99 per month per product installation. One installation of each costs $29.98 per month together. Edge Standard is available for eligible linked installations. Lite Standard and both Design Passes remain closed to new purchases. Existing subscriptions keep their agreed terms. Basic includes predefined guardrails. Ordinary qualified local operations are unmetered. Keep existing production Standard installations pinned.
 
 On n8n, Claude Messages, Claude Agent SDK and OpenClaw, choose read, replace, exact edit or existing-file patch within the enrolled workspace. Select up to eight directories with optional recursion, up to twelve extensions per directory and eight protected exceptions. Exceptions win. New directory enrollments cover existing private UTF-8 text up to 256 KiB both before and after a change. Files added later must meet the same checks. OpenClaw whole-file replacement accepts up to 4 KiB of replacement text. Legacy limits still apply to older profiles. No binary, NUL, symlink, hard link, file creation or machine-wide coverage.
 
