@@ -23,15 +23,16 @@ window.OBSERVA_STABLE_RELEASE = Object.freeze({
   "currency": "USD",
   "monthlyPerProductInstallation": "14.99",
   "monthlyForOneEdgeAndOneLite": "29.98",
-  "newStandardPurchases": false,
+  "newStandardPurchases": true,
+  "designPassPurchases": {"edge": true, "lite": true},
   "existingSubscriptionTermsPreserved": true,
   "productionStandardMigration": false,
   "npm": {
     "n8n": {
       "name": "@mcpherson-ai/observa-edge-n8n",
-      "version": "1.9.0",
-      "sha256": "bb8976582743ec25b5a26154e8ab9e5aedd3d17019d8f9927220dacb50832c44",
-      "integrity": "sha512-Q4XTIN8C9HPuvV//X0eEdmmyB6urTIcadtSOtqVl8rjyfzwfJRicb6q9GUhXK4VH+k7PD6vYIhqeBNQCQkoSHg=="
+      "version": "1.9.1",
+      "sha256": "fbe4dab8ecfe99381b5cb74060020e7d4dab2ad0c99991dc1c5ee8242b3be5a9",
+      "integrity": "sha512-aUbq8LgDcURALMCcuGUOCumxAiXgRSVna2x0RVBqPihSGaPb+IIQmBNvrkw59cDE6sl2o9hQctbrpdEqxGyzSg=="
     },
     "claude": {
       "name": "@mcpherson-ai/observa-edge-basic-claude",
@@ -47,9 +48,9 @@ window.OBSERVA_STABLE_RELEASE = Object.freeze({
     },
     "lite": {
       "name": "@mcpherson-ai/observa-lite",
-      "version": "0.6.1",
-      "sha256": "c699fd0eb843d652c8a1573b645c87d78cdd31f7619d380118dca5230ca71b94",
-      "integrity": "sha512-pqBicBxg8ybYIsxQc1JAuGfR/l/m8olN5AT7Ek4RJcqPXIsL5ZJJNNRcWurOAqvuOQkTBgaeWX/t7Y/c8iO0fQ=="
+      "version": "0.6.2",
+      "sha256": "0ca00f61f915839fc27415fb0673fd3749652263b43b4662e146e38d9628cd93",
+      "integrity": "sha512-tKPGCjwmuMf2VINyuOSNabtqbear451Lv6memYQQZ9hfklfH2ffyWrYA96nfT2TxpuGiO8BMr2SHpr3WeCOZPw=="
     }
   },
   "secondaryInstaller": {"name": "@mcphersonai/observa-edge-basic-openclaw", "version": "1.7.0", "sha256": "5ca70ad7fcd87de3bd2e8da5a7093a2503ebaddd1e3c858b714fb50fdf97e9b5", "embeddedEdgeSha256": "8d91734ee064af242f73c57f716d770fbc0a48f53e08be17648fa515c83c1f17"},

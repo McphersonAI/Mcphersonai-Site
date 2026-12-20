@@ -1,12 +1,12 @@
 # McPherson AI — mcphersonai.com
 
-## Stable Basic installers · December 17
+## Stable Basic installers · December 19
 
-Use n8n 1.9.0, Claude 0.7.0 or OpenClaw 1.7.0 with Lite 0.6.1. The [Governance Connector 0.13.0 and secondary installer 1.7.0](https://mcphersonai.com/observa/install#clawhub) contain the same OpenClaw Edge 1.7.0 archive as npm. Confirm the package version with npm ls. The OpenClaw Edge launcher displays 1.6.0. See release-status.js for checksums. Keep production Standard profiles on their existing packages.
+Use Lite 0.6.2 for standalone Basic or with n8n Edge 1.9.1 on stock n8n 2.45.7. For Claude Edge 0.7.0 invoice pairing, use the previously qualified Lite 0.6.1. The new pair was verified on n8n only. OpenClaw setup and pairing remain paused. The [Governance Connector 0.13.0 and secondary installer 1.7.0](https://mcphersonai.com/observa/install#clawhub) contain the same OpenClaw Edge 1.7.0 archive as npm. Confirm the package version with npm ls. The OpenClaw Edge launcher displays 1.6.0. See release-status.js for checksums. Keep production Standard profiles on their existing packages.
 
 ## Historical Standard release for the versions listed below
 
-Edge Standard and Lite Standard each cost $14.99 per month per product installation. One installation of each costs $29.98 per month together. Edge Standard and Lite Standard are available separately for eligible installations. Both Design Passes remain closed to new purchases. Existing subscriptions keep their agreed terms. Basic includes predefined guardrails. Ordinary qualified local operations are unmetered. Keep existing production Standard installations pinned.
+Edge Standard and Lite Standard each cost $14.99 per month per product installation. One installation of each costs $29.98 per month together. Edge Standard and Lite Standard are available separately for eligible installations. Both Design Passes are available for eligible installations at $9.99 once each. OpenClaw is excluded. Existing subscriptions keep their agreed terms. Basic includes predefined guardrails. Ordinary qualified local operations are unmetered. Keep existing production Standard installations pinned.
 
 On n8n, Claude Messages, Claude Agent SDK and OpenClaw, choose read, replace, exact edit or existing-file patch within the enrolled workspace. Select up to eight directories with optional recursion, up to twelve extensions per directory and eight protected exceptions. Exceptions win. New directory enrollments cover existing private UTF-8 text up to 256 KiB both before and after a change. Files added later must meet the same checks. OpenClaw whole-file replacement accepts up to 4 KiB of replacement text. Legacy limits still apply to older profiles. No binary, NUL, symlink, hard link, file creation or machine-wide coverage.
 

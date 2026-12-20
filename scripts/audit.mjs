@@ -1,3 +1,4 @@
+import {enabled} from './offerings.mjs';
 import { parse } from 'node-html-parser';
 import { createHash } from 'node:crypto';
 import { readFile, readdir } from 'node:fs/promises';
@@ -106,7 +107,7 @@ for (const [label,pattern] of [
   // A negated zero-impact statement is required; only positive claims are banned.
   if(label==='unearned universal claim'){
     check(!/universally safe|universally verified|independently audited|production-ready/.test(publicText),label);
-  }else { const scoped=label==='stale current version'?publicText.replace(/(Lite |observa-lite[@/]|Observa Basic · |"(?:lite|softwareVersion|version)": "|(?:1\.9\.0|0\.7\.0|1\.7\.[01]) with )0\.6\.1\b/g,'$1LITE_MAINTENANCE').replace(baselineText,'EXACT_PUBLISHED_REFERENCE_WITH_LABELLED_HISTORY').replace(/<section class="section mist" aria-labelledby="historical-v018">[\s\S]*?<\/section>/g,'HISTORICAL_VERSION_CONTEXT'):publicText; check(!pattern.test(scoped),label+' in public output'); }
+  }else { const scoped=label==='stale current version'?publicText.replace(/(Lite |observa-lite[@/]|Observa Basic · |"(?:lite|requiredVersion|softwareVersion|version)": "|(?:1\.9\.[01]|0\.7\.0|1\.7\.[01]) with )0\.6\.[12]\b/g,'$1LITE_MAINTENANCE').replace(baselineText,'EXACT_PUBLISHED_REFERENCE_WITH_LABELLED_HISTORY').replace(/<section class="section mist" aria-labelledby="historical-v018">[\s\S]*?<\/section>/g,'HISTORICAL_VERSION_CONTEXT'):publicText; check(!pattern.test(scoped),label+' in public output'); }
 }
 check(!/(?:Lite |observa-lite[@/])0\.6\.0\b/.test(publicText) && !/(?:Claude Edge |observa-edge-basic-claude[@/])0\.6\.1\b/.test(publicText),'Lite Basic and Claude Standard version separation');
 check(!/\.ts\.net|:944[36]\b/i.test(publicText),'private endpoint in public output');
@@ -128,9 +129,9 @@ check(beta.includes('Guard enrollment was restricted') && beta.includes('without
 
 const stablePackages = [
   ['openclaw', '@mcpherson-ai/observa-edge-basic-openclaw', '1.7.0'],
-  ['n8n', '@mcpherson-ai/observa-edge-n8n', '1.9.0'],
+  ['n8n', '@mcpherson-ai/observa-edge-n8n', '1.9.1'],
   ['claude', '@mcpherson-ai/observa-edge-basic-claude', '0.7.0'],
-  ['lite', '@mcpherson-ai/observa-lite', '0.6.1']
+  ['lite', '@mcpherson-ai/observa-lite', '0.6.2']
 ];
 const installGuide = pages.get('observa/install.html') || '';
 const currentRelease = match(pages.get('releases.html'), /(<section[^>]*aria-labelledby="standard-release">[\s\S]*?<\/section>)/);
@@ -138,6 +139,41 @@ const agentCatalog = await readFile(join(root, 'llms.txt'), 'utf8');
 const installMarkdown = await readFile(join(root, 'observa/install.md'), 'utf8');
 
 const graph = JSON.parse(await readFile(join(root, 'observa/community.json'), 'utf8'));
+for (const product of ['Edge', 'Lite']) {
+  const offers = JSON.parse(home.match(/<script type="application\/ld\+json">(.*?)<\/script>/s)[1])['@graph']
+    .find(item => item.name === 'Observa ' + product).offers;
+  const passes=offers.filter(item=>item.name.endsWith('Design Pass'));
+  check(passes.length===Number(enabled(product)) && passes.every(o=>o.price===9.99 && o.url==='https://app.mcphersonai.com/account/signin'), product+' Pass status');
+  for (const [name, price, status] of [['Basic', 0, 'InStock'], ['Standard', 14.99, 'InStock']]) {
+    check(offers.some(item => item.name === product + ' ' + name && item.price === price &&
+      item.priceCurrency === 'USD' && item.availability === 'https://schema.org/' + status), product + ' ' + name + ' retail status');
+  }
+}
+const signIn = 'https://app.mcphersonai.com/account/signin';
+const subscriptions = 'https://app.mcphersonai.com/beta/plan';
+for (const [path,body] of pages) {
+  for (const [,href] of body.matchAll(/href="(https:\/\/app\.mcphersonai\.com[^"]*)"/g)) {
+    check([signIn, subscriptions, 'https://app.mcphersonai.com/feedback'].includes(href), path+' unexpected customer path');
+  }
+}
+for (const product of graph.products) {
+  check(product.dashboard===signIn && product.subscriptions===subscriptions, product.name+' Dashboard destinations');
+  for (const runtime of product.runtimes) {
+    const expected = runtime.runtime==='OpenClaw'?'excluded':enabled(runtime.product)?'subject to Dashboard eligibility':'closed';
+    check(runtime.designPass===expected, runtime.runtime+' availability');
+  }
+}
+if (enabled('Edge') && enabled('Lite')) {
+  check(!/Design Pass(?:es)? (?:sales |purchases )?(?:are |remain )?(?:closed|unavailable|coming soon)|when both are available|when sales open/i.test(publicText), 'Obsolete Pass hold');
+  for (const [name,body] of Object.entries({home,agentCatalog,installMarkdown,community:pages.get('getting-started.html')})) {
+    check(body.includes(signIn) && body.includes(subscriptions) && body.includes('$9.99'), name+' owner journey');
+  }
+}
+check(graph.capabilities.every(row => row.runtime !== 'OpenClaw' || row.availability === 'Paused'),
+  'OpenClaw capability availability');
+check(agentCatalog.includes('Design Pass — $9.99 once') && !agentCatalog.includes('Use a fresh observation profile'),
+  'catalog includes one-time pass price and respects setup pause');
+
 const communityGuide = await readFile(join(root, 'observa/community.md'), 'utf8');
 const communityPage = parse(getting || '');
 check(graph.schemaVersion === 1 && graph.start === 'objective' && graph.steps.length === 4, 'Community Tree schema and initial question');
@@ -249,7 +285,7 @@ for (const [index, operation] of coverage.operations.entries()) {
     const [, name, version] = stablePackages.find(([slug]) => slug === id);
     check(target.description.includes(name + '@' + version) && target.description.includes(
       id === 'openclaw' ? 'Pause new OpenClaw setup and pairing.' : operation.operation === 'set_record_reviewed'
-        ? 'Optional pairing with Lite 0.6.1' : 'No paired Lite reader for this action.') &&
+        ? 'Optional pairing with Lite ' + (id === 'n8n' ? '0.6.2' : '0.6.1') : 'No paired Lite reader for this action.') &&
       target.description.includes('production Standard installations pinned') && target.links.some(l => l.href === '/observa/' + id + '#protection'),
       operation.intent + ' install boundary for ' + option.label);
     qualified++;
@@ -259,7 +295,9 @@ check(qualified === 40, '40 verified routes across four surfaces');
 for (const [slug, name, version] of stablePackages) {
   check(coverage.pairing.stable[slug] === version, 'Community release identity ' + slug);
   for (const match of installMarkdown.matchAll(/npm install [^\n]+/g)) {
-    if (match[0].includes(name)) check(match[0].includes(name + '@' + version), 'install version ' + name);
+    const priorLite = slug === 'lite' && (match[0].includes('openclaw@1.7.0') ||
+      installMarkdown.slice(0,match.index).trim().endsWith('separate prefix for this earlier Lite version.\n\n```sh'));
+    if (match[0].includes(name)) check(match[0].includes(name + '@' + (priorLite ? '0.6.1' : version)), 'install version ' + name);
   }
 }
 
@@ -270,6 +308,13 @@ for (const item of graph.standard.additionalControls) {
 }
 for (const cmd of ['observa-edge-n8n-operations upgrade', 'observa-claude-tools workflow upgrade', 'observa-edge upgrade --profile', 'observa-lite upgrade', 'observa-n8n-whatsapp configure']) {
   check(installMarkdown.includes(cmd), 'Standard install guide missing ' + cmd);
+}
+for (const runtime of ['n8n','claude-agent','claude-messages']) {
+  const paired = graph.nodes['paired-result-' + runtime];
+  const n8n = runtime === 'n8n';
+  check(paired.packages.includes('@mcpherson-ai/observa-lite@' + (n8n ? '0.6.2' : '0.6.1')) &&
+    paired.links.some(link => link.href === '/observa/install#' + (n8n ? 'lite' : 'claude-lite')),
+    'Runtime-specific Lite package and install link for ' + runtime);
 }
 const pairGuide = coverage.pairing;
 check(pairGuide.requireOfficialDistribution && pairGuide.requireMatchingSourceReader &&
@@ -282,13 +327,28 @@ check(pairGuide.checkEveryMember === true && pairGuide.onFailure === 'stop-and-p
 check(pairGuide.selection === 'exact-cohort' && pairGuide.productionStandardMigration === false, 'Pairing restrictions');
 check(pairGuide.routes.length === 4 && new Set(pairGuide.routes.map(r => r.runtime)).size === 4, 'Pairing runtime coverage');
 for (const route of pairGuide.routes) {
-  check(route.edge === pairGuide.stable[route.product] && route.lite === pairGuide.stable.lite &&
+  check(route.edge === pairGuide.stable[route.product] && route.lite === (route.product === 'n8n' ? '0.6.2' : '0.6.1') &&
     route.ownerConfirmationRequired && route.source === (route.product === 'openclaw' ? 'File SHA-256' : 'Invoice status'),
     'Pair selection for ' + route.runtime);
 }
 
-for (const [path,body] of pages) check(!/odoo/i.test(body), 'Unqualified Lite source on ' + path);
-check(!/odoo/i.test(JSON.stringify(graph)), 'Unqualified Lite source in the decision graph');
+// The named lab source belongs only in the qualified film and its transcript.
+for (const [path,body] of pages) {
+  const rest = body.replace(/<script type="application\/ld\+json">.*?<\/script>/gs,'')
+    .replace(/<section id="demo".*?<\/section>/s, film => {
+      check(film.includes('unavailable as a retail integration') && film.includes('separate Odoo'), 'Lab scope ' + path);
+      return '';
+    });
+  check(!/odoo/i.test(rest), 'Unqualified Lite source on ' + path);
+}
+const {videos, ...decisions} = graph;
+check(!/odoo/i.test(JSON.stringify(decisions)), 'Unqualified Lite source in the decision graph');
+check(videos.length === 2 && videos[0].description.includes('unavailable as a retail integration'), 'Film scope');
+check(graph.capabilities.length === 47, 'Preserve qualified examples');
+for (const product of graph.products) {
+  check(product.editions.find(plan => plan.name === 'Design Pass').sales === (enabled(product.name.split(' ')[1])?'open':'closed'), 'Pass status for '+product.name);
+}
+
 check(Object.keys(graph.nodes).filter(k=>k.startsWith('lite-result-')).sort().join(',')===
   'lite-result-inventory,lite-result-local', 'Expected inventory and local verification options');
 const graphCases = [
@@ -374,7 +434,9 @@ check(founding.includes('New Founding Pilot applications are temporarily paused 
 check(!/data-founding-application|Apply as a Founding Pilot|accepting a small number|start with the Founding Pilot Program/i.test(publicText), 'active founding invitation');
 check(evidence.includes('released and consumer-verified') && evidence.includes('reference-baseline-019') && evidence.includes('98.195') && evidence.includes('not a formal quiet-qualified benchmark') && evidence.includes('13/36') && evidence.includes('72,000'), 'released identity, representative baseline and retained historical limitations');
 check(getting.includes('--value-stdin') && !getting.includes('REPLACE_WITH_A_LOCAL_SECRET_24_PLUS_CHARACTERS') && getting.includes('2.45.7') && getting.includes('26.12.1') && getting.includes('26.13.0'), 'supported runtime and stdin-only secret contract');
-check(evidence.includes('id="roadmap"') && evidence.includes('independent Control Gate C qualification'), 'roadmap qualification');
+check(!/Policy Grid|Kill Grid|What[’']s Next/.test(evidence), 'removed roadmap on Resources');
+check(!primaryLinks.some(([href]) => href === '/engineering-journal'), 'Journal belongs under Resources');
+check(parse(evidence).querySelector('main nav[aria-label="Engineering resources"] a[href="/engineering-journal"]')?.text.trim() === 'Engineering Journal', 'Resources link to Engineering Journal');
 for(const command of ['observa pair --base-url','observa pair --api-url','observa request-access --api-url','observa request-status','observa inspect-workflow --file ./workflow.json','observa hosted-health','observa n8n-setup','observa diagnose','observa-local-node@0.1.9']) check(getting.includes(command),'Getting Started command missing '+command);
 check(!/pair --base-url[^\n<]*(?:--replace-existing|--api-url)/.test(getting),'mixed pairing flags');
 const releaseSource=await readFile(join(root,'release-status.js'),'utf8');
@@ -383,6 +445,8 @@ check(release.openClawVersion==='0.7.4'&&release.localNodeVersion==='0.1.9','rel
 for(const key of ['openClawSha256','localNodeSha256','openClawCommit']) check(evidence.includes(release[key]),'Evidence differs from release identity '+key);
 
 const shipped = sandbox.window.OBSERVA_STABLE_RELEASE;
+check(shipped.newStandardPurchases === true && shipped.designPassPurchases.edge === enabled('Edge') &&
+  shipped.designPassPurchases.lite === enabled('Lite'), 'Standard live and Design Pass flags match');
 for (const [slug,name,version] of stablePackages) {
   const item = shipped.npm[slug];
   check(item.name === name && item.version === version && /^[a-f0-9]{64}$/.test(item.sha256) &&

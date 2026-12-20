@@ -1,0 +1,193 @@
+WEBVTT
+
+1
+00:00:00.603 --> 00:00:02.987
+An AI workflow is ready to act.
+
+2
+00:00:03.697 --> 00:00:04.700
+Is it allowed?
+
+3
+00:00:06.603 --> 00:00:07.774
+Observa gives you a way
+
+4
+00:00:07.774 --> 00:00:08.984
+to set the boundary,
+
+5
+00:00:08.984 --> 00:00:10.092
+see the decision,
+
+6
+00:00:10.129 --> 00:00:11.460
+and check what happened.
+
+7
+00:00:12.171 --> 00:00:13.582
+In this demonstration,
+
+8
+00:00:13.592 --> 00:00:14.987
+we use fictional invoices
+
+9
+00:00:14.987 --> 00:00:17.082
+in an isolated n8n lab.
+
+10
+00:00:19.603 --> 00:00:21.329
+First, Shadow mode.
+
+11
+00:00:22.040 --> 00:00:23.803
+The workflow shows which requests
+
+12
+00:00:23.803 --> 00:00:24.566
+would be allowed
+
+13
+00:00:24.566 --> 00:00:26.160
+and which would be refused.
+
+14
+00:00:26.868 --> 00:00:28.990
+Both invoices stay unchanged.
+
+15
+00:00:31.103 --> 00:00:32.368
+Then, Guard.
+
+16
+00:00:33.079 --> 00:00:35.250
+For invoice zero one nine five,
+
+17
+00:00:35.250 --> 00:00:36.766
+the action is permitted.
+
+18
+00:00:37.474 --> 00:00:39.108
+The record becomes reviewed,
+
+19
+00:00:39.118 --> 00:00:40.937
+and its revision moves to one.
+
+20
+00:00:45.603 --> 00:00:47.510
+For invoice zero two two eight,
+
+21
+00:00:47.510 --> 00:00:49.105
+permission is refused.
+
+22
+00:00:49.816 --> 00:00:52.121
+The record stays new and unchanged.
+
+23
+00:00:57.603 --> 00:01:00.050
+Next, Lite independently authenticates
+
+24
+00:01:00.050 --> 00:01:02.340
+the evidence for both the completed action
+
+25
+00:01:02.340 --> 00:01:03.434
+and the refusal.
+
+26
+00:01:04.145 --> 00:01:06.724
+Together, the decision and independent check
+
+27
+00:01:06.724 --> 00:01:08.766
+give you something concrete to review.
+
+28
+00:01:11.103 --> 00:01:14.697
+Now, a separate, read-only Odoo verification scene.
+
+29
+00:01:15.408 --> 00:01:17.237
+A match confirms the observed state
+
+30
+00:01:17.237 --> 00:01:19.279
+agrees with the expected result.
+
+31
+00:01:19.987 --> 00:01:22.187
+A mismatch exposes a difference.
+
+32
+00:01:22.895 --> 00:01:25.224
+Unknown means there is not enough fresh evidence
+
+33
+00:01:25.224 --> 00:01:26.634
+to reach a conclusion.
+
+34
+00:01:27.342 --> 00:01:29.384
+It does not mean the action failed.
+
+35
+00:01:32.103 --> 00:01:35.026
+Finally, in a separate staging installation,
+
+36
+00:01:35.050 --> 00:01:37.195
+the Workflow Permissions Manager lets you
+
+37
+00:01:37.195 --> 00:01:39.908
+create a Supplier invoice review policy,
+
+38
+00:01:39.932 --> 00:01:41.921
+choose permissions, save it,
+
+39
+00:01:41.971 --> 00:01:43.734
+and preview the effective permissions
+
+40
+00:01:43.734 --> 00:01:44.947
+before approval.
+
+41
+00:01:47.603 --> 00:01:50.563
+These scenes demonstrate specific, tested behavior
+
+42
+00:01:50.563 --> 00:01:52.040
+using synthetic data.
+
+43
+00:01:52.750 --> 00:01:54.434
+They show how permission decisions
+
+44
+00:01:54.434 --> 00:01:55.724
+and independent evidence
+
+45
+00:01:55.724 --> 00:01:58.726
+can make action-taking AI easier to assess.
+
+46
+00:01:59.434 --> 00:02:00.345
+Observa.
+
+47
+00:02:01.053 --> 00:02:02.476
+Control the action.
+
+48
+00:02:03.184 --> 00:02:04.674
+Verify the outcome.

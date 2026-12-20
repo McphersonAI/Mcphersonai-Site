@@ -1,4 +1,6 @@
-import standard from './standard-coverage.json' with {type:'json'};
+import {status,scope} from './offerings.mjs';
+import originalStandard from './standard-coverage.json' with {type:'json'};
+const standard = {...originalStandard, pricing:originalStandard.pricing.replace('{passStatus}',status)};
 const openClawNotice = 'OpenClaw Edge 1.7.0 and 1.7.1 can fail the standalone test. Version 1.7.1 can also block membership and pairing commands. Pause new OpenClaw setup and pairing. Keep existing profiles, keys and receipts intact.';
 const protection = {
   "status": "stable",
@@ -7,17 +9,17 @@ const protection = {
     "selection": "exact-cohort",
     "requireOfficialDistribution": true,
     "requireMatchingSourceReader": true,
-    "instructions": "OpenClaw setup and pairing are paused. The standalone test can fail on 1.7.0 and 1.7.1. Choose the exact Edge and Lite versions listed for your runtime. Use official packages and verify the source reader for your operation. A version number or a matching capability label alone cannot establish compatibility. Check compatibility at installation, pairing, package updates and trust changes. Offline installations cannot discover new revocations on their own. Stop affected operations when a restriction becomes known. Check every enrolled Lite member in both directions before resuming work. If a check fails, stop and preserve the existing installation and evidence. Keep production Standard installations pinned.",
+    "instructions": "Use Lite 0.6.2 for standalone Basic or with n8n Edge 1.9.1 on stock n8n 2.45.7. For Claude Edge 0.7.0 invoice pairing, use the previously qualified Lite 0.6.1. The new pair was verified on n8n only. OpenClaw setup and pairing are paused. The standalone test can fail on 1.7.0 and 1.7.1. Choose the exact Edge and Lite versions listed for your runtime. Use official packages and verify the source reader for your operation. A version number or a matching capability label alone cannot establish compatibility. Check compatibility at installation, pairing, package updates and trust changes. Offline installations cannot discover new revocations on their own. Stop affected operations when a restriction becomes known. Check every enrolled Lite member in both directions before resuming work. If a check fails, stop and preserve the existing installation and evidence. Keep production Standard installations pinned.",
     "productionStandardMigration": false,
     "checkEveryMember": true,
     "checkOn": ["installation", "pairing", "package-update", "trust-change"],
     "offlineRevocationDiscovery": false,
     "onFailure": "stop-and-preserve",
     "stable": {
-      "n8n": "1.9.0",
+      "n8n": "1.9.1",
       "claude": "0.7.0",
       "openclaw": "1.7.0",
-      "lite": "0.6.1"
+      "lite": "0.6.2"
     },
     "previousStable": {"n8n":"1.8.0","claude":"0.6.0","openclaw":"1.6.0","lite":"0.5.0","connector":"0.12.0"},
     "earlierStable": {
@@ -299,17 +301,18 @@ const protection = {
 
 // Discovery describes verified public installations. It cannot grant membership.
 const stable = protection.pairing.stable;
+const pairedLite = product => product === 'n8n' ? stable.lite : '0.6.1';
 protection.pairing.routes = [
   ['n8n', 'n8n', 'Invoice status'],
   ['Claude Agent SDK', 'claude', 'Invoice status'],
   ['Claude Messages API', 'claude', 'Invoice status'],
   ['OpenClaw', 'openclaw', 'File SHA-256']
 ].map(([runtime, product, source]) => ({
-  runtime, product, source, ...(product === 'openclaw' ? {status:'paused', notice:openClawNotice} : {}), edge: stable[product], lite: stable.lite,
+  runtime, product, source, ...(product === 'openclaw' ? {status:'paused', notice:openClawNotice} : {}), edge: stable[product], lite: pairedLite(product),
   ownerConfirmationRequired: true,
   guide: '/observa/compatibility#membership-and-selection'
 }));
-protection.hosts = {"n8n": "Use n8n Edge 1.9.0 with stock n8n 2.45.7, regular single-main execution and a single-item webhook on macOS ARM64 with Node 24.18.0.", "claude": "Use Claude Edge 0.7.0 on macOS ARM64 with Node 24.18.0. Register the Agent SDK 0.3.332 MCP tool with Claude Code 2.1.332 or use the Messages SDK 1.14.0 application executor. The eight new routes use local owner Guard and were tested with a loopback model. Invoice review and WhatsApp retain their separate scopes.", "openclaw": "New OpenClaw setup and pairing are paused. The earlier OpenClaw Edge 1.7.0 setup used a dedicated main-agent profile on stock OpenClaw 2026.11.6 and Node 24.22.1. This release was tested on Apple silicon macOS. The optional WhatsApp tool covers Apple silicon macOS only. Basic invoice review requires the optional local invoice adapter.", "lite": "Lite 0.6.1 works independently. When pairing, use an authenticated compatible Edge installation and check every member. Lite independently reads enrolled invoice and file sources. A command result or messaging receipt alone cannot establish a downstream outcome."};
+protection.hosts = {"n8n": "Use n8n Edge 1.9.1 with stock n8n 2.45.7, regular single-main execution and a single-item webhook on macOS ARM64 with Node 24.18.0.", "claude": "Use Claude Edge 0.7.0 on macOS ARM64 with Node 24.18.0. Register the Agent SDK 0.3.332 MCP tool with Claude Code 2.1.332 or use the Messages SDK 1.14.0 application executor. The eight new routes use local owner Guard and were tested with a loopback model. Invoice review and WhatsApp retain their separate scopes.", "openclaw": "New OpenClaw setup and pairing are paused. The earlier OpenClaw Edge 1.7.0 setup used a dedicated main-agent profile on stock OpenClaw 2026.11.6 and Node 24.22.1. This release was tested on Apple silicon macOS. The optional WhatsApp tool covers Apple silicon macOS only. Basic invoice review requires the optional local invoice adapter.", "lite": "Lite 0.6.2 works independently. When pairing, use an authenticated compatible Edge installation and check every member. Lite independently reads enrolled invoice and file sources. A command result or messaging receipt alone cannot establish a downstream outcome."};
 protection.limits = "Only the enrolled execution paths are covered. Use an owner-controlled workspace without concurrent external writers. Slack and Telegram used controlled transport, as did Claude and OpenClaw WhatsApp. The historical n8n WhatsApp request reached Meta, then delivery failed with error 131031. Human acknowledgment and active production-signed Standard migration remain unverified.";
 const origin = 'https://mcphersonai.com';
 export const communityRoute = '/getting-started';
@@ -397,9 +400,10 @@ export function communityTree(matrix, install, lite, edges) {
     choice('unknown', 'I’m still choosing', 'unknown-configuration')
   ];
   const setupRequirements = profile => [profile.packageSpec, profile.host, profile.boundary, ...profile.actions];
+  const pairedSpec = profile => '@mcpherson-ai/observa-lite@' + pairedLite(profile.id);
   const pairedRequirements = profile => [
     'Use a separate Lite home on a qualified host with the listed Lite package.',
-    profiles.lite.packageSpec, profiles.lite.host,
+    pairedSpec(profile), profiles.lite.host,
     'Confirm authorized read access to the same physical source and the exact record or file for this action.',
     profile.binding
   ];
@@ -511,7 +515,7 @@ export function communityTree(matrix, install, lite, edges) {
     nodes['paired-result-' + id] = outcome('recommended', `Set up Edge for ${profile.label} and Lite`,
       'Preview the covered action with Edge, then use Lite to independently check the result in the linked source.',
       [
-        link('Install Edge', profile.installLink, 'install'), link('Install Lite', profiles.lite.installLink, 'install'), standalone,
+        link('Install Edge', profile.installLink, 'install'), link('Install Lite', id.startsWith('claude') ? '/observa/install#claude-lite' : profiles.lite.installLink, 'install'), standalone,
         link('Enroll the matching source', tests + '#enroll-a-source-for-optional-pairing'),
         link('Run the reciprocal pairing checks', tests + '#reciprocal'), limits
       ],
@@ -520,7 +524,7 @@ export function communityTree(matrix, install, lite, edges) {
         'Run standalone tests, confirm the identities and binding locally, then pair and test in both directions. The readiness check dispatches zero business actions.',
         'Edge records the action and Lite records the observed result. Causal attribution remains unknown.'
       ],
-      [profile.packageSpec, profiles.lite.packageSpec],
+      [profile.packageSpec, pairedSpec(profile)],
       [...setupRequirements(profile), ...pairedRequirements(profile)]);
   }
   for (const id of ['edge-result-openclaw', 'paired-result-openclaw']) {
@@ -556,7 +560,7 @@ export function communityTree(matrix, install, lite, edges) {
             ...(op.intent.includes('WhatsApp') ? [standard.messaging] : []), ...(op.operation === 'file.patch_new' ? ['Basic only. Standard directory controls apply to existing files.'] : []),
             profile.packageSpec + '.',
             key === 'openclaw' ? openClawNotice : invoice
-              ? 'Optional pairing with Lite 0.6.1 covers only the enrolled ' + 'invoice-status reader.'
+              ? 'Optional pairing with Lite ' + pairedLite(key) + ' covers only the enrolled ' + 'invoice-status reader.'
               : 'No paired Lite reader for this action.',
             'Keep production Standard installations pinned. Active production-signed migration remains unverified.'].join(' '),
           [link('Check the runtime', d.href + '#protection'), link('Review the matrix', compatibility + '#protection'), key === 'openclaw' ? link('Read the OpenClaw notice', tests + '#openclaw-notice') : link('Install the stable release', '/observa/install#protection')]);
@@ -659,6 +663,11 @@ export function communityMarkdown(tree) {
     `Decision schema version ${tree.schemaVersion}. [JSON decision tree](${origin + tree.formats.json}) · [Getting Started](${path})`,
     tree.instructions,
     tree.protection.pairing.instructions,
+    '### Plans',
+    tree.totals, scope.Edge, scope.Lite, tree.handoff, tree.setup, '[Sign in to Observa]('+tree.products[0].dashboard+') · [Subscriptions for signed-in owners]('+tree.products[0].subscriptions+')',
+    ...tree.plans.map(plan => plan.name + ' · USD ' + plan.price + ' · ' + plan.terms),
+    '### Qualified examples',
+    ...tree.capabilities.map(row => [row.title, row.runtime, row.product + " " + row.requiredVersion, row.plan, row.availability, row.detail, row.expected, row.customization, row.install || row.href, row.firstTest].join(' · ')),
     '### Standard · Workflow Permissions Manager', standard.pricing, standard.setup, standard.filesystem, standard.messaging, standard.limits,
     'OpenClaw · Basic invoice review. Keep existing Standard installations pinned.',
     ...tree.standard.additionalControls.map(c=>'Claude Messages API · Standard · '+c.label+' — '+c.description),
@@ -693,8 +702,9 @@ export function communityMarkdown(tree) {
   return blocks.join('\n\n') + '\n';
 }
 
+import { explorer } from './capabilities.mjs';
 export function communityPage(template, tree) {
-  return template.replace('<!-- community-tree -->', communityHtml(tree))
+  return template.replace("<!-- explorer -->", explorer(tree.capabilities, escapeHtml)).replace('<!-- community-tree -->', communityHtml(tree))
     .replace('<!-- community-authority -->', escapeHtml(tree.authority))
     .replace('<!-- community-feedback-action -->', renderLink(tree.resources.feedback.channel, ' data-feedback-endpoint'))
     .replace('<!-- community-demo-action -->', renderLink(tree.resources.demo.guide))

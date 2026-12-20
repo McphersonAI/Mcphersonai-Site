@@ -18,6 +18,7 @@ const contentTypes = {
   ".jpg": "image/jpeg",
   ".jpeg": "image/jpeg",
   ".md": "text/markdown; charset=utf-8",
+  ".vtt": "text/vtt; charset=utf-8",
   ".mp4": "video/mp4",
   ".png": "image/png",
   ".pdf": "application/pdf",

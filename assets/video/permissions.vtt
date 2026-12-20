@@ -1,0 +1,24 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:03.700
+[Silent staging demo] The owner selects
+filesystem and network actions.
+
+00:00:03.700 --> 00:00:08.600
+They define folders, file types
+and protected exceptions.
+
+00:00:08.600 --> 00:00:12.700
+They limit requests to approved
+resources or block the action.
+
+00:00:12.700 --> 00:00:15.800
+They revise and save the named policy.
+
+00:00:15.800 --> 00:00:19.800
+They review effective permissions
+and approve the configuration.
+
+00:00:19.800 --> 00:00:23.100
+The installation acknowledges the policy.
+Guard is a separate local decision.

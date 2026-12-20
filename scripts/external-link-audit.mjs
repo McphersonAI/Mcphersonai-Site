@@ -46,6 +46,12 @@ for (const destination of [...destinations].sort()) {
         signal: AbortSignal.timeout(20000)
       });
     }
+    // The authenticated owner route must reject a clean anonymous request.
+    if (destination === 'https://app.mcphersonai.com/beta/plan') {
+      if (response.status !== 403 || response.url !== destination)
+        errors.push('Unexpected anonymous Subscriptions response: ' + response.status);
+      continue;
+    }
     if (!response.ok) errors.push(`${destination}: HTTP ${response.status}`);
   } catch (error) {
     errors.push(`${destination}: ${error.message}`);
@@ -58,4 +64,4 @@ if (errors.length) {
   process.exit(1);
 }
 
-console.log(`External-link audit passed: ${destinations.size} distinct public destinations resolved.`);
+console.log(`External-link audit passed: ${destinations.size} destinations checked, including the protected Subscriptions route.`);
