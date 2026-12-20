@@ -24,7 +24,7 @@ window.OBSERVA_STABLE_RELEASE = Object.freeze({
   "monthlyPerProductInstallation": "14.99",
   "monthlyForOneEdgeAndOneLite": "29.98",
   "newStandardPurchases": true,
-  "designPassPurchases": {"edge": false, "lite": false},
+  "designPassPurchases": {"edge": true, "lite": true},
   "existingSubscriptionTermsPreserved": true,
   "productionStandardMigration": false,
   "npm": {

@@ -4,7 +4,9 @@ import {readFileSync} from 'node:fs';
 const source = readFileSync(new URL('../release-status.js',import.meta.url),'utf8');
 const release = JSON.parse(source.split('window.OBSERVA_STABLE_RELEASE = Object.freeze(')[1].split(');')[0]);
 const {npm, designPassPurchases} = release;
-export const dashboard = 'https://app.mcphersonai.com/';
+export const dashboard = 'https://app.mcphersonai.com/account/signin';
+export const subscriptions = 'https://app.mcphersonai.com/beta/plan';
+const ownerLinks = '<a href="'+dashboard+'">Sign in to Observa</a> · Already signed in? <a href="'+subscriptions+'">Open Subscriptions</a>';
 export const names = ['Edge','Lite'];
 export const enabled = product => designPassPurchases[product.toLowerCase()] === true;
 export const runtimes = [
@@ -27,9 +29,9 @@ export const scope = {
   Edge:'Edge supports Design Pass on n8n 1.9.1, Claude Agent SDK 0.7.0 and Claude Messages API 0.7.0 only. OpenClaw is excluded.',
   Lite:'Lite Design Pass requires Lite 0.6.2.'
 };
-export const passTerms = 'Reuse one approved Edge policy or Lite verification schema on the original eligible installation without a recurring subscription. A replacement needs another applicable Pass or eligible Standard subscription. Restoration and compatibility requirements apply.';
+export const passTerms = 'Create one custom design for an eligible installation. Reuse it as often as you like. No subscription required. Your approved Edge policy or Lite verification schema stays with that original installation. A replacement needs another applicable Pass or eligible Standard subscription. Restoration and compatibility requirements apply.';
 export const totals = 'Both Basic products are free. One eligible installation of each product costs $19.98 once for two Design Passes'+(names.every(enabled)?'':' when both are available')+' or $29.98 monthly for two Standards. Choose independently and mix plans. Each purchase is separate.';
-export const handoff = 'For an available Design Pass, start with the installed assistant on the machine you want to customize. Sign in as its owner, open Account → Subscriptions, match the product and installation request and check the price before confirming. The Dashboard determines eligibility.';
+export const handoff = 'Sign in as the owner and open Subscriptions. Choose the matching product. If there is no request, start the installed assistant on the computer you want to customize. Match the workspace and request, choose Design Pass and select your installation. Confirm $9.99 once before continuing. The Dashboard determines eligibility.';
 export const requests = {
   Lite:'On your initialized Lite installation, use observa-lite design-pass. The separate observa-lite upgrade command is for Standard.',
   Edge:'On n8n use observa-edge-n8n upgrade. For Claude, run ./node_modules/.bin/observa-claude upgrade --name NAME from the installed project. Replace NAME with your configured Agent or Messages profile.'
@@ -48,7 +50,7 @@ export function editions(product){
       availability:available?'InStock':'OutOfStock',
       sales:!plan.price?'free':available?'open':'closed',
       terms:pass?'$9.99 once. '+passTerms+' '+scope[product]+' '+(available?'Dashboard eligibility required.':'Purchases closed.'):plan.terms,
-      ...(available && plan.price ? {dashboard}: {}),
+      ...(available && plan.price ? {dashboard,subscriptions}: {}),
       ...(pass && available ? {start:requests[product]} : {})};
   });
 }
@@ -57,15 +59,15 @@ export function offerCopy(product) {
   const open=selected.filter(enabled);
   const label=product?product+' Design Pass · $9.99 once. ':'';
   const sales=product?(enabled(product)?'Available for eligible installations.':'Purchases are closed.'):status;
-  const action=open.length ? '<p><a href="/observa/install#pass-setup">Start on your installation</a></p><p><a href="'+dashboard+'">Check '+open.join(' and ')+' eligibility in the Dashboard</a></p>':'';
+  const action=open.length ? '<p>'+ownerLinks+'</p><p><a href="/observa/install#pass-setup">Start on your installation</a></p>':'';
   const detail = selected.map(n=>scope[n]).join(' ');
-  return '<strong>'+label+'Customize once.</strong> '+sales+' '+passTerms+
-    '</p><details><summary>Eligible installations and next steps</summary><p>'+detail+
+  return (open.length===selected.length?'':'<strong>'+sales+'</strong> ')+(label?'<strong>'+label+'</strong>':'')+passTerms+
+    '</p><details><summary>Eligible installations and next steps</summary><p>'+sales+' '+detail+
     (open.length?'</p><p>'+handoff:'')+'</p></details>'+action;
 }
 
 export function installationCopy() {
   const instructions = names.filter(enabled).map(n => '<p>'+requests[n]+'</p>').join('');
   return '<h2 id="pass-setup">Design Pass · $9.99 once per eligible installation</h2><p>'+status+' '+scope.Edge+' '+scope.Lite+'</p><p>'+passTerms+'</p>'+
-    (anyOpen ? instructions+'<p>Keep the terminal open. '+handoff+' Choose Design Pass for the one-time price. If the request or price differs, stop and check your installation. <a href="'+dashboard+'">Customer Dashboard</a></p>' : '');
+    (anyOpen ? instructions+'<p>Keep the terminal open. '+handoff+' If the request or price differs, stop. After purchase, approve the design for that installation.</p><p>'+ownerLinks+'</p>' : '');
 }

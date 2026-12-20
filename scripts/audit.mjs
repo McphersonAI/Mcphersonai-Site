@@ -143,16 +143,36 @@ for (const product of ['Edge', 'Lite']) {
   const offers = JSON.parse(home.match(/<script type="application\/ld\+json">(.*?)<\/script>/s)[1])['@graph']
     .find(item => item.name === 'Observa ' + product).offers;
   const passes=offers.filter(item=>item.name.endsWith('Design Pass'));
-  check(passes.length===Number(enabled(product)) && passes.every(o=>o.price===9.99 && o.url==='https://app.mcphersonai.com/'), product+' Pass status');
+  check(passes.length===Number(enabled(product)) && passes.every(o=>o.price===9.99 && o.url==='https://app.mcphersonai.com/account/signin'), product+' Pass status');
   for (const [name, price, status] of [['Basic', 0, 'InStock'], ['Standard', 14.99, 'InStock']]) {
     check(offers.some(item => item.name === product + ' ' + name && item.price === price &&
       item.priceCurrency === 'USD' && item.availability === 'https://schema.org/' + status), product + ' ' + name + ' retail status');
   }
 }
+const signIn = 'https://app.mcphersonai.com/account/signin';
+const subscriptions = 'https://app.mcphersonai.com/beta/plan';
+for (const [path,body] of pages) {
+  for (const [,href] of body.matchAll(/href="(https:\/\/app\.mcphersonai\.com[^"]*)"/g)) {
+    check([signIn, subscriptions, 'https://app.mcphersonai.com/feedback'].includes(href), path+' unexpected customer path');
+  }
+}
+for (const product of graph.products) {
+  check(product.dashboard===signIn && product.subscriptions===subscriptions, product.name+' Dashboard destinations');
+  for (const runtime of product.runtimes) {
+    const expected = runtime.runtime==='OpenClaw'?'excluded':enabled(runtime.product)?'subject to Dashboard eligibility':'closed';
+    check(runtime.designPass===expected, runtime.runtime+' availability');
+  }
+}
+if (enabled('Edge') && enabled('Lite')) {
+  check(!/Design Pass(?:es)? (?:sales |purchases )?(?:are |remain )?(?:closed|unavailable|coming soon)|when both are available|when sales open/i.test(publicText), 'Obsolete Pass hold');
+  for (const [name,body] of Object.entries({home,agentCatalog,installMarkdown,community:pages.get('getting-started.html')})) {
+    check(body.includes(signIn) && body.includes(subscriptions) && body.includes('$9.99'), name+' owner journey');
+  }
+}
 check(graph.capabilities.every(row => row.runtime !== 'OpenClaw' || row.availability === 'Paused'),
   'OpenClaw capability availability');
 check(agentCatalog.includes('Design Pass — $9.99 once') && !agentCatalog.includes('Use a fresh observation profile'),
-  'catalog includes closed pass price and respects setup pause');
+  'catalog includes one-time pass price and respects setup pause');
 
 const communityGuide = await readFile(join(root, 'observa/community.md'), 'utf8');
 const communityPage = parse(getting || '');

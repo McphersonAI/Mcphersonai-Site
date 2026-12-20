@@ -1,4 +1,4 @@
-import {plans,editions,dashboard,runtimes,totals,handoff,scope,status,setup} from "./offerings.mjs";
+import {plans,editions,dashboard,subscriptions,runtimes,totals,handoff,scope,status,setup} from "./offerings.mjs";
 import { commercial, videos } from './commercial.mjs';
 import { communityTree, communityMarkdown } from './community-tree.mjs';
 import { readFile } from 'node:fs/promises';
@@ -70,7 +70,7 @@ export async function readCommunityTree(root) {
     install: origin + '/observa/install' + (name === 'Lite' ? '#lite' : ''),
     firstTest: origin + '/observa/customer-tests#test-one-installation',
     expected: name === 'Edge' ? 'Isolated n8n or Claude Shadow decisions with zero target dispatches' : 'Signed sample read. MATCH agrees, MISMATCH differs, UNKNOWN means insufficient fresh evidence. Causation remains unknown.',
-    dashboard, runtimes:runtimes.filter(row=>row.product===name), editions:editions(name)
+    dashboard, subscriptions, runtimes:runtimes.filter(row=>row.product===name), editions:editions(name)
   }));
   return { ...tree, plans, products, totals, handoff, setup, videos, capabilities: capabilities(tree) };
 }
@@ -111,7 +111,7 @@ export async function discoveryFiles(root, providedTree) {
     'Only enrolled paths are covered. Guard can restrict a supported request even after unwanted instructions. No universal prompt injection protection. Customers choose when to update compatible software.',
     ...videos.map(v => '[' + v.name + '](' + v.contentUrl + ') · ' + v.description + ' ' + v.transcript),
     '### Availability and plans',
-    status, scope.Edge, scope.Lite, totals, handoff, setup, '[Customer Dashboard]('+dashboard+')',
+    status, scope.Edge, scope.Lite, totals, handoff, setup, '[Sign in to Observa]('+dashboard+') · [Subscriptions for signed-in owners]('+subscriptions+')',
     inline(required(releases, 'section[aria-labelledby="standard-release"] p')),
     ...offers,
     required(plans, '.grid + p').text,

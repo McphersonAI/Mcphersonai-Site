@@ -664,7 +664,7 @@ export function communityMarkdown(tree) {
     tree.instructions,
     tree.protection.pairing.instructions,
     '### Plans',
-    tree.totals, scope.Edge, scope.Lite, tree.handoff, tree.setup, '[Customer Dashboard]('+tree.products[0].dashboard+')',
+    tree.totals, scope.Edge, scope.Lite, tree.handoff, tree.setup, '[Sign in to Observa]('+tree.products[0].dashboard+') · [Subscriptions for signed-in owners]('+tree.products[0].subscriptions+')',
     ...tree.plans.map(plan => plan.name + ' · USD ' + plan.price + ' · ' + plan.terms),
     '### Qualified examples',
     ...tree.capabilities.map(row => [row.title, row.runtime, row.product + " " + row.requiredVersion, row.plan, row.availability, row.detail, row.expected, row.customization, row.install || row.href, row.firstTest].join(' · ')),

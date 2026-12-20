@@ -34,7 +34,8 @@ function player(id) {
 
 export function commercial(html) {
   const product = html.includes('id="plans">Edge plans') ? 'Edge' : html.includes('id="plans">Lite plans') ? 'Lite' : null;
-  return html.replaceAll('<!-- pass status -->',status)
+  return html.replace(/href="https:\/\/app\.mcphersonai\.com\/?"/g, 'href="https://app.mcphersonai.com/account/signin"')
+    .replaceAll('<!-- pass status -->',status)
     .replace('<!-- pass terms -->',offerCopy(product))
     .replace('<!-- combined -->',totals)
     .replace('<!-- pass setup -->',installationCopy())
