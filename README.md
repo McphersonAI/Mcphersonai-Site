@@ -1,8 +1,8 @@
 # McPherson AI — mcphersonai.com
 
-## Stable Basic installers · December 17
+## Stable Basic installers · December 19
 
-Use n8n 1.9.0, Claude 0.7.0 or OpenClaw 1.7.0 with Lite 0.6.1. The [Governance Connector 0.13.0 and secondary installer 1.7.0](https://mcphersonai.com/observa/install#clawhub) contain the same OpenClaw Edge 1.7.0 archive as npm. Confirm the package version with npm ls. The OpenClaw Edge launcher displays 1.6.0. See release-status.js for checksums. Keep production Standard profiles on their existing packages.
+Use Lite 0.6.2 for standalone Basic or with n8n Edge 1.9.1 on stock n8n 2.45.7. For Claude Edge 0.7.0 invoice pairing, use the previously qualified Lite 0.6.1. The new pair was verified on n8n only. OpenClaw setup and pairing remain paused. The [Governance Connector 0.13.0 and secondary installer 1.7.0](https://mcphersonai.com/observa/install#clawhub) contain the same OpenClaw Edge 1.7.0 archive as npm. Confirm the package version with npm ls. The OpenClaw Edge launcher displays 1.6.0. See release-status.js for checksums. Keep production Standard profiles on their existing packages.
 
 ## Historical Standard release for the versions listed below
 

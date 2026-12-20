@@ -55,3 +55,22 @@
   });
   syncBack();
 })();
+
+const explorer = document.querySelector('#capabilities');
+if (explorer) {
+  const filters = explorer.querySelector('.filters');
+  const selects = [...filters.querySelectorAll('select')];
+  const rows = [...explorer.querySelectorAll('details')];
+  function updateResults() {
+    let count = 0;
+    for (const row of rows) {
+      row.hidden = selects.some(({name, value}) => value && row.dataset[name] !== value);
+      if (!row.hidden) count++;
+    }
+    explorer.querySelector('[role=status]').textContent = count ?
+      count + ' matches' : 'No matching examples. Try a broader selection.';
+  }
+  filters.hidden = false;
+  filters.addEventListener('change', updateResults);
+  updateResults();
+}

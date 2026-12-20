@@ -107,9 +107,9 @@ try{
    await send('Input.dispatchKeyEvent',{type:'keyDown',key:'Enter',code:'Enter',windowsVirtualKeyCode:13,text:'\r'});
    await send('Input.dispatchKeyEvent',{type:'keyUp',key:'Enter',code:'Enter',windowsVirtualKeyCode:13});
    check(await evaluate(`document.activeElement.id==='main'`),'skip link focus transfer');
-   if(screenshots&&[390,1440].includes(width)){
+   if(screenshots&&[390,1440].includes(width)&&(!args.commercial||['/','/observa','/observa/edge','/observa/lite','/getting-started'].includes(route))){
     await evaluate('document.activeElement.blur(); window.scrollTo(0,0)');
-    await pause(50);
+    await pause(await evaluate('document.querySelector("video") !== null') ? 1800 : 50);
     const metrics=await send('Page.getLayoutMetrics');
     const image=await send('Page.captureScreenshot',{format:'png',captureBeyondViewport:true,clip:{x:0,y:0,width,height:Math.ceil(metrics.cssContentSize.height),scale:1}});
     await writeFile(`${screenshots}/${route==='/'?'home':route.slice(1).replaceAll('/','-')}-${width}.png`,Buffer.from(image.data,'base64'));
@@ -143,6 +143,32 @@ try{
   const followed=await evaluate(`(()=>{const link=document.querySelector('main a[href="${destination}"]');if(!link)return false;link.click();return true;})()`);
   check(followed,'missing release journey link to '+destination);
   if(followed){await ready(destination);navigationClicks++;}
+ }
+ // Test native controls and real same-origin assets without preloading either movie.
+ for (const width of [390,768,1440]) {
+   await send('Emulation.setDeviceMetricsOverride',{width,height:880,deviceScaleFactor:1,mobile:width===390});
+   await navigate('/');
+   for (const id of ['flagship','permissions']) {
+     const result = await evaluate(`(async () => {
+       const v = document.querySelector('.${id} video');
+       const lazy = v.readyState === 0 && v.paused && !v.autoplay && v.preload === 'none';
+       v.focus();
+       const keyboard = document.activeElement === v && v.controls && v.playsInline;
+       v.muted = true;
+       v.textTracks[0].mode = 'showing';
+       await v.play();
+       await new Promise(resolve => setTimeout(resolve, 550));
+       v.pause();
+       const played = v.currentTime > 0;
+       const size = Math.abs(v.clientWidth / v.clientHeight - v.videoWidth / v.videoHeight) < .02;
+       v.currentTime = v.duration - 1;
+       await new Promise(resolve => setTimeout(resolve, 400));
+       return {lazy,keyboard,played,size,seek:v.currentTime > v.duration-2 && !v.seeking,
+         captions:v.textTracks[0].cues?.length,transcript:!!v.closest('figure').querySelector('details p')};
+     })()`);
+     check(Object.values(result).every(Boolean) && result.captions === (id==='flagship'?48:6),
+       id+' '+width+' playback '+JSON.stringify(result));
+   }
  }
  // Old routes preserve query strings and lead to the intended final page.
  for(const [from,to] of legacyRoutes){
@@ -252,6 +278,24 @@ try{
    && !document.querySelector('#tree-lite-result-local a[href="/observa/install#lite"]').checkVisibility()`),
    'confirmation for Inventory does not carry over to Local file or invoice');
  await send('Emulation.setScriptExecutionDisabled',{value:false});
+ await navigate('/getting-started');
+ check(await evaluate(`(() => {
+   const filter = (name, value) => {
+     const field = document.querySelector('#capabilities select[name="' + name + '"]');
+     field.value = value;
+     field.dispatchEvent(new Event('change', {bubbles:true}));
+   };
+   const results = () => [...document.querySelectorAll('#capabilities details:not([hidden])')];
+   filter('runtime','OpenClaw');
+   filter('availability','Available');
+   if (results().length) return false;
+   filter('availability','Paused');
+   filter('product','Edge');
+   filter('plan','Basic');
+   filter('need','Supported command restrictions');
+   const matches = results();
+   return matches.length === 1 && matches[0].dataset.runtime === 'OpenClaw';
+ })()`), 'Explorer filters preserve the OpenClaw pause');
  await navigate('/getting-started');
  for (const [from, to] of [
   ['objective', 'edge-runtime'], ['edge-runtime', 'edge-openclaw'], ['edge-openclaw', 'outside-live-messaging']

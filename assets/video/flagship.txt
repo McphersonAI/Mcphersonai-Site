@@ -1,0 +1,17 @@
+An AI workflow is ready to act. Is it allowed?
+
+Observa gives you a way to set the boundary, see the decision, and check what happened. In this demonstration, we use fictional invoices in an isolated n8n lab.
+
+First, Shadow mode. The workflow shows which requests would be allowed and which would be refused. Both invoices stay unchanged.
+
+Then, Guard. For invoice zero one nine five, the action is permitted. The record becomes reviewed, and its revision moves to one.
+
+For invoice zero two two eight, permission is refused. The record stays new and unchanged.
+
+Next, Lite independently authenticates the evidence for both the completed action and the refusal. Together, the decision and independent check give you something concrete to review.
+
+Now, a separate, read-only Odoo verification scene. A match confirms the observed state agrees with the expected result. A mismatch exposes a difference. Unknown means there is not enough fresh evidence to reach a conclusion. It does not mean the action failed.
+
+Finally, in a separate staging installation, the Workflow Permissions Manager lets you create a Supplier invoice review policy, choose permissions, save it, and preview the effective permissions before approval.
+
+These scenes demonstrate specific, tested behavior using synthetic data. They show how permission decisions and independent evidence can make action-taking AI easier to assess. Observa. Control the action. Verify the outcome.

@@ -1,3 +1,4 @@
+import { commercial, videos } from './commercial.mjs';
 import { communityPage, communityRoute } from './community-tree.mjs';
 import { discoveryFiles, readCommunityTree } from './discovery.mjs';
 import { canonicalRoutes, historicalRoutes, legacyRoutes, primaryLinks, fileForRoute } from './site-contract.mjs';
@@ -69,6 +70,21 @@ function enrichMetadata(html, fileName) {
   const route = routeByFile[fileName];
   const canonical = `https://mcphersonai.com${route}`;
   const tags = [];
+  if (['/', '/observa', '/observa/edge', '/observa/lite'].includes(route)) {
+    const products = ['Edge', 'Lite'].filter(name => !route.startsWith('/observa/') || route.endsWith(name.toLowerCase()));
+    const graph = products.map(name => ({
+      '@type': 'Product', name: 'Observa ' + name,
+      url: 'https://mcphersonai.com/observa/' + name.toLowerCase(),
+      offers: tree.products.find(p=>p.name==='Observa '+name).editions.filter(plan => plan.availability === "InStock").map(plan => ({
+        '@type': 'Offer', name: name + ' ' + plan.name, description: plan.terms,
+        url: plan.dashboard || 'https://mcphersonai.com/observa/install', priceCurrency: 'USD', price: plan.price, availability: 'https://schema.org/' + plan.availability,
+        ...(plan.name === 'Standard' ? {priceSpecification: {'@type': 'UnitPriceSpecification',
+          priceCurrency: 'USD', price: plan.price, billingDuration: 'P1M'}} : {})
+      }))
+    }));
+    graph.push(...videos.filter(video => html.includes(new URL(video.contentUrl).pathname)));
+    tags.push('<script type="application/ld+json">' + JSON.stringify({'@context':'https://schema.org','@graph':graph}) + '</script>');
+  }
 
   if (!/<link\s+rel=["']canonical["']/i.test(html)) {
     tags.push(`<link rel="canonical" href="${canonical}">`);
@@ -114,7 +130,7 @@ for (const relativePath of publicFiles) {
   await mkdir(dirname(destinationPath), { recursive: true });
 
   if (relativePath.endsWith(".html")) {
-    const source = await readFile(sourcePath, "utf8");
+    const source = commercial(await readFile(sourcePath, "utf8"));
     const page = relativePath === fileForRoute(communityRoute) ? communityPage(source, tree) : source;
     await writeFile(destinationPath, enrichMetadata(renderPrimaryNav(page, relativePath), relativePath), "utf8");
   } else {
