@@ -41,7 +41,7 @@ export function capabilities({ protection, nodes, standard }) {
 }
 
 export function explorer(rows, escape) {
-  const filters = {need:'Goal', runtime:'Runtime', product:'Product', availability:'Availability', plan:'Plan'};
+  const filters = {need:'Goal', runtime:'Runtime', product:'Product', plan:'Plan'};
   const selects = Object.entries(filters).map(([key,label]) =>
     `<label>${label}<select name="${key}"><option value="">All</option>${[...new Set(rows.map(row => row[key]))].map(value =>
       `<option>${escape(value)}</option>`).join('')}</select></label>`).join('');

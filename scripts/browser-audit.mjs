@@ -287,10 +287,10 @@ try{
      field.dispatchEvent(new Event('change', {bubbles:true}));
    };
    const results = () => [...document.querySelectorAll('#capabilities details:not([hidden])')];
+   const names = [...document.querySelectorAll('#capabilities select')].map(field => field.name);
+   if (names.join(',') !== 'need,runtime,product,plan' || results().length !== 47) return false;
    filter('runtime','OpenClaw');
-   filter('availability','Available');
-   if (results().length) return false;
-   filter('availability','Paused');
+   if (results().length !== 10 || !results().every(row => row.querySelector('summary').textContent.includes('Paused'))) return false;
    filter('product','Edge');
    filter('plan','Basic');
    filter('need','Supported command restrictions');
