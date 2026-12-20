@@ -25,7 +25,6 @@ export const primaryLinks = [
   ['/observa', 'Products'],
   ['/getting-started', 'Getting Started'],
   ['/evidence', 'Resources'],
-  ['/engineering-journal', 'Engineering Journal'],
   ['https://app.mcphersonai.com/account/signin', 'Dashboard']
 ];
 export const footerLinks = [

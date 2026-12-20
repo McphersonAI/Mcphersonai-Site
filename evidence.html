@@ -32,7 +32,7 @@
 </div>
 </header>
 <main id="main" tabindex="-1">
-<section class="hero"><div class="wrap "><div class="hero-copy"><div class="eyebrow">Evidence &amp; Trust</div>
+<section class="hero"><div class="wrap "><div class="hero-copy"><div class="eyebrow">Resources</div>
 <h1>Observa evidence and trust</h1><nav aria-label="Engineering resources"><a href="/docs">Documentation</a> · <a href="/modular-governance">Architecture</a> · <a href="/engineering-journal">Engineering Journal</a> · <a href="/releases">Releases</a> · <a href="/observa/compatibility">Qualification records</a></nav>
 <p class="lead">Inspect qualification, release identities, evidence methods and the limits that apply to each Observa product.</p>
 <div class="cta-row"><a class="btn" href="/trust">Trust and data handling</a><a href="#methodology">Methodology</a><a href="#limitations">Limitations</a></div>
@@ -131,14 +131,8 @@
 <p><a href="/assets/evidence/local-node-0.1.9/reference-baseline.txt">Package-shipped baseline and limitations</a> · <a href="/assets/evidence/local-node-0.1.9/reference-baseline.csv">Raw 1,200-arm CSV</a> · <a href="https://registry.npmjs.org/@mcpherson-ai/observa-local-node/0.1.9">npm version metadata</a>. These two baseline files match the published archive byte for byte. Measurements used stable build05 SHA-256 <code>580b29c2c93aa53617c17b611dcd0a4973b03913e21f8fc691433234c4f71a3c</code>; the final package adds documentation and has identical executable/component bytes, with its own digest above. The report records that relationship explicitly.</p>
 </div></section>
 <section class="section mist" aria-labelledby="historical-v018"><div class="wrap"><h2 id="historical-v018">Historical v0.1.8 B1 context.</h2><p><strong>HISTORICAL · UNQUALIFIED.</strong> The earlier campaign recorded 36 valid trials, 72,000 OFF/ON pairs, 13/36 paired-added-p99 failures against 50 ms, and 36/36 synchronous pre-return-p99 passes. The isolated collector arm had zero executions. That campaign and its environment were not fully qualified and used a different protocol. It does not support an apples-to-apples percentage improvement or causal isolation conclusion for v0.1.9.</p></div></section>
-<section class="section mist" aria-labelledby="roadmap"><div class="wrap"><div class="section-head stacked"><h2 id="roadmap">What’s Next</h2></div>
-<p>These are targets for the next major development release, subject to implementation and independent Control Gate C qualification.</p>
-<div class="grid two"><article class="card"><h3>Policy Grid</h3><div class="card-copy">Planned versioned owner-approved Layer 1 shared rules, Layer 2 runtime and capability policies, and Layer 3 deployment bindings. V7 remains the sole deterministic policy authority.</div></article>
-<article class="card"><h3>Kill Grid</h3><div class="card-copy">Planned bounded runtime action stopping, critical-violation circuit breaking, retry, time and resource controls, and operator recovery.</div></article></div>
-<p>Neither is a current active enforcement feature. The current observer does not stop n8n execution, and not all bypass routes are controlled.</p>
-</div></section>
 <section class="section mist" aria-labelledby="limitations"><div class="wrap"><div class="section-head stacked">
-<h2 id="limitations">Canonical limitations.</h2>
+<span class="legacy-anchor" id="roadmap" aria-hidden="true"></span><h2 id="limitations">Canonical limitations.</h2>
 </div>
 <p>Read the <a href="#edge-basic-evidence">current Edge Basic qualification limits</a> or the <a href="#edge-basic-beta-evidence">archived beta qualification</a>. The limits below apply to the versioned observer packages and Hosted paths documented on this page.</p>
 <div class="prose-block">

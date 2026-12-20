@@ -434,7 +434,9 @@ check(founding.includes('New Founding Pilot applications are temporarily paused 
 check(!/data-founding-application|Apply as a Founding Pilot|accepting a small number|start with the Founding Pilot Program/i.test(publicText), 'active founding invitation');
 check(evidence.includes('released and consumer-verified') && evidence.includes('reference-baseline-019') && evidence.includes('98.195') && evidence.includes('not a formal quiet-qualified benchmark') && evidence.includes('13/36') && evidence.includes('72,000'), 'released identity, representative baseline and retained historical limitations');
 check(getting.includes('--value-stdin') && !getting.includes('REPLACE_WITH_A_LOCAL_SECRET_24_PLUS_CHARACTERS') && getting.includes('2.45.7') && getting.includes('26.12.1') && getting.includes('26.13.0'), 'supported runtime and stdin-only secret contract');
-check(evidence.includes('id="roadmap"') && evidence.includes('independent Control Gate C qualification'), 'roadmap qualification');
+check(!/Policy Grid|Kill Grid|What[’']s Next/.test(evidence), 'removed roadmap on Resources');
+check(!primaryLinks.some(([href]) => href === '/engineering-journal'), 'Journal belongs under Resources');
+check(parse(evidence).querySelector('main nav[aria-label="Engineering resources"] a[href="/engineering-journal"]')?.text.trim() === 'Engineering Journal', 'Resources link to Engineering Journal');
 for(const command of ['observa pair --base-url','observa pair --api-url','observa request-access --api-url','observa request-status','observa inspect-workflow --file ./workflow.json','observa hosted-health','observa n8n-setup','observa diagnose','observa-local-node@0.1.9']) check(getting.includes(command),'Getting Started command missing '+command);
 check(!/pair --base-url[^\n<]*(?:--replace-existing|--api-url)/.test(getting),'mixed pairing flags');
 const releaseSource=await readFile(join(root,'release-status.js'),'utf8');

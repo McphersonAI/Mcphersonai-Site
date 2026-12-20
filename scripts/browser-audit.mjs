@@ -136,6 +136,7 @@ try{
   ['/observa/edge','/observa/openclaw'],
   ['/observa/edge','/observa/n8n'],
   ['/observa/edge','/observa/claude'],
+  ['/evidence','/engineering-journal'],
   ['/docs','/observa/install'],
   ['/docs','/observa/customer-tests']
  ]){
