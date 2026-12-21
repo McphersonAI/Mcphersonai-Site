@@ -1,3 +1,4 @@
+import { guides, lesson } from './guides.mjs';
 import {plans,editions,dashboard,subscriptions,runtimes,totals,handoff,scope,status,setup} from "./offerings.mjs";
 import { commercial, videos } from './commercial.mjs';
 import { communityTree, communityMarkdown } from './community-tree.mjs';
@@ -93,6 +94,12 @@ export async function discoveryFiles(root, providedTree) {
     throw new Error('Review the discovery catalog against the installation guide and plan cards.');
   }
 
+  const topics = Object.entries(guides).map(([route, guide]) => {
+    const section = parse(lesson(route));
+    const link = '[' + guide.title + '](' + origin + '/' + route + '#practice)';
+    const body = section.querySelectorAll('p,li').slice(1).map(inline).join('\n\n');
+    return {link, body};
+  });
   const catalog = [
     '# McPherson AI — Observa',
     '> ' + required(home, '.hero h1').text.trim() + ' ' + required(home, '.hero .lead').text,
@@ -100,12 +107,16 @@ export async function discoveryFiles(root, providedTree) {
     ...required(home, 'section[aria-labelledby="built-on"]').querySelectorAll('article').map(card =>
       '**' + required(card, 'h3').text + '.** ' + required(card, 'p').text
     ),
+    ...required(products, 'section[aria-labelledby="questions"]').querySelectorAll('details').map(d =>
+      '### '+required(d,'summary').text+'\n\n'+inline(required(d,'p'))),
     inline(required(products, '#n8n-coverage-summary')),
     '**' + required(edge, '#start-in-shadow').text + '.** ' + required(edge, 'section[aria-labelledby="start-in-shadow"] p').text,
-    required(compatibility, 'section[aria-labelledby="membership-and-selection"] p').text,
     tree.protection.pairing.instructions,
     'Earlier enrollment commands are for historical reference only. Do not use them to start a purchase. References to private qualification or test-only enrollment in bundled guides describe pre-release testing. Existing production Standard profiles must stay pinned.',
     tree.standard.pricing, tree.standard.setup, tree.standard.filesystem, tree.standard.messaging, tree.standard.limits, ...tree.standard.additionalControls.map(c => c.surface + ' · ' + c.label + ' · ' + c.description),
+    '### Practical guides',
+    topics.map(t => '- ' + t.link).join('\n'),
+    '[Full reference including setup, compatibility and examples](' + origin + '/llms-full.txt)',
     '### First tests',
     ...tree.products.map(p => p.name + ' · ' + p.purpose + '. [Install](' + p.install + ') · [Test](' + p.firstTest + ') · ' + p.expected),
     'Only enrolled paths are covered. Guard can restrict a supported request even after unwanted instructions. No universal prompt injection protection. Customers choose when to update compatible software.',
@@ -145,6 +156,8 @@ export async function discoveryFiles(root, providedTree) {
 
   return new Map([
     ['llms.txt', catalog],
+    ['llms-full.txt', [catalog, ...topics.map(t=>'## '+t.link+'\n\n'+t.body),
+      guideMarkdown(install), guideMarkdown(compatibility), communityMarkdown(tree)].join('\n\n')],
     [tree.formats.json.slice(1), JSON.stringify(tree, null, 2) + '\n'],
     [tree.formats.markdown.slice(1), communityMarkdown(tree)],
     ['observa/install.md', guideMarkdown(install)],

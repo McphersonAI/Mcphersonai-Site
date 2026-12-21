@@ -1,3 +1,4 @@
+import { labelActions } from './actions.mjs';
 import { commercial, videos } from './commercial.mjs';
 import { communityPage, communityRoute } from './community-tree.mjs';
 import { discoveryFiles, readCommunityTree } from './discovery.mjs';
@@ -159,7 +160,7 @@ for (const relativePath of publicFiles) {
   if (relativePath.endsWith(".html")) {
     const source = commercial(await readFile(sourcePath, "utf8"));
     const page = relativePath === fileForRoute(communityRoute) ? communityPage(source, tree) : source;
-    await writeFile(destinationPath, enrichMetadata(renderPrimaryNav(page, relativePath), relativePath), "utf8");
+    await writeFile(destinationPath, enrichMetadata(labelActions(renderPrimaryNav(page, relativePath)), relativePath), "utf8");
   } else {
     await cp(sourcePath, destinationPath);
   }

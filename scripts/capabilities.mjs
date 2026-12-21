@@ -29,6 +29,7 @@ export function capabilities({ protection, nodes, standard }) {
     row.requiredVersion = row.plan==='Standard' ? runtime.standardVersion : runtime.version;
     row.customization = row.plan==='Standard' ? 'Requires Standard for this control.' :
       runtime.designPass==='excluded' ? 'Design Pass excluded.' :
+      row.product==='Edge' && row.operation!=='set_record_reviewed' ? 'Basic preset. Edge Design Pass is limited to eligible invoice review policies.' :
       'Design Pass for eligible custom designs · '+runtime.designPass+'. Check supported operations before changing plans.';
     row.expected = row.availability==='Paused'?'Do not install or pair.':row.plan==='Standard'?'Review the supported preset and confirm the effective policy before enabling Guard.':row.product==='Lite'?
       'Look for a signed sample read. Insufficient fresh evidence gives UNKNOWN.':

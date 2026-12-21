@@ -26,7 +26,7 @@ export const status = names.every(enabled) ? 'Both Design Passes are available f
   'Both Design Passes are closed to new purchases.';
 export const anyOpen = names.some(enabled);
 export const scope = {
-  Edge:'Edge supports Design Pass on n8n 1.9.1, Claude Agent SDK 0.7.0 and Claude Messages API 0.7.0 only. OpenClaw is excluded. Check the available invoice review controls before purchase. This Pass does not unlock every Standard policy.',
+  Edge:'Edge supports Design Pass on n8n 1.9.1, Claude Agent SDK 0.7.0 and Claude Messages API 0.7.0 only. OpenClaw is excluded. The current Edge Pass is limited to eligible invoice review policies. This Pass does not unlock every Standard policy.',
   Lite:'Lite Design Pass requires Lite 0.6.2. Confirm your source and field mappings in the Wizard before approving a design.'
 };
 export const passTerms = 'Create one custom design for an eligible installation. Reuse it as often as you like. No subscription required. Your approved Edge policy or Lite verification schema stays with that original installation. A replacement needs another applicable Pass or eligible Standard subscription. Restoration and compatibility requirements apply.';
@@ -59,7 +59,7 @@ export function offerCopy(product) {
   const open=selected.filter(enabled);
   const label=product?product+' Design Pass · $9.99 once. ':'';
   const sales=product?(enabled(product)?'Available for eligible installations.':'Purchases are closed.'):status;
-  const action=open.length ? '<p>'+ownerLinks+'</p><p><a href="/observa/install#pass-setup">Start on your installation</a></p>':'';
+  const action=open.length ? '<p>'+ownerLinks+'</p><p><a data-cta="'+(product?product.toLowerCase()+'-':'')+'design-pass" href="/observa/install#pass-setup">Start on your installation</a></p>':'';
   const detail = selected.map(n=>scope[n]).join(' ');
   return (open.length===selected.length?'':'<strong>'+sales+'</strong> ')+(label?'<strong>'+label+'</strong>':'')+passTerms+
     '</p><details><summary>Eligible installations and next steps</summary><p>'+sales+' '+detail+
