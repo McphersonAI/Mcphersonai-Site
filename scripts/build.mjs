@@ -95,7 +95,8 @@ function enrichMetadata(html, fileName) {
     // Only a single-product page represents a purchasable selection.
     const graph = detail ? entries : [{
       '@type':'ItemList', itemListElement: entries.map((item, i) =>
-        ({'@type':'ListItem', position:i+1, item}))
+        ({'@type':'ListItem', position:i+1, name:item.name, url:item.url,
+          description:item.description, image:item.image, item:{'@id':item['@id']}}))
     }];
     if (detail) {
       const product = entries[0];

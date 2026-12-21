@@ -74,3 +74,14 @@ for (const route of canonicalRoutes) {
 for (const id of ['product-selection','edge-selection','lite-selection','installation','getting-started','customer-tests','dashboard-sign-in','dashboard-subscriptions','documentation','demo-flagship','demo-permissions','install-n8n','install-claude','install-lite'])
   assert.ok(actions.has(id),id);
 console.log('Discovery audit passed for canonical pages, seven guides, offers, media and passive actions.');
+for (const [,link] of full.matchAll(/\]\((https:\/\/mcphersonai\.com\/[^)\s]+)\)/g)) {
+  const {pathname,hash} = new URL(link);
+  if (hash && canonicalRoutes.includes(pathname)) {
+    assert.ok(read(fileForRoute(pathname)).includes('id="'+hash.slice(1)+'"'), link);
+  }
+}
+for (const file of ['index.html','observa.html']) {
+  assert.ok(!read(file).includes('"@type":"Product"'),file+' must link to individual product offers');
+}
+assert.match(read('observa/openclaw.html'),/name="description" content="New OpenClaw setup and pairing are paused/);
+assert.doesNotMatch(read('observa/customer-tests.html'),/observa-lite (test pair|pair edge).* -- --profile/);
