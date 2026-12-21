@@ -484,6 +484,8 @@ const css=await readFile(join(root,'styles.css'),'utf8');
 for(const text of [':focus-visible','prefers-reduced-motion','@media (max-width: 760px)']) check(css.includes(text),'accessibility CSS missing '+text);
 const headers=await readFile(join(root,'_headers'),'utf8');
 for(const text of ["default-src 'self'","script-src 'self'","form-action 'self'","frame-ancestors 'none'",'X-Content-Type-Options: nosniff','X-Frame-Options: DENY','Referrer-Policy: strict-origin-when-cross-origin','Permissions-Policy:']) check(headers.includes(text),'header missing '+text);
+const policies = headers.match(/^\s*Content-Security-Policy:.*$/gmi) || [];
+check(policies.length === 1 && policies[0].trim() === "Content-Security-Policy: default-src 'self'; base-uri 'self'; connect-src 'self' https://app.mcphersonai.com/feedback; font-src 'self'; form-action 'self'; frame-ancestors 'none'; img-src 'self' data:; media-src 'self'; object-src 'none'; script-src 'self' https://static.cloudflareinsights.com/beacon.min.js/; style-src 'self' 'unsafe-inline'", 'unexpected hosting policy or beacon permissions');
 check(!/script-src[^;\n]*unsafe-inline/.test(headers),'unsafe script policy');
 check((await readFile(join(root,'robots.txt'),'utf8')).includes('Sitemap: https://mcphersonai.com/sitemap.xml'),'robots sitemap');
 check(pages.get('404.html').includes('<h1>Page not found.</h1>')&&pages.get('404.html').includes('noindex, follow'),'custom 404');
