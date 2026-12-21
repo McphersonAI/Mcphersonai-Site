@@ -6,7 +6,7 @@
   "type": "module",
   "scripts": {
     "build": "node scripts/build.mjs",
-    "test": "node scripts/audit.mjs",
+    "test": "node scripts/audit.mjs && node scripts/discovery-audit.mjs",
     "audit": "npm run build && npm test",
     "audit:browser": "node scripts/browser-audit.mjs",
     "audit:routes": "node scripts/route-audit.mjs",

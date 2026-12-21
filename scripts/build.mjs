@@ -1,3 +1,4 @@
+import { labelActions } from './actions.mjs';
 import { commercial, videos } from './commercial.mjs';
 import { communityPage, communityRoute } from './community-tree.mjs';
 import { discoveryFiles, readCommunityTree } from './discovery.mjs';
@@ -72,16 +73,44 @@ function enrichMetadata(html, fileName) {
   const tags = [];
   if (['/', '/observa', '/observa/edge', '/observa/lite'].includes(route)) {
     const products = ['Edge', 'Lite'].filter(name => !route.startsWith('/observa/') || route.endsWith(name.toLowerCase()));
-    const graph = products.map(name => ({
+    const origin = 'https://mcphersonai.com';
+    const detail = products.length === 1;
+    const publisher = {'@type':'Organization', name:'McPherson AI LLC', url:origin + '/'};
+    const entries = products.map(name => ({
+      '@id': origin + '/observa/' + name.toLowerCase() + '#software',
+      description: name === 'Edge'
+        ? 'Control supported AI agent actions with local permissions on enrolled workflow paths.'
+        : 'Independently compare a supported file or record with the expected result using an authorized source.',
+      brand: {'@type':'Brand', name:'McPherson AI'},
+      image: origin + (name === 'Edge' ? '/assets/video/permissions.jpg' : '/assets/video/flagship.png'),
       '@type': 'Product', name: 'Observa ' + name,
       url: 'https://mcphersonai.com/observa/' + name.toLowerCase(),
-      offers: tree.products.find(p=>p.name==='Observa '+name).editions.filter(plan => plan.availability === "InStock").map(plan => ({
+      ...(detail ? {offers: tree.products.find(p=>p.name==='Observa '+name).editions.filter(plan => plan.availability === "InStock").map(plan => ({
         '@type': 'Offer', name: name + ' ' + plan.name, description: plan.terms,
         url: plan.dashboard || 'https://mcphersonai.com/observa/install', priceCurrency: 'USD', price: plan.price, availability: 'https://schema.org/' + plan.availability,
         ...(plan.name === 'Standard' ? {priceSpecification: {'@type': 'UnitPriceSpecification',
           priceCurrency: 'USD', price: plan.price, billingDuration: 'P1M'}} : {})
-      }))
+      }))} : {})
     }));
+    // Only a single-product page represents a purchasable selection.
+    const graph = detail ? entries : [{
+      '@type':'ItemList', itemListElement: entries.map((item, i) =>
+        ({'@type':'ListItem', position:i+1, name:item.name, url:item.url,
+          description:item.description, image:item.image, item:{'@id':item['@id']}}))
+    }];
+    if (detail) {
+      const product = entries[0];
+      const lite = product.name === 'Observa Lite';
+      // Keep the package metadata and commercial terms on one entity.
+      if (lite) html = html.replace(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/,
+        (_, json) => {
+          Object.assign(product, {...JSON.parse(json), ...product});
+          return '';
+        });
+      Object.assign(product, {'@type':['Product','SoftwareApplication'], publisher,
+        applicationCategory:lite ? 'DeveloperApplication' : 'SecurityApplication',
+        operatingSystem:product.operatingSystem || 'macOS ARM64 (see runtime-specific compatibility)'});
+    }
     graph.push(...videos.filter(video => html.includes(new URL(video.contentUrl).pathname)));
     tags.push('<script type="application/ld+json">' + JSON.stringify({'@context':'https://schema.org','@graph':graph}) + '</script>');
   }
@@ -132,7 +161,7 @@ for (const relativePath of publicFiles) {
   if (relativePath.endsWith(".html")) {
     const source = commercial(await readFile(sourcePath, "utf8"));
     const page = relativePath === fileForRoute(communityRoute) ? communityPage(source, tree) : source;
-    await writeFile(destinationPath, enrichMetadata(renderPrimaryNav(page, relativePath), relativePath), "utf8");
+    await writeFile(destinationPath, enrichMetadata(labelActions(renderPrimaryNav(page, relativePath)), relativePath), "utf8");
   } else {
     await cp(sourcePath, destinationPath);
   }

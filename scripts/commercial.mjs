@@ -1,3 +1,4 @@
+import { guideLinks, lesson } from "./guides.mjs";
 import { readFileSync } from 'node:fs';
 
 import {status, anyOpen, offerCopy, totals, installationCopy} from './offerings.mjs';
@@ -12,7 +13,8 @@ const films = {
   permissions: ['What should it be allowed to do?',1080,1920,'jpg','PT23S','Edge Standard permissions in staging. No Design Pass purchase or production fulfillment.']
 };
 export const videos = Object.entries(films).map(([id,[name,width,height,ext,duration,description]]) => ({
-  '@type':'VideoObject',name,description,duration,width,height,transcript:transcript[id],
+  // Both website cuts first published with the R36 commercial release.
+  '@type':'VideoObject',uploadDate:'2026-12-19','@id':'https://mcphersonai.com/assets/video/'+id+'.mp4#video',name,description,duration,width,height,transcript:transcript[id],
   thumbnailUrl:'https://mcphersonai.com/assets/video/'+id+'.'+ext,
   contentUrl:'https://mcphersonai.com/assets/video/'+id+'.mp4'
 }));
@@ -21,7 +23,7 @@ function player(id) {
   const [name,w,h,ext] = films[id];
   const path = '/assets/video/' + id;
   return `<figure class="film ${id}">
-    <video controls playsinline preload="none" width="${w}" height="${h}" poster="${path}.${ext}" aria-label="${name}" aria-describedby="${id}-context">
+    <video data-cta="demo-${id}" controls playsinline preload="none" width="${w}" height="${h}" poster="${path}.${ext}" aria-label="${name}" aria-describedby="${id}-context">
       <source src="${path}.mp4" type="video/mp4">
       <track kind="captions" src="${path}.vtt" srclang="en" label="English">
       <a href="${path}.mp4">Open ${name}</a>
@@ -35,6 +37,8 @@ function player(id) {
 export function commercial(html) {
   const product = html.includes('id="plans">Edge plans') ? 'Edge' : html.includes('id="plans">Lite plans') ? 'Lite' : null;
   return html.replace(/href="https:\/\/app\.mcphersonai\.com\/?"/g, 'href="https://app.mcphersonai.com/account/signin"')
+    .replace("<!-- guides -->", guideLinks)
+    .replace(/<!-- lesson (.*?) -->/, (_, route) => lesson(route))
     .replaceAll('<!-- pass status -->',status)
     .replace('<!-- pass terms -->',offerCopy(product))
     .replace('<!-- combined -->',totals)

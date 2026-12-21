@@ -3,22 +3,22 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Customer test guide | McPherson AI</title>
-<meta name="description" content="Check the installed module, confirm an enrolled peer can read its source, and distinguish readiness from an observed business outcome.">
+<title>Test AI Agent Permissions and Workflow Verification | McPherson AI</title>
+<meta name="description" content="Run a disposable Shadow test or verify a fresh source read with Lite. Separate readiness, allowed actions and actual outcomes.">
 <link rel="canonical" href="https://mcphersonai.com/observa/customer-tests">
 <link rel="icon" href="/favicon.ico" type="image/x-icon">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/styles.css">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="McPherson AI">
-<meta property="og:title" content="Customer test guide | McPherson AI">
-<meta property="og:description" content="Check the installed module, confirm an enrolled peer can read its source, and distinguish readiness from an observed business outcome.">
+<meta property="og:title" content="Test AI Agent Permissions and Workflow Verification | McPherson AI">
+<meta property="og:description" content="Run a disposable Shadow test or verify a fresh source read with Lite. Separate readiness, allowed actions and actual outcomes.">
 <meta property="og:url" content="https://mcphersonai.com/observa/customer-tests">
 <meta property="og:image" content="https://mcphersonai.com/og-governance.png">
 <meta property="og:image:alt" content="McPherson AI — Observa Modular Governance">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Customer test guide | McPherson AI">
-<meta name="twitter:description" content="Check the installed module, confirm an enrolled peer can read its source, and distinguish readiness from an observed business outcome.">
+<meta name="twitter:title" content="Test AI Agent Permissions and Workflow Verification | McPherson AI">
+<meta name="twitter:description" content="Run a disposable Shadow test or verify a fresh source read with Lite. Separate readiness, allowed actions and actual outcomes.">
 <meta name="twitter:image" content="https://mcphersonai.com/og-governance.png">
 <script type="application/ld+json">{
   "@context": "https://schema.org",
@@ -40,8 +40,9 @@
 <main id="main" tabindex="-1">
 <section class="hero"><div class="wrap"><div class="hero-copy">
 <p class="eyebrow">Observa documentation</p><h1>Customer test guide</h1>
-<p class="lead">Check the installed module, confirm an enrolled peer can read its source, and distinguish readiness from an observed business outcome.</p><div class="cta-row"><a class="btn primary" href="/observa/install">Install and configure</a><a href="/observa/compatibility">Qualified test matrix</a></div></div></div>
+<p class="lead">Run a disposable Shadow test or verify a fresh source read with Lite. Separate readiness, allowed actions and actual outcomes.</p><div class="cta-row"><a class="btn primary" href="/observa/install">Install and configure</a><a href="/observa/compatibility">Qualified test matrix</a></div></div></div>
 </section>
+
 <section class="section" aria-labelledby="test-one-installation"><div class="wrap"><div class="section-head stacked">
 <h2 id="test-one-installation">Test one installation</h2></div>
 <p id="openclaw-notice"><strong>Pause OpenClaw setup and pairing.</strong> OpenClaw Edge 1.7.0 and 1.7.1 can fail the standalone test. Version 1.7.1 can also block membership and pairing commands. Pause new OpenClaw setup and pairing. Keep existing profiles, keys and receipts intact. If you see <code>TEST_PREFLIGHT_FAILED</code> or a request to reinstall the verified loop package, stop the affected workflow. Do not enable Guard or delete local state. <a href="/observa/support">Contact support</a> with your package version and the redacted error. The OpenClaw commands below are for reference only.</p>
@@ -57,23 +58,26 @@ node_modules/.bin/observa-claude test --name &quot;$NAME&quot;</code></pre>
 </section>
 <section class="section" aria-labelledby="enroll-a-source-for-optional-pairing"><div class="wrap"><div class="section-head stacked">
 <h2 id="enroll-a-source-for-optional-pairing">Enroll a source for optional pairing</h2></div>
-<p>Use a separate Lite home and choose the same physical source as the Edge route. Choose one of the following source commands. Use the specific invoice row on n8n or Claude. The OpenClaw file example is for reference only.</p>
-<pre><code>observa-lite connect-source &quot;$LITE_HOME&quot; file-sha256/1 &quot;$FILE&quot;
+<p><strong>Pause new pairing of n8n Edge 1.9.1 with Lite 0.6.2. A compatibility check can fail with LITE_APPLY_UNAVAILABLE. Use standalone tests and preserve existing profiles.</strong> Use a separate Lite home and choose the same physical source as the Edge route. Use the specific invoice row with Claude Edge 0.7.0 and <a href="/observa/install#claude-lite">Lite 0.6.1</a>.</p>
+<pre><code># Paused OpenClaw reference only
+# observa-lite connect-source &quot;$LITE_HOME&quot; file-sha256/1 &quot;$FILE&quot;
 observa-lite connect-source &quot;$LITE_HOME&quot; invoice-status/1 &quot;$INVOICE_DB&quot; &quot;$ROW_ID&quot;</code></pre>
-<p>Initiate pairing from either installation. From Lite, set EDGE_CTL and LITE_CTL to the trusted absolute executable paths. The OpenClaw profile selector below is for reference only. Substitute <code>--edge-home "$EDGE_HOME"</code> for n8n or <code>--name "$NAME"</code> for Claude in place of the profile selector.</p>
-<pre><code>observa-lite pair edge &quot;$LITE_HOME&quot; --edge-ctl &quot;$EDGE_CTL&quot; -- --profile &quot;$NAME&quot; --lite-ctl &quot;$LITE_CTL&quot;</code></pre>
+<p>Initiate pairing from either installation. From Lite, set EDGE_CTL and LITE_CTL to the trusted absolute executable paths. Use the configured Claude name. Keep OpenClaw and n8n pairing paused.</p>
+<pre><code>observa-lite pair edge &quot;$LITE_HOME&quot; --edge-ctl &quot;$EDGE_CTL&quot; -- --name &quot;$NAME&quot; --lite-ctl &quot;$LITE_CTL&quot;</code></pre>
 <p>Review both identities, the route, source and target before typing PAIR. Each Lite member has its own identity. Retrieve the selected ID with <code>observa-lite members "$LITE_HOME"</code>.</p></div>
 </section>
 <section class="section" aria-labelledby="reciprocal"><div class="wrap"><div class="section-head stacked">
 <h2 id="reciprocal">Check both directions</h2></div>
-<p>Run the n8n or Claude check with the selected Lite ID. OpenClaw checks are paused. With zero members the paired check returns UNPAIRED. With multiple members it requires an explicit member. Missing or inconsistent selection returns HOLD.</p>
+<p>Run the Claude check with the selected Lite ID. OpenClaw checks are paused. With zero members the paired check returns UNPAIRED. With multiple members it requires an explicit member. Missing or inconsistent selection returns HOLD.</p>
 <pre><code># OpenClaw reference only. Do not run while checks are paused.
 # observa-edge test pair --profile &quot;$NAME&quot; --member &quot;$ID&quot;
-observa-edge-n8n test pair --member &quot;$ID&quot;
+# Paused. Do not run.
+# observa-edge-n8n test pair --member &quot;$ID&quot;
 node_modules/.bin/observa-claude test pair --name &quot;$NAME&quot; --member &quot;$ID&quot;</code></pre>
-<p>Check back from Lite using the n8n or Claude selector. The OpenClaw example is for reference only.</p>
-<pre><code>observa-lite test pair &quot;$LITE_HOME&quot; --member &quot;$ID&quot; --edge-ctl &quot;$EDGE_CTL&quot; -- --profile &quot;$NAME&quot;
-# n8n selector: --edge-home &quot;$EDGE_HOME&quot;
+<p>Check back from Lite using the Claude selector.</p>
+<pre><code>observa-lite test pair &quot;$LITE_HOME&quot; --member &quot;$ID&quot; --edge-ctl &quot;$EDGE_CTL&quot; -- --name &quot;$NAME&quot;
+# Paused n8n selector: --edge-home &quot;$EDGE_HOME&quot;
+# Paused OpenClaw selector: --profile &quot;$NAME&quot;
 # Claude selector: --name &quot;$NAME&quot;</code></pre>
 <p>READY authenticates the live peer and a fresh read of the enrolled source. A configured check performs zero business dispatches. Its signed test receipt has a separate purpose from a business observation. Exit 0 means READY, 2 means HOLD or UNPAIRED, and 3 means UNKNOWN on paired tests.</p></div>
 </section>
@@ -82,6 +86,7 @@ node_modules/.bin/observa-claude test pair --name &quot;$NAME&quot; --member &qu
 <p>An isolated, owner-authorized Guard fixture can exercise one real ordinary action and one protected refusal. Review its disposable target and authorize only that run. Record the Edge completion or refusal, then independently compare Lite’s reading of the enrolled file or invoice. A refusal witness needs a fresh pre-action snapshot of the protected target.</p>
 <p>MATCH and MISMATCH describe the observed state against the expectation. An unavailable source or unverifiable relationship yields UNKNOWN. Even when the receipt matches, causal attribution remains UNKNOWN. Preserve the owner state when an admission is pending.</p></div>
 </section>
+<!-- guides -->
 </main>
 <footer class="site-footer"><div class="wrap">
 <a class="brand" href="/" aria-label="McPherson AI home"><span class="brand-mark" aria-hidden="true">M</span>McPherson <strong>AI</strong></a>

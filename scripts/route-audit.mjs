@@ -60,6 +60,9 @@ for (const route of allCanonical) {
   }
 }
 
+for (const route of allCanonical) {
+  await expectSingleRedirect((route === '/' ? '/index' : route) + '.html', route, [301,302,307,308]);
+}
 for (const [from, to] of slashRoutes) await expectSingleRedirect(from, to);
 for (const [from, to] of expandedLegacyRoutes) await expectSingleRedirect(from, to);
 await expectSingleRedirect(

@@ -234,7 +234,7 @@ try{
  check(await evaluate(`location.hash==='#tree-paired-source-n8n' && document.activeElement.id==='tree-paired-source-n8n'`),
    'no-JS Back returns to the prior step');
  for (const [id, install] of [
-  ['paired-result-n8n', '/observa/install#n8n'], ['lite-result-inventory', '/observa/install#lite'],
+  ['paired-result-claude-agent', '/observa/install#claude'], ['lite-result-inventory', '/observa/install#lite'],
   ['edge-result-n8n', '/observa/install#n8n']
  ]) {
   await navigate('/getting-started#tree-' + id);
@@ -253,7 +253,7 @@ try{
   check(await evaluate(`document.querySelector('${installSelector}').checkVisibility()
     && document.querySelector('${panel} .tree-action a[href="/observa/customer-tests#test-one-installation"]').checkVisibility()
     && document.documentElement.scrollWidth<=innerWidth+1`), 'keyboard confirmation reveals primary install and test actions: '+id);
-  if (id === 'paired-result-n8n') {
+  if (id === 'paired-result-claude-agent') {
    check(await evaluate(`document.querySelector('${panel} a[href="/observa/customer-tests#reciprocal"]').checkVisibility()`), 'paired path exposes reciprocal tests');
   }
  }
@@ -327,18 +327,18 @@ try{
    'return to a prior setup requires a new confirmation with JavaScript');
  // Follow the actual gated links into the existing install and test documents.
  for (const [href, path, fragment] of [
-  ['/observa/install#n8n', '/observa/install', '#n8n'],
+  ['/observa/install#claude', '/observa/install', '#claude'],
   ['/observa/customer-tests#reciprocal', '/observa/customer-tests', '#reciprocal']
  ]) {
-  await navigate('/getting-started#tree-paired-result-n8n');
+  await navigate('/getting-started#tree-paired-result-claude-agent');
   await evaluate(`(() => {
-   const disclosure = document.querySelector('#tree-paired-result-n8n .tree-confirm');
+   const disclosure = document.querySelector('#tree-paired-result-claude-agent .tree-confirm');
    const confirmation = disclosure.querySelector('input');
    if (!disclosure.open) disclosure.querySelector('summary').click();
    if (!confirmation.checked) confirmation.click();
   })()`);
   const available = await evaluate(`(() => {
-    const action = document.querySelector('#tree-paired-result-n8n a[href="${href}"]');
+    const action = document.querySelector('#tree-paired-result-claude-agent a[href="${href}"]');
     if (!action.checkVisibility()) return false;
     action.click();
     return true;
