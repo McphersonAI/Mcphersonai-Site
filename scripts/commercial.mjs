@@ -12,7 +12,8 @@ const films = {
   permissions: ['What should it be allowed to do?',1080,1920,'jpg','PT23S','Edge Standard permissions in staging. No Design Pass purchase or production fulfillment.']
 };
 export const videos = Object.entries(films).map(([id,[name,width,height,ext,duration,description]]) => ({
-  '@type':'VideoObject',name,description,duration,width,height,transcript:transcript[id],
+  // Both website cuts first published with the R36 commercial release.
+  '@type':'VideoObject',uploadDate:'2026-12-19','@id':'https://mcphersonai.com/assets/video/'+id+'.mp4#video',name,description,duration,width,height,transcript:transcript[id],
   thumbnailUrl:'https://mcphersonai.com/assets/video/'+id+'.'+ext,
   contentUrl:'https://mcphersonai.com/assets/video/'+id+'.mp4'
 }));

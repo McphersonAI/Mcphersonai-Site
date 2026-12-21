@@ -107,7 +107,7 @@ for (const [label,pattern] of [
   // A negated zero-impact statement is required; only positive claims are banned.
   if(label==='unearned universal claim'){
     check(!/universally safe|universally verified|independently audited|production-ready/.test(publicText),label);
-  }else { const scoped=label==='stale current version'?publicText.replace(/(Lite |observa-lite[@/]|Observa Basic · |"(?:lite|requiredVersion|softwareVersion|version)": "|(?:1\.9\.[01]|0\.7\.0|1\.7\.[01]) with )0\.6\.[12]\b/g,'$1LITE_MAINTENANCE').replace(baselineText,'EXACT_PUBLISHED_REFERENCE_WITH_LABELLED_HISTORY').replace(/<section class="section mist" aria-labelledby="historical-v018">[\s\S]*?<\/section>/g,'HISTORICAL_VERSION_CONTEXT'):publicText; check(!pattern.test(scoped),label+' in public output'); }
+  }else { const scoped=label==='stale current version'?publicText.replace(/(Lite |observa-lite[@/]|Observa Basic · |"(?:lite|requiredVersion|softwareVersion|version)": ?"|(?:1\.9\.[01]|0\.7\.0|1\.7\.[01]) with )0\.6\.[12]\b/g,'$1LITE_MAINTENANCE').replace(baselineText,'EXACT_PUBLISHED_REFERENCE_WITH_LABELLED_HISTORY').replace(/<section class="section mist" aria-labelledby="historical-v018">[\s\S]*?<\/section>/g,'HISTORICAL_VERSION_CONTEXT'):publicText; check(!pattern.test(scoped),label+' in public output'); }
 }
 check(!/(?:Lite |observa-lite[@/])0\.6\.0\b/.test(publicText) && !/(?:Claude Edge |observa-edge-basic-claude[@/])0\.6\.1\b/.test(publicText),'Lite Basic and Claude Standard version separation');
 check(!/\.ts\.net|:944[36]\b/i.test(publicText),'private endpoint in public output');
@@ -140,7 +140,8 @@ const installMarkdown = await readFile(join(root, 'observa/install.md'), 'utf8')
 
 const graph = JSON.parse(await readFile(join(root, 'observa/community.json'), 'utf8'));
 for (const product of ['Edge', 'Lite']) {
-  const offers = JSON.parse(home.match(/<script type="application\/ld\+json">(.*?)<\/script>/s)[1])['@graph']
+  const offers = [...pages.get('observa/'+product.toLowerCase()+'.html').matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)]
+    .flatMap(m=>JSON.parse(m[1])['@graph'] || [])
     .find(item => item.name === 'Observa ' + product).offers;
   const passes=offers.filter(item=>item.name.endsWith('Design Pass'));
   check(passes.length===Number(enabled(product)) && passes.every(o=>o.price===9.99 && o.url==='https://app.mcphersonai.com/account/signin'), product+' Pass status');
@@ -403,7 +404,7 @@ for (const [slug, packageName, version] of stablePackages) {
       return [];
     }
   });
-  check(nodes.some(node => ['SoftwareApplication', 'Product'].includes(node['@type']) &&
+  check(nodes.some(node => [node['@type']].flat().some(type => ['SoftwareApplication','Product'].includes(type)) &&
     node.name && node.identifier === packageName && node.url === 'https://mcphersonai.com/observa/' + slug &&
     (node.softwareVersion || node.version) === version), slug + ': structured product identity');
 }
