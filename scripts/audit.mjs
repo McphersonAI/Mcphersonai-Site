@@ -286,7 +286,7 @@ for (const [index, operation] of coverage.operations.entries()) {
     const [, name, version] = stablePackages.find(([slug]) => slug === id);
     check(target.description.includes(name + '@' + version) && target.description.includes(
       id === 'openclaw' ? 'Pause new OpenClaw setup and pairing.' : operation.operation === 'set_record_reviewed'
-        ? 'Optional pairing with Lite ' + (id === 'n8n' ? '0.6.2' : '0.6.1') : 'No paired Lite reader for this action.') &&
+        ? (id === 'n8n' ? 'LITE_APPLY_UNAVAILABLE' : 'Optional pairing with Lite 0.6.1') : 'No paired Lite reader for this action.') &&
       target.description.includes('production Standard installations pinned') && target.links.some(l => l.href === '/observa/' + id + '#protection'),
       operation.intent + ' install boundary for ' + option.label);
     qualified++;
@@ -312,9 +312,12 @@ for (const cmd of ['observa-edge-n8n-operations upgrade', 'observa-claude-tools 
 }
 for (const runtime of ['n8n','claude-agent','claude-messages']) {
   const paired = graph.nodes['paired-result-' + runtime];
-  const n8n = runtime === 'n8n';
-  check(paired.packages.includes('@mcpherson-ai/observa-lite@' + (n8n ? '0.6.2' : '0.6.1')) &&
-    paired.links.some(link => link.href === '/observa/install#' + (n8n ? 'lite' : 'claude-lite')),
+  if (runtime === 'n8n') {
+    check(paired.status === 'needs-input' && !paired.packages && paired.description.includes('LITE_APPLY_UNAVAILABLE'), 'n8n pairing paused');
+    continue;
+  }
+  check(paired.packages.includes('@mcpherson-ai/observa-lite@' + '0.6.1') &&
+    paired.links.some(link => link.href === '/observa/install#' + 'claude-lite'),
     'Runtime-specific Lite package and install link for ' + runtime);
 }
 const pairGuide = coverage.pairing;
