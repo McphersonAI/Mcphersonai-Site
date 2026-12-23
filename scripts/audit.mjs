@@ -96,13 +96,15 @@ check(createHash('sha256').update(baselineText).digest('hex')==='acfb9ddbf5d6ada
 const documents=await Promise.all(files.filter(f=>['.html','.js','.json','.css','.txt','.md','.xml'].includes(extname(f)))
   .map(async f=>[relative(root,f),await readFile(f,'utf8')]));
 const publicText=documents.map(([,body])=>body).join('\n');
-// Limit the Basic exception to known selector renderings. Extra occurrences fail the audit.
-const pairCounts=new Map([['llms.txt',1],['llms-full.txt',20],['getting-started.html',12],
+// Limit the Basic exception to known selector and guide renderings. Extra occurrences fail the audit.
+const pairCounts=new Map([['llms.txt',3],['llms-full.txt',28],['observa.html',1],
+  ['observa/install.html',4],['observa/install.md',4],['observa/n8n.html',2],['observa/customer-tests.html',1],
+  ['observa/pairing.html',1],['observa/compatibility.html',1],['observa/compatibility.md',1],['getting-started.html',12],
   ['observa/community.md',19],['observa/community.json',19]]);
 const versionText=documents.map(([path,body])=>{
   if(!pairCounts.has(path)) return body;
   let count=0;
-  const rest=body.replace(/(new Basic invoice pairing use Lite |Optional Basic pairing with Lite |@mcpherson-ai\/observa-lite@|(?:n8n · 1\.9\.1|Claude (?:Agent SDK|Messages API) · 0\.7\.0) with |"lite": ")0\.6\.3\b/g,(_,prefix)=>{
+  const rest=body.replace(/(For (?:new )?Basic invoice pairing use Lite |Optional Basic pairing with Lite |@mcpherson-ai\/observa-lite@|(?:n8n · 1\.9\.1|Claude (?:Agent SDK|Messages API) · 0\.7\.0) with |"lite": ")0\.6\.3\b/g,(_,prefix)=>{
     count++;
     return prefix+'BASIC_PAIR';
   });
@@ -311,9 +313,15 @@ check(qualified === 40, '40 verified routes across four surfaces');
 for (const [slug, name, version] of stablePackages) {
   check(coverage.pairing.stable[slug] === version, 'Community release identity ' + slug);
   for (const match of installMarkdown.matchAll(/npm install [^\n]+/g)) {
-    const priorLite = slug === 'lite' && (match[0].includes('openclaw@1.7.0') ||
-      installMarkdown.slice(0,match.index).trim().endsWith('separate prefix for this earlier Lite version.\n\n```sh'));
-    if (match[0].includes(name)) check(match[0].includes(name + '@' + (priorLite ? '0.6.1' : version)), 'install version ' + name);
+    if (!match[0].includes(name)) continue;
+    let expected = version;
+    if (slug === 'lite') {
+      const before = installMarkdown.slice(0,match.index).trim();
+      if (match[0].includes('openclaw@1.7.0')) expected = '0.6.1';
+      else if (before.endsWith('Use the same enrolled SQLite database and invoice row. Keep paid installations pinned.\n\n```sh') ||
+               before.endsWith('Only for an existing Basic invoice pair, run the following in that same prefix.\n\n```sh')) expected = '0.6.3';
+    }
+    check(match[0].split(/\s+/).includes(name + '@' + expected), 'install version ' + name);
   }
 }
 
@@ -332,7 +340,7 @@ for (const runtime of ['n8n','claude-agent','claude-messages']) {
   check(paired.status === 'recommended' && JSON.stringify(paired.packages) === JSON.stringify([edge,lite]) &&
     graph.nodes['paired-source-' + runtime].details.includes(lite) && paired.requirements.includes(lite) &&
     paired.guidance.some(step => step.includes('npm install') && step.endsWith(lite)) &&
-    paired.links.some(link => link.href === '/observa/install#' + (runtime === 'n8n' ? 'lite' : 'claude-lite')),
+    paired.links.some(link => link.href === '/observa/install#basic-invoice'),
     'Runtime-specific Lite package and install link for ' + runtime);
 }
 const pairGuide = coverage.pairing;

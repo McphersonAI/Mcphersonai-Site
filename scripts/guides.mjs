@@ -56,7 +56,7 @@ export const guides = {
       'As the service owner, follow the installation guide to discover and bind the exported workflow, node and test database to the selected invoice. Keep the profile in Shadow.',
       'With the stock launcher on PATH and OBSERVA_EDGE_HOME set to that owner’s state, run <code>observa-edge-n8n test</code>. Inspect the isolated fixture decisions before considering Guard.'
     ],
-    lesson:'A passing preview checks both decisions without writing the invoice. Other nodes and direct database writes are separate paths. Pause new n8n pairing with Lite pending compatibility verification.',
+    lesson:'A passing preview checks both decisions without writing the invoice. Other nodes and direct database writes are separate paths. For Basic invoice pairing use Lite 0.6.3 with n8n Edge 1.9.1 on the same enrolled database and row. Keep pairing with Lite 0.6.2 paused. Keep paid installations pinned.',
     more:['/observa/n8n#a-governed-invoice-review','Inspect the invoice binding']
   },
   'observa/claude': {

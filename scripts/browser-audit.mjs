@@ -328,6 +328,7 @@ try{
  // Follow the actual gated links into the existing install and test documents.
  for (const [href, path, fragment] of [
   ['/observa/install#claude', '/observa/install', '#claude'],
+  ['/observa/install#basic-invoice', '/observa/install', '#basic-invoice'],
   ['/observa/customer-tests#reciprocal', '/observa/customer-tests', '#reciprocal']
  ]) {
   await navigate('/getting-started#tree-paired-result-claude-agent');

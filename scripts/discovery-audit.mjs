@@ -29,6 +29,36 @@ assert.deepEqual(tree.products.flatMap(p=>p.runtimes.map(r=>[r.runtime,r.version
   ['OpenClaw','1.7.0','1.6.0','excluded'],
   ['Standalone','0.6.2','0.5.0',passStatus('Lite')]
 ]);
+// Verify the generated destinations as well as the selector data.
+const invoicePair = 'For Basic invoice pairing use Lite 0.6.3 with n8n Edge 1.9.1 or Claude Edge 0.7.0 (Agent SDK or Messages API).';
+assert.ok(readFileSync('README.md','utf8').includes(invoicePair));
+assert.ok(read('observa/install.md').includes('efd81f2003f2caacec1a8b3cc2c5bb235b2e9aa5d68c36f78dfef6a2417c96bc'));
+for (const path of ['observa.html','observa/compatibility.html','observa/compatibility.md',
+  'observa/pairing.html','observa/customer-tests.html','observa/install.html','observa/install.md',
+  'llms.txt','llms-full.txt','observa/n8n.html']) {
+  const body = read(path);
+  assert.ok(body.includes(path==='observa/n8n.html' ? invoicePair.split(' or Claude')[0]+'.' : invoicePair),path);
+  assert.doesNotMatch(body,/Pause new n8n pairing|keep OpenClaw and n8n pairing paused|Claude[^\n<]{0,100}Lite 0\.6\.1/i,path);
+  for (const old of body.matchAll(/observa-lite@0\.6\.1/g)) {
+    const context = body.slice(0,old.index);
+    assert.ok(/(?:openclaw@1\.7\.0 |Historical OpenClaw reference only\. Do not pair\. `|\bpaired-source-openclaw`[^#]*Pause new OpenClaw setup and pairing\.[^#]*\n- )@mcpherson-ai\/$/.test(context),path);
+  }
+}
+const installation = parse(read('observa/install.html'));
+const pairCommand = installation.querySelector('#claude-lite').nextElementSibling.text.replace(/<\/?code>/g,'');
+assert.ok(installation.querySelector('#claude-lite #basic-invoice'));
+assert.match(pairCommand,/^npm install --global --prefix .* @mcpherson-ai\/observa-lite@0\.6\.3$/);
+for (const id of ['n8n','claude-agent','claude-messages']) {
+  const result = tree.nodes['paired-result-'+id];
+  assert.ok(result.guidance.some(step=>step.endsWith(pairCommand)),id);
+  assert.ok(result.links.some(link=>link.href==='/observa/install#basic-invoice'),id);
+}
+const updateNotice = installation.querySelector('#basic-manual-update').nextElementSibling;
+assert.match(updateNotice.text,/Do not update a paid installation/);
+assert.match(updateNotice.nextElementSibling.nextElementSibling.nextElementSibling.text,
+  /existing program prefix.*observa-lite@0\.6\.3\nnpm ls --global/);
+assert.match(catalog,/Basic invoice pairing only .*observa-lite@0\.6\.3/);
+assert.match(read('observa/customer-tests.html'),/--edge-home .*OBSERVA_EDGE_HOME/);
 assert.ok(full.startsWith(catalog) && full.includes(read('observa/install.md')));
 assert.match(read('robots.txt'),/^Sitemap: https:\/\/mcphersonai\.com\/sitemap\.xml$/m);
 assert.equal(Object.keys(guides).length,7);

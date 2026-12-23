@@ -528,12 +528,12 @@ export function communityTree(matrix, install, lite, edges) {
     nodes['paired-result-' + id] = outcome('recommended', `Set up Edge for ${profile.label} and Lite`,
       'Preview the covered action with Edge, then use Lite to independently check the result in the linked source.',
       [
-        link('Install Edge', profile.installLink, 'install'), link('Install Lite', id.startsWith('claude') ? '/observa/install#claude-lite' : profiles.lite.installLink, 'install'), standalone,
+        link('Install Edge', profile.installLink, 'install'), link('Install Lite', '/observa/install#basic-invoice', 'install'), standalone,
         link('Enroll the matching source', tests + '#enroll-a-source-for-optional-pairing'),
         link('Run the reciprocal pairing checks', tests + '#reciprocal'), limits
       ],
       [
-        'For a fresh Basic pair, follow the guide to set up a separate Lite prefix. Use this exact Lite command in place of older examples: npm install --global --prefix "${OBSERVA_PREFIX:?Select your program prefix}" ' + pairedSpec(profile),
+        'For a fresh Basic pair, follow the guide to set up a separate Lite prefix. Use this exact Lite command: npm install --global --prefix "${OBSERVA_PREFIX:?Select your program prefix}" ' + pairedSpec(profile),
         'Start Edge in Shadow. Keep paid installations on their current versions.',
         'Run standalone tests, confirm the identities and binding locally, then pair and test in both directions. The readiness check dispatches zero business actions.',
         'Edge records the action and Lite records the observed result. Causal attribution remains unknown.'
