@@ -93,7 +93,24 @@ for(const [from,to] of legacyRoutes) {
 }
 const baselineText=await readFile(join(root,'assets/evidence/local-node-0.1.9/reference-baseline.txt'),'utf8');
 check(createHash('sha256').update(baselineText).digest('hex')==='acfb9ddbf5d6adadac1ae0f54141c5d7da8107e3e9dc93543a1dea67da6a8008','published baseline text identity');
-const publicText=(await Promise.all(files.filter(f=>['.html','.js','.json','.css','.txt','.md','.xml'].includes(extname(f))).map(f=>readFile(f,'utf8')))).join('\n');
+const documents=await Promise.all(files.filter(f=>['.html','.js','.json','.css','.txt','.md','.xml'].includes(extname(f)))
+  .map(async f=>[relative(root,f),await readFile(f,'utf8')]));
+const publicText=documents.map(([,body])=>body).join('\n');
+// Limit the Basic exception to known selector and guide renderings. Extra occurrences fail the audit.
+const pairCounts=new Map([['llms.txt',3],['llms-full.txt',28],['observa.html',1],
+  ['observa/install.html',4],['observa/install.md',4],['observa/n8n.html',2],['observa/customer-tests.html',1],
+  ['observa/pairing.html',1],['observa/compatibility.html',1],['observa/compatibility.md',1],['getting-started.html',12],
+  ['observa/community.md',19],['observa/community.json',19]]);
+const versionText=documents.map(([path,body])=>{
+  if(!pairCounts.has(path)) return body;
+  let count=0;
+  const rest=body.replace(/(For (?:new )?Basic invoice pairing use Lite |Optional Basic pairing with Lite |@mcpherson-ai\/observa-lite@|(?:n8n · 1\.9\.1|Claude (?:Agent SDK|Messages API) · 0\.7\.0) with |"lite": ")0\.6\.3\b/g,(_,prefix)=>{
+    count++;
+    return prefix+'BASIC_PAIR';
+  });
+  check(count===pairCounts.get(path),'Basic pairing version count in '+path);
+  return rest;
+}).join('\n');
 for (const [label,pattern] of [
  ['private local path',/\/Users\//],
  ['private Drive URL',/(?:docs|drive)\.google\.com/i], ['private key',/BEGIN [A-Z ]*PRIVATE KEY/],
@@ -107,7 +124,7 @@ for (const [label,pattern] of [
   // A negated zero-impact statement is required; only positive claims are banned.
   if(label==='unearned universal claim'){
     check(!/universally safe|universally verified|independently audited|production-ready/.test(publicText),label);
-  }else { const scoped=label==='stale current version'?publicText.replace(/(Lite |observa-lite[@/]|Observa Basic · |"(?:lite|requiredVersion|softwareVersion|version)": ?"|(?:1\.9\.[01]|0\.7\.0|1\.7\.[01]) with )0\.6\.[12]\b/g,'$1LITE_MAINTENANCE').replace(baselineText,'EXACT_PUBLISHED_REFERENCE_WITH_LABELLED_HISTORY').replace(/<section class="section mist" aria-labelledby="historical-v018">[\s\S]*?<\/section>/g,'HISTORICAL_VERSION_CONTEXT'):publicText; check(!pattern.test(scoped),label+' in public output'); }
+  }else { const scoped=label==='stale current version'?versionText.replace(/(Lite |observa-lite[@/]|Observa Basic · |"(?:lite|requiredVersion|softwareVersion|version)": ?"|(?:1\.9\.[01]|0\.7\.0|1\.7\.[01]) with )0\.6\.[12]\b/g,'$1LITE_MAINTENANCE').replace(baselineText,'EXACT_PUBLISHED_REFERENCE_WITH_LABELLED_HISTORY').replace(/<section class="section mist" aria-labelledby="historical-v018">[\s\S]*?<\/section>/g,'HISTORICAL_VERSION_CONTEXT'):publicText; check(!pattern.test(scoped),label+' in public output'); }
 }
 check(!/(?:Lite |observa-lite[@/])0\.6\.0\b/.test(publicText) && !/(?:Claude Edge |observa-edge-basic-claude[@/])0\.6\.1\b/.test(publicText),'Lite Basic and Claude Standard version separation');
 check(!/\.ts\.net|:944[36]\b/i.test(publicText),'private endpoint in public output');
@@ -286,7 +303,7 @@ for (const [index, operation] of coverage.operations.entries()) {
     const [, name, version] = stablePackages.find(([slug]) => slug === id);
     check(target.description.includes(name + '@' + version) && target.description.includes(
       id === 'openclaw' ? 'Pause new OpenClaw setup and pairing.' : operation.operation === 'set_record_reviewed'
-        ? (id === 'n8n' ? 'LITE_APPLY_UNAVAILABLE' : 'Optional pairing with Lite 0.6.1') : 'No paired Lite reader for this action.') &&
+        ? 'Optional Basic pairing with Lite 0.6.3' : 'No paired Lite reader for this action.') &&
       target.description.includes('production Standard installations pinned') && target.links.some(l => l.href === '/observa/' + id + '#protection'),
       operation.intent + ' install boundary for ' + option.label);
     qualified++;
@@ -296,9 +313,15 @@ check(qualified === 40, '40 verified routes across four surfaces');
 for (const [slug, name, version] of stablePackages) {
   check(coverage.pairing.stable[slug] === version, 'Community release identity ' + slug);
   for (const match of installMarkdown.matchAll(/npm install [^\n]+/g)) {
-    const priorLite = slug === 'lite' && (match[0].includes('openclaw@1.7.0') ||
-      installMarkdown.slice(0,match.index).trim().endsWith('separate prefix for this earlier Lite version.\n\n```sh'));
-    if (match[0].includes(name)) check(match[0].includes(name + '@' + (priorLite ? '0.6.1' : version)), 'install version ' + name);
+    if (!match[0].includes(name)) continue;
+    let expected = version;
+    if (slug === 'lite') {
+      const before = installMarkdown.slice(0,match.index).trim();
+      if (match[0].includes('openclaw@1.7.0')) expected = '0.6.1';
+      else if (before.endsWith('Use the same enrolled SQLite database and invoice row. Keep paid installations pinned.\n\n```sh') ||
+               before.endsWith('Only for an existing Basic invoice pair, run the following in that same prefix.\n\n```sh')) expected = '0.6.3';
+    }
+    check(match[0].split(/\s+/).includes(name + '@' + expected), 'install version ' + name);
   }
 }
 
@@ -312,12 +335,12 @@ for (const cmd of ['observa-edge-n8n-operations upgrade', 'observa-claude-tools 
 }
 for (const runtime of ['n8n','claude-agent','claude-messages']) {
   const paired = graph.nodes['paired-result-' + runtime];
-  if (runtime === 'n8n') {
-    check(paired.status === 'needs-input' && !paired.packages && paired.description.includes('LITE_APPLY_UNAVAILABLE'), 'n8n pairing paused');
-    continue;
-  }
-  check(paired.packages.includes('@mcpherson-ai/observa-lite@' + '0.6.1') &&
-    paired.links.some(link => link.href === '/observa/install#' + 'claude-lite'),
+  const lite = '@mcpherson-ai/observa-lite@0.6.3';
+  const edge = '@mcpherson-ai/observa-edge-' + (runtime === 'n8n' ? 'n8n@1.9.1' : 'basic-claude@0.7.0');
+  check(paired.status === 'recommended' && JSON.stringify(paired.packages) === JSON.stringify([edge,lite]) &&
+    graph.nodes['paired-source-' + runtime].details.includes(lite) && paired.requirements.includes(lite) &&
+    paired.guidance.some(step => step.includes('npm install') && step.endsWith(lite)) &&
+    paired.links.some(link => link.href === '/observa/install#basic-invoice'),
     'Runtime-specific Lite package and install link for ' + runtime);
 }
 const pairGuide = coverage.pairing;
@@ -331,7 +354,7 @@ check(pairGuide.checkEveryMember === true && pairGuide.onFailure === 'stop-and-p
 check(pairGuide.selection === 'exact-cohort' && pairGuide.productionStandardMigration === false, 'Pairing restrictions');
 check(pairGuide.routes.length === 4 && new Set(pairGuide.routes.map(r => r.runtime)).size === 4, 'Pairing runtime coverage');
 for (const route of pairGuide.routes) {
-  check(route.edge === pairGuide.stable[route.product] && route.lite === (route.product === 'n8n' ? '0.6.2' : '0.6.1') &&
+  check(route.edge === pairGuide.stable[route.product] && route.lite === (route.product === 'openclaw' ? '0.6.1' : '0.6.3') &&
     route.ownerConfirmationRequired && route.source === (route.product === 'openclaw' ? 'File SHA-256' : 'Invoice status'),
     'Pair selection for ' + route.runtime);
 }

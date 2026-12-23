@@ -90,7 +90,7 @@ export async function discoveryFiles(root, providedTree) {
   const packageSpecs = install.querySelectorAll('main pre code')
     .flatMap(code => [...code.text.matchAll(/(?:^|\s)(@mcpherson-ai\/[\w-]+@[\w.+-]+)/g)].map(m => m[1]))
     .filter(spec => !spec.includes('-rc.'));
-  if (new Set(packageSpecs).size !== 5 || offers.length !== 3) {
+  if (new Set(packageSpecs).size !== 6 || offers.length !== 3) {
     throw new Error('Review the discovery catalog against the installation guide and plan cards.');
   }
 
@@ -127,7 +127,7 @@ export async function discoveryFiles(root, providedTree) {
     ...offers,
     required(plans, '.grid + p').text,
     '### Public npm references for Basic',
-    Array.from(new Set(packageSpecs)).map(spec => (spec.includes('openclaw') ? '- Historical only. Setup and pairing paused. ' : spec.endsWith('lite@0.6.1') ? '- Claude Edge 0.7.0 invoice pairing only. ' : '- ') + '`' + spec + '`').join('\n'),
+    Array.from(new Set(packageSpecs)).map(spec => (spec.includes('openclaw') ? '- Historical only. Setup and pairing paused. ' : spec.endsWith('lite@0.6.1') ? '- Historical OpenClaw reference only. Do not pair. ' : spec.endsWith('lite@0.6.3') ? '- Basic invoice pairing only (n8n Edge 1.9.1 or Claude Edge 0.7.0). ' : '- ') + '`' + spec + '`').join('\n'),
     "### Stable installation limits\n\nChoose a bounded file operation, fixed non-elevated printf or an enrolled Slack, Telegram or WhatsApp tool on n8n, Claude Agent SDK or Claude Messages API. These runtimes support enrolled invoice review under Basic. Keep production Standard installations on their current exact versions. Active production-signed migration remains unverified. OpenClaw setup and pairing are paused. Earlier instructions are historical only. Use the matching stable versions listed above. Do not select next for pairing. Controlled messaging does not prove delivery. Historical n8n Meta acceptance ended in delivery failure 131031.",
     '## Documentation',
     [
