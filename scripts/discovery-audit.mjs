@@ -11,7 +11,24 @@ const catalog = read('llms.txt');
 const full = read('llms-full.txt');
 const tree = JSON.parse(read('observa/community.json'));
 assert.equal(tree.capabilities.length,47);
-assert.equal(tree.protection.pairing.routes.find(r=>r.product==='n8n').status,'paused');
+const passStatus = name => enabled(name) ? 'subject to Dashboard eligibility' : 'closed';
+const pairs = tree.protection.pairing;
+assert.deepEqual(pairs.routes.filter(r=>r.tier==='Basic').map(r=>[r.runtime,r.edge,r.lite,r.source]), [
+  ['n8n','1.9.1','0.6.3','Invoice status'],
+  ['Claude Agent SDK','0.7.0','0.6.3','Invoice status'],
+  ['Claude Messages API','0.7.0','0.6.3','Invoice status']
+]);
+assert.equal(pairs.routes.find(r=>r.product==='openclaw').status,'paused');
+assert.equal(pairs.stable.lite,'0.6.2');
+assert.match(pairs.instructions,/1\.9\.1 pairing with Lite 0\.6\.2 paused because of LITE_APPLY_UNAVAILABLE/);
+assert.equal(pairs.productionStandardMigration,false);
+assert.deepEqual(tree.products.flatMap(p=>p.runtimes.map(r=>[r.runtime,r.version,r.standardVersion,r.designPass])),[
+  ['n8n','1.9.1','1.8.0',passStatus('Edge')],
+  ['Claude Agent SDK','0.7.0','0.6.0',passStatus('Edge')],
+  ['Claude Messages API','0.7.0','0.6.0',passStatus('Edge')],
+  ['OpenClaw','1.7.0','1.6.0','excluded'],
+  ['Standalone','0.6.2','0.5.0',passStatus('Lite')]
+]);
 assert.ok(full.startsWith(catalog) && full.includes(read('observa/install.md')));
 assert.match(read('robots.txt'),/^Sitemap: https:\/\/mcphersonai\.com\/sitemap\.xml$/m);
 assert.equal(Object.keys(guides).length,7);
