@@ -146,6 +146,7 @@ export async function discoveryFiles(root, providedTree) {
       ['Testing standalone and paired installations', '/observa/customer-tests'],
       ['Release status and package history', '/releases'],
       ['Engineering Journal', '/engineering-journal'],
+      ['Building self-service governance through the Observa Wizard', '/engineering-journal/self-service-ai-governance-wizard'],
     ].map(([label, path]) => '- [' + label + '](' + origin + path + ')').join('\n'),
     '## Public GitHub resources',
     '- [McPherson AI on GitHub](https://github.com/McphersonAI)\n' +

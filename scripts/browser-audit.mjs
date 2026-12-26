@@ -107,7 +107,7 @@ try{
    await send('Input.dispatchKeyEvent',{type:'keyDown',key:'Enter',code:'Enter',windowsVirtualKeyCode:13,text:'\r'});
    await send('Input.dispatchKeyEvent',{type:'keyUp',key:'Enter',code:'Enter',windowsVirtualKeyCode:13});
    check(await evaluate(`document.activeElement.id==='main'`),'skip link focus transfer');
-   if(screenshots&&[390,1440].includes(width)&&(!args.commercial||['/','/observa','/observa/edge','/observa/lite','/getting-started','/pricing','/developers','/use-cases','/observa/support'].includes(route))){
+   if(screenshots&&[390,1440].includes(width)&&(!args.commercial||['/','/observa','/observa/edge','/observa/lite','/getting-started','/pricing','/developers','/use-cases','/observa/support','/engineering-journal','/engineering-journal/self-service-ai-governance-wizard'].includes(route))){
     await evaluate('document.activeElement.blur(); window.scrollTo(0,0)');
     await pause(await evaluate('document.querySelector("video") !== null') ? 1800 : 50);
     const metrics=await send('Page.getLayoutMetrics');
@@ -355,6 +355,31 @@ try{
  // Follow goal-first routes, gates and the local documentation filter.
  for (const width of [390,768,1440]) {
   await send('Emulation.setDeviceMetricsOverride',{width,height:900,deviceScaleFactor:1,mobile:width===390});
+  await navigate('/engineering-journal');
+  check(await evaluate(`(()=>{
+    const select=document.querySelector('#subject');
+    const visible=()=>[...document.querySelectorAll('.journal-entries article')].filter(a=>a.checkVisibility());
+    const total=visible().length;
+    if (!select.checkVisibility() || !total) return false;
+    for (const option of select.options) {
+      select.value=option.value;
+      select.dispatchEvent(new Event('change'));
+      if (!visible().length || document.documentElement.scrollWidth>innerWidth+1 ||
+          (option.value && !visible().every(a=>a.dataset.subject.split(' ').includes(option.value)))) return false;
+    }
+    select.value='self-service';
+    select.dispatchEvent(new Event('change'));
+    const link=document.querySelector('a[href="/engineering-journal/self-service-ai-governance-wizard"]');
+    if(!link?.checkVisibility())return false;
+    link.focus();
+    return document.activeElement===link;
+  })()`),width+'px Journal subject filters');
+  await enter();
+  await ready('/engineering-journal/self-service-ai-governance-wizard');
+  check(await evaluate(`document.querySelector('article [rel=author]').checkVisibility() &&
+    document.querySelector('article a[href="/pricing"]').checkVisibility() &&
+    document.querySelector('article a[href="/getting-started"]').checkVisibility()`), width+'px article byline and public next steps');
+  navigationClicks++;
   await navigate('/developers');
   check(await evaluate(`(()=>{
     const field=document.querySelector('#topic');

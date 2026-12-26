@@ -134,3 +134,41 @@ assert.ok(page('/observa/cli').querySelector('details#archive #identify-package'
 assert.ok(page('/observa/install').querySelector('details #openclaw'));
 assert.equal(page('/use-cases').querySelectorAll('.case-list article').length,9);
 console.log('Customer audit passed: navigation, plan order, inactive Edge previews, four invoice Pass paths, paused gates, tests, archive and guide discovery.');
+
+const articleUrl = '/engineering-journal/self-service-ai-governance-wizard';
+const journal = page('/engineering-journal');
+const articles = journal.querySelectorAll('.journal-entries article');
+const articleLinks = articles.map(a=>a.querySelector('h3 a').getAttribute('href'));
+const routes = canonicalRoutes.filter(path=>path.startsWith('/engineering-journal/'));
+assert.deepEqual([...articleLinks].sort(), [...routes].sort());
+const subjects = journal.querySelectorAll('#subject option').map(o=>o.getAttribute('value')).filter(Boolean);
+for (const subject of subjects) assert.ok(articles.some(a=>a.getAttribute('data-subject').split(' ').includes(subject)));
+let previousDate = '9999-12-31';
+for (const [i, route] of articleLinks.entries()) {
+  const entry = page(route);
+  const date = articles[i].querySelector('time').getAttribute('datetime');
+  assert.equal(date,entry.querySelector('article time').getAttribute('datetime'),route);
+  assert.ok(previousDate >= date,route+' date order');
+  previousDate=date;
+  assert.ok(center.querySelector('[aria-labelledby=journal] a[href="'+route+'"]'),route);
+}
+const wizard = page(articleUrl);
+const post=JSON.parse(wizard.querySelector('script[type="application/ld+json"]').innerHTML);
+assert.equal(post['@type'],'BlogPosting');
+assert.equal(post.url,wizard.querySelector('link[rel=canonical]').getAttribute('href'));
+assert.equal(post.headline,wizard.querySelector('h1').text);
+assert.equal(post.author.name,wizard.querySelector('[rel=author]').text);
+assert.equal(post.datePublished,wizard.querySelector('article time').getAttribute('datetime'));
+assert.ok(read('llms.txt').includes(post.url));
+for (const path of containingPlans.concat('/observa/lite')) {
+  const groups=page(path).querySelectorAll('.plan-options');
+  assert.equal(groups.length,path==='/pricing'?2:1);
+  for (const group of groups) {
+    assert.deepEqual(values(group,'a'),['Start free','Customize once','Subscribe to Standard']);
+    const [free,pass,monthly]=group.querySelectorAll('a').map(a=>a.getAttribute('href'));
+    assert.match(free,/^\/getting-started(#tree-(edge|verify)-runtime)?$/);
+    assert.equal(pass,'/observa/install#pass-setup');
+    assert.equal(monthly,'https://app.mcphersonai.com/account/signin');
+  }
+}
+console.log('Journal and purchase handoffs passed for all active pricing panels.');

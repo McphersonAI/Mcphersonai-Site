@@ -152,13 +152,24 @@ identities, enrollment and licensing terms of their editions.
 
 ### Weekly Engineering Journal articles
 
+At each website release, compare the existing editorial queue and recent weekly
+drafts with the live Journal and the source index. Match titles, slugs and
+publication dates. Record each disposition in the release handoff. Include
+only approved public editions, after verifying current product scope, author,
+disclosure boundaries and links. A pending article stays private and does
+not delay a separately qualified website release.
+
 Keep editorial source, queued topics, clearance records and working drafts outside
 the deployable tree. For a private founder-review candidate, copy the previous
 article page and replace its article element with
 `scripts/templates/journal-article.html`. Fill in the headline, ISO and display
-dates, and public article body. Update title, description, canonical and social
-metadata. Add a dated card to `engineering-journal.html` and the route to the
+publication dates, and public article body. Keep the edition date separate
+from publication. Preserve prior bylines, dates and URLs. Update title,
+description, canonical, social metadata and article structured data. Add
+the dated entry and appropriate subjects to `engineering-journal.html`,
+link related reading, and update the Developer Center, discovery resources,
 site contract, journal audit allowlist, sitemap and trailing-slash redirects.
+Check the mobile layout and verify the article and index after deployment.
 Run the production build and audits. Release a candidate only after approval of
 its public copy and the coordinated website deployment.
 

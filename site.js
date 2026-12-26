@@ -73,3 +73,22 @@
   });
   filterTopics();
 })();
+
+// The original article links and publication order are available without scripts.
+(() => {
+  const subjects = document.querySelector('[data-subjects]');
+  if (!subjects) return;
+  const select = subjects.querySelector('select');
+  const stories = document.querySelectorAll('.journal-entries article');
+  function filterArticles() {
+    let count = 0;
+    for (const story of stories) {
+      story.hidden = Boolean(select.value) && !story.dataset.subject.split(' ').includes(select.value);
+      if (!story.hidden) count++;
+    }
+    subjects.querySelector('[role=status]').textContent = count === 1 ? '1 article' : count + ' articles';
+  }
+  subjects.hidden = false;
+  select.addEventListener('change', filterArticles);
+  filterArticles();
+})();

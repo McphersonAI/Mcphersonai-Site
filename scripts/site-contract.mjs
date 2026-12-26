@@ -4,6 +4,7 @@ export const canonicalRoutes = [
   '/getting-started', '/docs', '/contact', '/privacy', '/terms', '/observa/cli',
   '/observa/pairing', '/observa/troubleshooting', '/observa/support', '/qsr-systems',
   '/observa/edge-basic', '/demos', '/releases', '/engineering-journal',
+  '/engineering-journal/self-service-ai-governance-wizard',
   '/engineering-journal/guardrails-vs-downstream-verification',
   '/engineering-journal/why-ai-agent-governance-should-not-be-metered',
   '/engineering-journal/when-an-agent-acts-but-loses-its-response',

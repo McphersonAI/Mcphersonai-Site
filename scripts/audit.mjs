@@ -423,6 +423,7 @@ check(edgeRecord.includes('openclaw plugins install clawhub:@mcphersonai/mcphers
 check(!/SHADOW ONLY|AUTHORITY NONE|ENFORCEMENT OFF/.test([...pages.values()].map(html=>match(html,/(<footer[\s\S]*?<\/footer>)/)).join('')), 'observer posture escaped into site-wide footer');
 // Only these articles may enter the website candidate. Publication requires founder clearance.
 const candidateJournalArticles = new Set([
+  '/engineering-journal/self-service-ai-governance-wizard',
   '/engineering-journal/why-a-deny-decision-isnt-enough',
   '/engineering-journal/guardrails-vs-downstream-verification',
   '/engineering-journal/why-ai-agent-governance-should-not-be-metered',
@@ -444,7 +445,7 @@ check(!/data-founding-application|Apply as a Founding Pilot|accepting a small nu
 check(evidence.includes('released and consumer-verified') && evidence.includes('reference-baseline-019') && evidence.includes('98.195') && evidence.includes('not a formal quiet-qualified benchmark') && evidence.includes('13/36') && evidence.includes('72,000'), 'released identity, representative baseline and retained historical limitations');
 check(getting.includes('--value-stdin') && !getting.includes('REPLACE_WITH_A_LOCAL_SECRET_24_PLUS_CHARACTERS') && getting.includes('2.45.7') && getting.includes('26.12.1') && getting.includes('26.13.0'), 'supported runtime and stdin-only secret contract');
 check(!/Policy Grid|Kill Grid|What[’']s Next/.test(evidence), 'removed roadmap on Resources');
-check(!primaryLinks.some(([href]) => href === '/engineering-journal'), 'Journal belongs under Resources');
+check(!primaryLinks.some(([href]) => href === '/engineering-journal'), 'Journal belongs under Developers');
 check(parse(evidence).querySelector('main nav[aria-label="Engineering resources"] a[href="/engineering-journal"]')?.text.trim() === 'Engineering Journal', 'Resources link to Engineering Journal');
 for(const command of ['observa pair --base-url','observa pair --api-url','observa request-access --api-url','observa request-status','observa inspect-workflow --file ./workflow.json','observa hosted-health','observa n8n-setup','observa diagnose','observa-local-node@0.1.9']) check(getting.includes(command),'Getting Started command missing '+command);
 check(!/pair --base-url[^\n<]*(?:--replace-existing|--api-url)/.test(getting),'mixed pairing flags');

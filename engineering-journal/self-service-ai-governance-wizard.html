@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Self-Service AI Agent Governance | Observa Wizard</title>
+<meta name="description" content="See how the Observa Wizard helps an owner review supported agent permissions and expected outcomes, then check delivery to an eligible installation.">
+<link rel="canonical" href="https://mcphersonai.com/engineering-journal/self-service-ai-governance-wizard">
+
+<link rel="icon" href="/favicon.ico" type="image/x-icon">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/styles.css">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="McPherson AI">
+<meta property="og:title" content="Self-Service AI Agent Governance | Observa Wizard">
+<meta property="og:description" content="See how the Observa Wizard helps an owner review supported agent permissions and expected outcomes, then check delivery to an eligible installation.">
+<meta property="og:url" content="https://mcphersonai.com/engineering-journal/self-service-ai-governance-wizard">
+<meta property="og:image" content="https://mcphersonai.com/og-governance.png">
+<meta property="og:image:alt" content="McPherson AI — governance for action-taking AI agents">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Self-Service AI Agent Governance | Observa Wizard">
+<meta name="twitter:description" content="See how the Observa Wizard helps an owner review supported agent permissions and expected outcomes, then check delivery to an eligible installation.">
+<meta name="twitter:image" content="https://mcphersonai.com/og-governance.png">
+<script src="/site.js" defer></script>
+<script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "Building self-service governance through the Observa Wizard",
+  "description": "See how the Observa Wizard helps an owner review supported agent permissions and expected outcomes, then check delivery to an eligible installation.",
+  "url": "https://mcphersonai.com/engineering-journal/self-service-ai-governance-wizard",
+  "mainEntityOfPage": "https://mcphersonai.com/engineering-journal/self-service-ai-governance-wizard",
+  "image": "https://mcphersonai.com/og-governance.png",
+  "datePublished": "2026-12-25",
+  "author": {
+    "@type": "Person",
+    "name": "Blake McPherson",
+    "url": "https://mcphersonai.com/about#founder"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "McPherson AI LLC",
+    "url": "https://mcphersonai.com/"
+  },
+  "articleSection": "Self-service governance",
+  "inLanguage": "en"
+}</script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap header-inner">
+<a class="brand" href="/" aria-label="McPherson AI home"><span class="brand-mark" aria-hidden="true">M</span>McPherson <strong>AI</strong></a>
+<button class="nav-toggle" type="button" data-nav-toggle aria-expanded="false" aria-controls="primary-nav">Menu</button>
+<nav id="primary-nav" class="site-nav" aria-label="Primary"><a href="/observa">Products</a><a href="/getting-started">Getting Started</a><a href="/docs">Documentation</a><a href="/engineering-journal">Engineering Journal</a><a href="https://app.mcphersonai.com">Dashboard</a></nav>
+</div>
+</header>
+<main id="main" tabindex="-1">
+<article aria-labelledby="article-title">
+<section class="hero"><div class="wrap"><div class="hero-copy">
+<p><a href="/engineering-journal">Engineering Journal</a></p>
+<h1 id="article-title">Building self-service governance through the Observa Wizard</h1>
+<p class="lead"><a rel="author" href="/about#founder">Blake McPherson</a> · December 23 edition<br>Published <time datetime="2026-12-25">December 25, 2026</time></p>
+</div></div></section>
+<div class="section"><div class="wrap"><div class="journal-prose">
+<p>I started building Observa around a problem that becomes more visible as AI agents move from answering questions to taking actions. A developer can write a workflow, but the person responsible for it still has two decisions to make. What may the agent do? What should the record show when the work is done?</p>
+<p>I want the person who owns the workflow to be able to answer those questions without starting another custom governance project for every installation. That is why I’m building the Observa Wizard as a shared way to configure two independent products, Edge and Lite.</p>
+<h2>Start with one invoice</h2>
+<p>Imagine I give an agent a tool that can mark an invoice reviewed. I want it to handle an ordinary invoice and leave a protected one alone. Before I look at a configuration file, I can already describe the two cases I want to test.</p>
+<p>In Edge, I’m deciding which request the enrolled tool may carry out. I can preview the decision in Shadow. In Lite, I’m choosing an authorized source and the fields that tell me whether the right record shows the expected status and revision. The first design is a permission policy. The second is a verification schema.</p>
+<p>In the <a href="/#completed">Observa demonstration</a>, a fictional invoice review is permitted and a second is refused in an isolated n8n example. Watch what happens to the records. The separate verification example shows three possible results. MATCH means the observed fields agree with the expectation. MISMATCH means a valid observation differs. UNKNOWN means there isn’t enough reliable evidence to decide. Even a match leaves open the question of who changed the record.</p>
+<p>The lab uses fictional data. The business system shown in the film is unavailable as a retail integration. Check the <a href="/observa/compatibility">supported tools and readers</a> for your setup before using the example as a guide.</p>
+<h2>What I check before I approve a design</h2>
+<p>I start with a Basic preset. If I need a supported change, the Wizard lets me review the design for an eligible installation. For Edge, I read the effective permissions and ask whether the protected invoice will still be refused. For Lite, I check which fields identify the invoice, its revision and its status. If I’ve mapped the wrong field, a perfectly readable result can still answer the wrong question.</p>
+<p>I also check the workspace and the installation receiving the change. A proposal can look plausible and still be wrong. Approval belongs to the owner.</p>
+<h2>Follow the change back to the installation</h2>
+<p>When I approve a configuration, I want to know whether the intended installation received the signed revision and acknowledged it. A saved form alone can’t tell me that. Enabling Guard remains a separate decision for the local owner.</p>
+<p>If the connection drops after approval, I go back to the same profile and check the original order before trying again. The previous valid design stays in effect until the installation acknowledges the replacement. If the delivery or billing status is unclear, <a href="/observa/support">contact support</a> before paying again.</p>
+<h2>Pay for the design you need</h2>
+<p>Basic is free and runs locally without an Observa account. A Design Pass costs $9.99 once for one eligible approved design you can reuse on the original installation. Standard costs $14.99 a month per eligible product installation for ongoing supported changes. Edge and Lite are purchased separately. Existing subscription terms remain in place.</p>
+<p>The current Edge Pass covers eligible invoice review policies on n8n, Claude Agent SDK and Claude Messages API. Lite has its own supported invoice mappings and version requirements. New OpenClaw setup and pairing are paused. Check the <a href="/pricing">current plan limits</a> before deciding whether one design will cover your workflow.</p>
+<p>My test for self-service is simple. Can someone who has never spoken to me start with a useful free result, understand what they approved and check it again on their own computer?</p>
+<p><a href="/getting-started">Try a Basic test</a> with one fictional workflow. Write down what should be allowed, what should be refused and what you expect to see in the record. Then check each answer.</p>
+</div></div></div>
+</article>
+<aside class="section mist" aria-labelledby="related"><div class="wrap read-col">
+<h2 id="related">Related reading</h2>
+<p><a href="/engineering-journal/guardrails-vs-downstream-verification">Guardrails versus independent downstream verification</a></p>
+<p><a href="/getting-started#dashboard-wizard">Review the Dashboard and Wizard instructions</a></p>
+</div></aside>
+</main>
+<footer class="site-footer"><div class="wrap">
+<a class="brand" href="/" aria-label="McPherson AI home"><span class="brand-mark" aria-hidden="true">M</span>McPherson <strong>AI</strong></a>
+<p class="footer-copy">Observa by McPherson AI</p>
+<nav class="launch-footer" aria-label="Footer"><a href="/modular-governance">Modular Governance</a><a href="/releases">Releases</a><a href="/docs">Documentation</a><a href="/getting-started">Getting Started</a><a href="/evidence">Evidence &amp; Trust</a><a href="/observa/support">Support</a><a href="/about">About</a><a href="/contact">Contact</a><a href="/privacy">Privacy</a><a href="/terms">Terms</a></nav>
+<div class="footer-bottom"><span>© <span data-current-year>2026</span> McPherson AI LLC · San Diego, CA</span></div>
+</div>
+</footer>
+</body>
+</html>
