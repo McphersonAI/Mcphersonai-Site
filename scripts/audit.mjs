@@ -101,13 +101,15 @@ for (const [label,pattern] of [
  ['private IPv4',/\b(?:10\.(?:\d{1,3}\.){2}\d{1,3}|192\.168\.\d{1,3}\.\d{1,3}|172\.(?:1[6-9]|2\d|3[01])\.\d{1,3}\.\d{1,3})\b/],
  ['stale current version',/\bv?0\.6\.(?!0\b)\d+\b|\bv?0\.7\.[23]\b|\b0\.1\.[678]\b/],
  ['obsolete licensing warning',/no declared software license/i],
- ['future placeholder',/coming soon|public roadmap/i],['legacy beta CTA',/Request Private Beta Access|Install the Free Plugin/],
+ ['unapproved future placeholder',/coming soon|public roadmap/i],['legacy beta CTA',/Request Private Beta Access|Install the Free Plugin/],
  ['unearned universal claim',/universally safe|universally verified|zero latency|zero technical impact|independently audited|production-ready/]
 ]) {
   // A negated zero-impact statement is required; only positive claims are banned.
   if(label==='unearned universal claim'){
     check(!/universally safe|universally verified|independently audited|production-ready/.test(publicText),label);
-  }else { const scoped=label==='stale current version'?publicText.replace(/(Lite |observa-lite[@/]|Observa Basic · |"(?:lite|requiredVersion|softwareVersion|version)": ?"|(?:1\.9\.[01]|0\.7\.0|1\.7\.[01]) with )0\.6\.[12]\b/g,'$1LITE_MAINTENANCE').replace(baselineText,'EXACT_PUBLISHED_REFERENCE_WITH_LABELLED_HISTORY').replace(/<section class="section mist" aria-labelledby="historical-v018">[\s\S]*?<\/section>/g,'HISTORICAL_VERSION_CONTEXT'):publicText; check(!pattern.test(scoped),label+' in public output'); }
+  }else { const scoped=label==='unapproved future placeholder'
+    ? publicText.replaceAll('<span class="coming-soon">Coming Soon</span>','')
+    : label==='stale current version'?publicText.replaceAll('Lite 0.6.3 is published.', 'Lite publication notice.').replaceAll('"publishedVersion": "0.6.3"', '"publishedVersion": "REVIEWED"').replace(/(Lite |observa-lite[@/]|Observa Basic · |"(?:lite|requiredVersion|passVersion|softwareVersion|version)": ?"|(?:1\.9\.[01]|0\.7\.0|1\.7\.[01]) with )0\.6\.[12]\b/g,'$1LITE_MAINTENANCE').replace(baselineText,'EXACT_PUBLISHED_REFERENCE_WITH_LABELLED_HISTORY').replace(/<section class="section mist" aria-labelledby="historical-v018">[\s\S]*?<\/section>/g,'HISTORICAL_VERSION_CONTEXT'):publicText; check(!pattern.test(scoped),label+' in public output'); }
 }
 check(!/(?:Lite |observa-lite[@/])0\.6\.0\b/.test(publicText) && !/(?:Claude Edge |observa-edge-basic-claude[@/])0\.6\.1\b/.test(publicText),'Lite Basic and Claude Standard version separation');
 check(!/\.ts\.net|:944[36]\b/i.test(publicText),'private endpoint in public output');
@@ -202,7 +204,7 @@ check(Boolean(feedback?.querySelector('textarea[required][maxlength="2000"][aria
   'Website feedback requires bounded input, explicit sending and a separate security route');
 
 check(Boolean(communityPage.querySelector('#primary-nav a[aria-current="page"][href="/getting-started"]')) &&
-  communityPage.querySelector('h1')?.text === 'Observa Community Tree',
+  communityPage.querySelector('h1')?.text === 'Start free with Observa' && communityPage.querySelector('#capabilities')?.text.includes('Community Tree'),
   'Getting Started current navigation and Community Tree branding');
 check(agentCatalog.includes('[Getting Started with the Community Tree](https://mcphersonai.com/getting-started)') &&
   communityGuide.includes('[Getting Started](https://mcphersonai.com/getting-started)'),
@@ -275,7 +277,7 @@ const coverage = graph.protection;
 check(coverage.status === 'stable' && coverage.operations.length === 10, 'Stable operation catalog');
 let qualified = 0;
 for (const [index, operation] of coverage.operations.entries()) {
-  const path = graph.nodes[graph.start].choices.find(c => c.label === operation.intent);
+  const path = graph.nodes.operations.choices.find(c => c.label === operation.intent);
   const options = graph.nodes[path.next].choices;
   const expected = ['n8n', 'Claude Agent SDK', 'Claude Messages API'];
   expected.push('OpenClaw');
@@ -304,7 +306,7 @@ for (const [slug, name, version] of stablePackages) {
 
 check(graph.standard?.status === 'stable' && graph.standard.additionalControls.length === 5 && graph.standard.additionalControls.every(item=>item.surface==='Claude Messages API') && graph.standard.messaging.includes('WhatsApp') && graph.standard.filesystem.includes('256 KiB'), 'Standard scoped permissions and runtime restrictions');
 for (const item of graph.standard.additionalControls) {
-  const choice = graph.nodes[graph.start].choices.find(c => c.label === item.label);
+  const choice = graph.nodes.operations.choices.find(c => c.label === item.label);
   check(graph.nodes[choice?.next]?.description.includes('Only the enrolled Claude Messages API'), 'Standard selection ' + item.label);
 }
 for (const cmd of ['observa-edge-n8n-operations upgrade', 'observa-claude-tools workflow upgrade', 'observa-edge upgrade --profile', 'observa-lite upgrade', 'observa-n8n-whatsapp configure']) {
@@ -356,16 +358,19 @@ for (const product of graph.products) {
 check(Object.keys(graph.nodes).filter(k=>k.startsWith('lite-result-')).sort().join(',')===
   'lite-result-inventory,lite-result-local', 'Expected inventory and local verification options');
 const graphCases = [
-  [['explore'], 'explore'],
+  [['control','catalog','explore'], 'explore'],
   [['control'], 'edge-runtime'],
-  [['verify'], 'lite-source'],
-  [['verify', 'inventory'], 'lite-host-inventory'],
-  [['verify', 'inventory', 'match', 'ready'], 'lite-result-inventory'],
-  [['verify', 'local', 'match', 'ready'], 'lite-result-local'],
-  [['verify', 'local', 'outside-scope'], 'outside-scope'],
-  [['verify', 'local', 'match', 'unavailable'], 'source-unavailable'],
-  [['verify', 'unknown'], 'unknown-source'],
-  [['verify', 'outside-scope'], 'outside-source'],
+  [['verify'], 'verify-runtime'],
+  [['verify','standalone','file'],'verify-file'],
+  [['verify','standalone','invoice'],'verify-invoice'],
+  [['verify','standalone','inventory'],'verify-inventory'],
+  [['verify','setup', 'inventory'], 'lite-host-inventory'],
+  [['verify','setup', 'inventory', 'match', 'ready'], 'lite-result-inventory'],
+  [['verify','setup', 'local', 'match', 'ready'], 'lite-result-local'],
+  [['verify','setup', 'local', 'outside-scope'], 'outside-scope'],
+  [['verify','setup', 'local', 'match', 'unavailable'], 'source-unavailable'],
+  [['verify','setup', 'unknown'], 'unknown-source'],
+  [['verify','setup', 'outside-scope'], 'outside-source'],
   [['control', 'openclaw', 'live-messaging'], 'outside-live-messaging'],
   [['both', 'openclaw', 'live-messaging'], 'outside-live-messaging'],
   [['control', 'other'], 'outside-scope'],

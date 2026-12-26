@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Observa Developer Center | Guides, Integrations and Releases | McPherson AI</title>
+<meta name="description" content="Find Observa installation guides, supported runtimes, CLI commands, configuration, security limits, verification evidence and release history.">
+<link rel="canonical" href="https://mcphersonai.com/developers">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="stylesheet" href="/styles.css">
+<script src="/site.js" defer></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap header-inner">
+<a class="brand" href="/" aria-label="McPherson AI home"><span class="brand-mark" aria-hidden="true">M</span>McPherson <strong>AI</strong></a>
+<button class="nav-toggle" type="button" data-nav-toggle aria-expanded="false" aria-controls="primary-nav">Menu</button>
+<nav id="primary-nav" class="site-nav" aria-label="Primary"></nav>
+</div>
+</header>
+<main id="main" tabindex="-1">
+<section class="hero compact-hero"><div class="wrap"><div class="hero-copy">
+<p class="eyebrow">Observa</p><h1>Developer Center</h1>
+<p class="lead">Install, configure and test supported AI workflows. Find the exact requirements for your runtime before making changes.</p>
+<div class="cta-row"><a class="btn dark" href="/observa/install">Installation guide</a><a href="/observa/compatibility">Compatibility matrix</a></div></div></div></section><div class="wrap directory" data-directory>
+<div class="directory-tools">
+<div hidden data-filter><label for="topic">Filter documentation</label>
+<input id="topic" type="search" placeholder="Try n8n, CLI or recovery" autocomplete="off">
+<p role="status"></p></div>
+<nav aria-label="Developer Center topics">
+<a href="#start">Getting Started</a>
+<a href="#integrations">Runtime Integrations</a>
+<a href="#configuration">Configuration</a>
+<a href="#reference">Technical Reference</a>
+<a href="#security">Security and Trust</a>
+<a href="#journal">Engineering Journal</a>
+<a href="#maintenance">Releases and Maintenance</a>
+<a href="#archive">Historical Archive</a>
+</nav></div>
+<div class="topics">
+<section aria-labelledby="start" data-topic>
+<h2 id="start">Getting Started</h2>
+<p>Set up one product, run a disposable test and inspect the result.</p>
+<ul>
+<li><a href="/observa/install">Install Edge or Lite</a></li>
+<li><a href="/observa/compatibility#qualified-installations">Check host and runtime prerequisites</a></li>
+<li><a href="/observa/customer-tests#test-one-installation">First local tests and expected results</a></li>
+<li><a href="/getting-started#dashboard-wizard">Dashboard and Wizard</a></li>
+<li><a href="/observa/pairing">Pairing and access requirements</a></li>
+<li><a href="/observa/troubleshooting">Troubleshoot a missing result</a></li>
+</ul></section>
+<section aria-labelledby="integrations" data-topic>
+<p class="eyebrow">Check availability</p><h2 id="integrations">Runtime Integrations</h2>
+<p>Match the application that runs the tool or choose a standalone reader.</p>
+<ul>
+<li><a href="/observa/n8n">n8n · stock webhook workflows</a></li>
+<li><a href="/observa/claude#protection">Claude Agent SDK · registered MCP tool</a></li>
+<li><a href="/observa/claude#an-application-owned-tool">Claude Messages API · application executor</a></li>
+<li><a href="/observa/lite#choose-a-supported-source">Standalone Lite · supported sources</a></li>
+<li><a href="/observa/openclaw">OpenClaw · new setup and pairing paused</a></li>
+</ul></section>
+<section aria-labelledby="configuration" data-topic>
+<h2 id="configuration">Configuration</h2>
+<p>Review effective permissions and source access before approval.</p>
+<ul>
+<li><a href="/observa/edge#upcoming-controls">Workflow permissions and operation controls</a></li>
+<li><a href="/observa/edge#start-in-shadow">Shadow preview and Guard enforcement</a></li>
+<li><a href="/getting-started#dashboard-wizard">Policy configuration and signing</a></li>
+<li><a href="/observa/lite#read-the-receipt">Verification schemas and signed receipts</a></li>
+<li><a href="/observa/install#pass-setup">Design Pass · eligible installations</a></li>
+<li><a href="/observa/install#standard-setup">Standard · supported profile changes</a></li>
+</ul></section>
+<section aria-labelledby="reference" data-topic>
+<h2 id="reference">Technical Reference</h2>
+<p>Look up a command, package, supported version or operation.</p>
+<ul>
+<li><a href="/docs#stable-guides">Stable product documentation</a></li>
+<li><a href="/observa/cli#current-commands">CLI commands by product</a></li>
+<li><a href="/observa/compatibility">Compatibility matrix and platform requirements</a></li>
+<li><a href="/getting-started#capabilities">Operation catalog and workflow filters</a></li>
+<li><a href="/releases#standard-release">Supported package names and versions</a></li>
+<li><a href="/observa/licensing">Licensing for personal, agency and commercial use</a></li>
+<li><a href="/llms.txt">AI documentation index</a></li>
+<li><a href="/observa/community.json">Community Tree JSON</a></li>
+</ul></section>
+<section aria-labelledby="security" data-topic>
+<h2 id="security">Security and Trust</h2>
+<p>Understand where enforcement ends and what independent observation can establish.</p>
+<ul>
+<li><a href="/modular-governance">Local architecture and membership</a></li>
+<li><a href="/trust#data-boundary">Local data handling</a></li>
+<li><a href="/trust#credentials">Authentication and credentials</a></li>
+<li><a href="/evidence#limitations">Independent verification and limits</a></li>
+<li><a href="/evidence#methodology">Evidence methodology and benchmarks</a></li>
+<li><a href="/evidence#edge-basic-evidence">Qualification reports and scope</a></li>
+<li><a href="/trust#security-contact">Report a security concern privately</a></li>
+</ul></section>
+<section aria-labelledby="journal" data-topic>
+<h2 id="journal">Engineering Journal</h2>
+<p>Read the engineering decisions behind the product and apply them to a sample workflow.</p>
+<ul>
+<li><a href="/engineering-journal">All journal entries</a></li>
+<li><a href="/engineering-journal/guardrails-vs-downstream-verification">Agent guardrails versus independent verification</a></li>
+<li><a href="/engineering-journal/why-ai-agent-governance-should-not-be-metered">Why local governance is unmetered</a></li>
+<li><a href="/engineering-journal/when-an-agent-acts-but-loses-its-response">Recovering after a lost response</a></li>
+<li><a href="/engineering-journal/building-modular-ai-governance">Modular governance architecture</a></li>
+<li><a href="/engineering-journal/why-a-deny-decision-isnt-enough">Why a deny decision is insufficient</a></li>
+<li><a href="/trust#practice">AI security and prompt injection example</a></li>
+</ul></section>
+<section aria-labelledby="maintenance" data-topic>
+<p class="eyebrow">Version specific</p><h2 id="maintenance">Releases and Maintenance</h2>
+<p>Choose updates manually. Preserve paid versions and check both sides of any pairing.</p>
+<ul>
+<li><a href="/releases">Release notes and known limitations</a></li>
+<li><a href="/releases#standard-release">Package verification and checksums</a></li>
+<li><a href="/observa/compatibility#membership-and-selection">Compatibility and pairing changes</a></li>
+<li><a href="/observa/install#rollback-and-recovery">Basic updates, rollback and recovery</a></li>
+<li><a href="/observa/customer-tests#openclaw-notice">OpenClaw setup and pairing hold</a></li>
+<li><a href="/observa/support">Troubleshooting and support</a></li>
+</ul></section>
+<section aria-labelledby="archive" data-topic>
+<p class="eyebrow">Historical only</p><h2 id="archive">Historical Archive</h2>
+<p>For older installations and past evaluations only. Do not use these instructions for a new setup.</p>
+<ul>
+<li><a href="/observa#legacy-packages">Earlier observer packages</a></li>
+<li><a href="/observa/edge-basic">OpenClaw Edge Basic beta</a></li>
+<li><a href="/docs#edge-basic-docs">Beta guides and retired integrations</a></li>
+<li><a href="/evidence#historical-v018">Previous qualification reports</a></li>
+<li><a href="/observa/cli#identify-package">Observer commands</a></li>
+<li><a href="/getting-started#edge-basic">Superseded installation guidance</a></li>
+<li><a href="/releases#observer-releases">Earlier releases and package identities</a></li>
+<li><a href="/white-paper">Infrastructure white paper</a></li>
+<li><a href="/when-the-agent-acts">When the agent acts</a></li>
+</ul></section>
+</div></div>
+</main>
+<footer class="site-footer"><div class="wrap">
+<a class="brand" href="/" aria-label="McPherson AI home"><span class="brand-mark" aria-hidden="true">M</span>McPherson <strong>AI</strong></a>
+<p class="footer-copy">Observa by McPherson AI</p>
+<nav class="launch-footer" aria-label="Footer"></nav>
+<div class="footer-bottom"><span>© <span data-current-year>2026</span> McPherson AI LLC · San Diego, CA</span></div>
+</div>
+</footer>
+</body>
+</html>

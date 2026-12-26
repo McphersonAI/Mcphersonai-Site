@@ -1,7 +1,8 @@
-import { guideLinks, lesson } from "./guides.mjs";
+import { guideLinks, lesson, useCaseSections } from "./guides.mjs";
+import { planSection, overview } from './pricing.mjs';
 import { readFileSync } from 'node:fs';
 
-import {status, anyOpen, offerCopy, totals, installationCopy} from './offerings.mjs';
+import {status, totals, installationCopy, litePublication} from './offerings.mjs';
 
 const read = file => readFileSync(new URL('../assets/video/' + file, import.meta.url), 'utf8').trim();
 const transcript = {
@@ -35,16 +36,16 @@ function player(id) {
 }
 
 export function commercial(html) {
-  const product = html.includes('id="plans">Edge plans') ? 'Edge' : html.includes('id="plans">Lite plans') ? 'Lite' : null;
   return html.replace(/href="https:\/\/app\.mcphersonai\.com\/?"/g, 'href="https://app.mcphersonai.com/account/signin"')
     .replace("<!-- guides -->", guideLinks)
+    .replace("<!-- use cases -->", useCaseSections)
     .replace(/<!-- lesson (.*?) -->/, (_, route) => lesson(route))
     .replaceAll('<!-- pass status -->',status)
-    .replace('<!-- pass terms -->',offerCopy(product))
+    .replaceAll('<!-- publication -->', litePublication ? '<p class="scope-note">'+litePublication+'</p>' : '')
+    .replaceAll(/<!-- plans (Edge|Lite) -->/g, (_, product) => planSection(product))
+    .replaceAll('<!-- overview -->',overview())
     .replace('<!-- combined -->',totals)
     .replace('<!-- pass setup -->',installationCopy())
-    .replace('class="card pass-plan"',anyOpen?'class="card pass-plan plan-standard"':'class="card pass-plan"')
-    .replace('class="card standard-plan"',anyOpen?'class="card standard-plan"':'class="card standard-plan plan-standard"')
     .replace('<!-- flagship -->', `<section id="demo" class="section mist" aria-labelledby="completed"><div class="wrap">
       <p class="eyebrow">Observa Flagship · 2 min 7 sec</p><h2 id="completed">One invoice, two answers</h2>
       <div class="film-row"><div><p>May the workflow mark invoice 0195 reviewed? Edge previews the decision in Shadow and enforces it in Guard. The second request, for 0228, is refused.</p>

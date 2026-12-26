@@ -48,6 +48,7 @@ window.OBSERVA_STABLE_RELEASE = Object.freeze({
     },
     "lite": {
       "name": "@mcpherson-ai/observa-lite",
+      "publishedVersion": "0.6.3",
       "version": "0.6.2",
       "sha256": "0ca00f61f915839fc27415fb0673fd3749652263b43b4662e146e38d9628cd93",
       "integrity": "sha512-tKPGCjwmuMf2VINyuOSNabtqbear451Lv6memYQQZ9hfklfH2ffyWrYA96nfT2TxpuGiO8BMr2SHpr3WeCOZPw=="

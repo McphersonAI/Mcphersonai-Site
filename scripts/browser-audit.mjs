@@ -107,7 +107,7 @@ try{
    await send('Input.dispatchKeyEvent',{type:'keyDown',key:'Enter',code:'Enter',windowsVirtualKeyCode:13,text:'\r'});
    await send('Input.dispatchKeyEvent',{type:'keyUp',key:'Enter',code:'Enter',windowsVirtualKeyCode:13});
    check(await evaluate(`document.activeElement.id==='main'`),'skip link focus transfer');
-   if(screenshots&&[390,1440].includes(width)&&(!args.commercial||['/','/observa','/observa/edge','/observa/lite','/getting-started'].includes(route))){
+   if(screenshots&&[390,1440].includes(width)&&(!args.commercial||['/','/observa','/observa/edge','/observa/lite','/getting-started','/pricing','/developers','/use-cases','/observa/support'].includes(route))){
     await evaluate('document.activeElement.blur(); window.scrollTo(0,0)');
     await pause(await evaluate('document.querySelector("video") !== null') ? 1800 : 50);
     const metrics=await send('Page.getLayoutMetrics');
@@ -152,6 +152,8 @@ try{
    for (const id of ['flagship','permissions']) {
      const result = await evaluate(`(async () => {
        const v = document.querySelector('.${id} video');
+       const disclosure = v.closest('details');
+       if (disclosure && !disclosure.open) disclosure.querySelector('summary').click();
        const lazy = v.readyState === 0 && v.paused && !v.autoplay && v.preload === 'none';
        v.focus();
        const keyboard = document.activeElement === v && v.controls && v.playsInline;
@@ -188,7 +190,7 @@ try{
  await send('Emulation.setDeviceMetricsOverride',{width:390,height:844,deviceScaleFactor:1,mobile:true});
  for(const route of [...entryRoutes,'/founding']){
   await navigate(route);
-  check(await evaluate(`document.querySelector('#primary-nav').getClientRects().length>0&&document.documentElement.scrollWidth<=innerWidth+1`),'no-JS navigation/layout');
+  check(await evaluate(`document.querySelector('#primary-nav').getClientRects().length>0&&!document.querySelector('[data-nav-toggle]').checkVisibility()&&document.documentElement.scrollWidth<=innerWidth+1`),'no-JS navigation/layout');
   if(route==='/founding')check(await evaluate(`!document.querySelector('[data-founding-application]')`),'no-JS application remains paused');
  }
 
@@ -350,6 +352,92 @@ try{
      'paired outcome reaches unchanged documentation: '+href);
   }
  }
+ // Follow goal-first routes, gates and the local documentation filter.
+ for (const width of [390,768,1440]) {
+  await send('Emulation.setDeviceMetricsOverride',{width,height:900,deviceScaleFactor:1,mobile:width===390});
+  await navigate('/developers');
+  check(await evaluate(`(()=>{
+    const field=document.querySelector('#topic');
+    const search=value=>{field.value=value;field.dispatchEvent(new Event('input'));};
+    search('claude');
+    const entries=[...document.querySelectorAll('[data-topic] li')].filter(n=>n.checkVisibility());
+    if(entries.length!==2 || entries.some(li=>!li.textContent.includes('Claude'))) return false;
+    search('unknown-guide-example');
+    if(!document.querySelector('[data-filter] [role=status]').textContent.startsWith('No results'))return false;
+    document.querySelector('.directory-tools a[href="#archive"]').click();
+    return !field.value && document.querySelector('#archive').checkVisibility()
+      && document.documentElement.scrollWidth<=innerWidth+1;
+  })()`),width+'px local Developer Center filter, reset and archive');
+  await navigate('/pricing');
+  check(await evaluate(`(()=>{
+    const block=document.querySelector('[data-plans="Edge"]');
+    const table=document.querySelector('.plan-comparison');
+    return (innerWidth<760 || table.scrollWidth<=table.clientWidth+1) &&
+      block.querySelectorAll('[data-preview]').length===2 &&
+      !document.querySelector('[data-plans="Lite"] [data-preview], [data-preview] a, [data-preview] button') &&
+      [...block.querySelectorAll('article')].every(a=>a.checkVisibility() && a.getBoundingClientRect().right<=innerWidth+1) &&
+      block.querySelector('[data-cta="edge-standard"]').href==='https://app.mcphersonai.com/account/signin';
+  })()`),width+'px Edge planned rows, Lite exclusion and owner destination');
+  await navigate('/getting-started');
+  check(await evaluate(`(()=>{
+    const choose=(name,value)=>{
+      const field=document.querySelector('#capabilities [name="'+name+'"]');
+      field.value=value;
+      field.dispatchEvent(new Event('change',{bubbles:true}));
+      return [...document.querySelectorAll('#capabilities .matches details:not([hidden])')];
+    };
+    const pass=choose('plan','Design Pass');
+    if(pass.length!==4 || !pass.every(r=>/invoice/i.test(r.innerText))) return false;
+    const lite=choose('product','Lite');
+    if(lite.length!==1 || lite[0].innerText.includes('file or invoice'))return false;
+    choose('product','Edge');
+    if(choose('runtime','OpenClaw').length) return false;
+    choose('runtime','n8n');
+    if(choose('need','File and workspace permissions').length) return false;
+    if(choose('plan','Standard').length!==4)return false;
+    if(choose('need','Business workflows').length!==1)return false;
+    choose('runtime','');
+    const liteStandard=choose('product','Lite');
+    return liteStandard.length===1 && liteStandard[0].innerText.includes('Invoice field mapping')
+       && !liteStandard[0].innerText.includes('file or invoice');
+  })()`),width+'px Design Pass and Standard operation filters');
+  for(const path of [
+    ['edge-runtime','edge-n8n','design-n8n'],
+    ['edge-runtime','edge-claude-agent','route-2-2'],
+    ['edge-runtime','edge-claude-messages','route-9-3'],
+    ['verify-runtime','verify-task','verify-file'],
+    ['verify-runtime','verify-task','design-lite']
+  ]){
+    await navigate('/getting-started#tree-objective');
+    let from='objective';
+    for(const to of path){
+      const clicked=await evaluate(`(()=>{
+        const a=document.querySelector('#tree-${from} a[href="#tree-${to}"]');
+        if(!a?.checkVisibility())return false;
+        a.focus();return true;
+      })()`);
+      check(clicked,width+'px visible guide step '+from+' to '+to);
+      if(!clicked)break;
+      await enter();
+      await pause(65);
+      check(await evaluate(`document.activeElement.id==='tree-${to}' &&
+        document.documentElement.scrollWidth<=innerWidth+1`),width+'px guide focus and width '+to);
+      from=to;
+    }
+    check(await evaluate(`(()=>{
+      const result=document.querySelector('.tree-panel:target');
+      const disclosure=result?.querySelector('.tree-confirm');
+      if(!disclosure || !result.querySelector('.test-note') || disclosure.open)return false;
+      disclosure.querySelector('summary').click();
+      const action=disclosure.querySelector('.tree-action a');
+      if(action.checkVisibility())return false;
+      disclosure.querySelector('input').click();
+      return action.checkVisibility() && action.pathname==='/observa/install' &&
+        document.documentElement.scrollWidth<=innerWidth+1;
+    })()`),width+'px install gate '+from);
+  }
+ }
+
  // Test browser behavior against a disposable response fixture. Never post to the live queue.
  await navigate('/getting-started#feedback');
  const receipt = '981659bb-5397-4aa6-8e1e-55ec2d3db956';

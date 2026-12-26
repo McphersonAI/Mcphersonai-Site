@@ -47,38 +47,48 @@
 </div>
 </header>
 <main id="main" tabindex="-1">
-<section class="hero"><div class="wrap"><div class="hero-copy">
-<p class="eyebrow">Observa Basic · 0.6.2</p><h1>Observa Lite</h1>
-<p class="lead">Did an invoice actually change? Choose a supported source you’re authorized to read. Lite compares the expected value with a fresh observation. Use it independently, without Edge or an external business application.</p><div class="cta-row"><a class="btn primary" href="/observa/install">Installation guide</a><a href="/observa/customer-tests">Customer tests</a></div></div></div>
-</section>
-<!-- lesson observa/lite -->
-
-<section class="section" aria-labelledby="protection"><div class="wrap"><h2 id="protection">Check one result</h2><p>Start with a bundled check for a file, invoice or inventory record. For a fictional invoice, expect REVIEWED. A fresh read of NEW returns MISMATCH. If the evidence is too old, UNKNOWN means you need more evidence. Even MATCH cannot establish who changed the record.</p><p><a href="/observa/install#lite">Install Lite Basic</a> and <a href="/observa/customer-tests#test-one-installation">test your source</a>. Look for a signed sample read before interpreting the result.</p><p>Keep existing Standard installations pinned to Lite 0.5.0. Production migration remains unverified.</p></div></section>
-
-<section class="section mist" aria-labelledby="plans"><div class="wrap"><h2 id="plans">Lite plans</h2><p><!-- pass terms -->
-<p>Start free with a bundled verification schema. With Standard, the Wizard lets you map the ID, revision and status fields of a supported invoice source. Review and approve the schema before your installation receives it.</p><p>Lite 0.6.2 is available for Basic. Lite Standard costs $14.99 per month per installation and includes seven days of ordinary local evidence. Lite Standard is available for eligible installations. <!-- pass status --> <a data-cta="lite-standard" href="https://app.mcphersonai.com/">Subscribe to Lite Standard</a>. Sign in, open Account → Subscriptions, choose Upgrade Lite to Standard and confirm your installation before Checkout. Existing subscriptions keep their agreed terms. Keep existing Lite Standard profiles on 0.5.0.</p><div class="cta-row"><a href="/observa/install">Install Basic for free</a><a href="/observa#plans">Compare plans</a><a href="/getting-started#upgrade">Manage Standard</a></div></div></section>
-<section class="section" aria-labelledby="package-and-platform"><div class="wrap"><div class="section-head stacked">
-<h2 id="package-and-platform">Package and platform</h2></div>
-<p><a href="https://registry.npmjs.org/@mcpherson-ai/observa-lite/0.6.2"><code>@mcpherson-ai/observa-lite@0.6.2</code></a></p>
-<p>macOS ARM64, Ubuntu 24.04 x64 and Debian 12 ARM64 or x64 (npm). <a href="/observa/compatibility">See exact runtimes and pairing coverage.</a></p></div>
-</section>
-<section class="section" aria-labelledby="choose-a-supported-source"><div class="wrap"><div class="section-head stacked">
+<section class="hero compact-hero"><div class="wrap"><div class="hero-copy">
+<p class="eyebrow">Verify a result</p><h1>Observa Lite</h1>
+<p class="lead">A workflow reports success, but the invoice still looks unreviewed. Check the expected status against a fresh read of a record you’re allowed to inspect. Lite works on its own.</p>
+<div class="cta-row"><a class="btn primary" href="/getting-started#tree-verify-task">Start Lite free</a><a href="#plans">Compare Lite plans</a></div></div></div></section><section class="section " aria-labelledby="protection"><div class="wrap">
+<h2 id="protection">Was the invoice marked reviewed?</h2>
+<p>Choose a supported invoice and expect REVIEWED for the selected row and revision. Lite checks the source independently.</p>
+<ol class="sequence results">
+<li><h3>MATCH</h3>The fresh observation agrees with your expectation. It cannot prove who caused the change.</li>
+<li><h3>MISMATCH</h3>A valid observation differs. The invoice still says NEW, for example.</li>
+<li><h3>UNKNOWN</h3>There is too little reliable evidence. The source might be stale or unavailable. Investigate before retrying.</li></ol>
+<p>Some setup or integrity errors can stop a check before it produces a receipt. <a href="/observa/troubleshooting#practice">Investigate a missing result</a>.</p>
+</div></section><section class="section mist" aria-labelledby="choose-a-supported-source"><div class="wrap"><div class="section-head stacked">
 <h2 id="choose-a-supported-source">Choose a supported source</h2></div>
 <ul class="list">
 <li data-community-source="inventory"><strong>Inventory.</strong> Verify the inspection flag for one lot and depot through the fixed inventory JSON collection. The HTTPS contract supports a read-only API key, HTTP Basic or OAuth 2.0 client credentials. The qualified Unix socket interface is also available.</li>
-<li data-community-source="local"><strong>Local file or invoice.</strong> Select one physical file for <code>file-sha256/1</code>, or one row in a compatible physical SQLite database for <code>invoice-status/1</code>. These presets also support qualified Edge pairing.</li>
+<li data-community-source="local"><strong>Local file or invoice.</strong> Select one physical file for <code>file-sha256/1</code>, or one row in a compatible physical SQLite database for <code>invoice-status/1</code>. Pairing requires a separately qualified reader and version.</li>
 </ul></div>
-</section>
-<section class="section" aria-labelledby="read-the-receipt"><div class="wrap"><div class="section-head stacked">
-<h2 id="read-the-receipt">Read the receipt</h2></div>
+</section><section class="section " aria-labelledby="plans"><div class="wrap">
+<h2 id="plans">Lite plans</h2>
+<!-- plans Lite -->
+<p><a href="/pricing#compare">Compare features and terms</a></p>
+</div></section><!-- lesson observa/lite -->
+<!-- flagship -->
+<div class="wrap references"><p>Use Lite without Edge, or <a href="/observa/pairing">check compatibility before pairing</a>. OpenClaw setup and new pairing with the listed n8n combination are paused.</p></div><div class="wrap references"><details id="lite-reference"><summary>Technical reference · package, signed receipts and optional pairing</summary>
+<section class="section" aria-labelledby="package-and-platform"><div class="wrap"><div class="section-head stacked">
+<h2 id="package-and-platform">Package and platform</h2></div>
+<!-- publication -->
+<p><a href="https://registry.npmjs.org/@mcpherson-ai/observa-lite/0.6.2"><code>@mcpherson-ai/observa-lite@0.6.2</code></a></p>
+<p>macOS ARM64, Ubuntu 24.04 x64 and Debian 12 ARM64 or x64 (npm). <a href="/observa/compatibility">See exact runtimes and pairing coverage.</a></p></div>
+</section><section class="section" aria-labelledby="read-the-receipt"><div class="wrap"><div class="section-head stacked">
+<h2 id="read-the-receipt">How Lite checks a result</h2></div>
+<p>A verification schema tells Lite which source fields to read and how to compare them with your expectation. Basic includes presets. For an eligible invoice mapping, <a href="/pricing#lite">compare one approved design with ongoing changes</a>.</p>
 <p>MATCH means the observed fields match your expectation. MISMATCH means a valid read found a different value. Missing, unavailable, stale or ambiguous evidence yields UNKNOWN. A setup or integrity error may stop a check before any receipt is issued. The signed result establishes the observed state at read time. Causal attribution remains UNKNOWN.</p>
 <p>Your local home keeps its source configuration, signing identity and evidence. Run <code>observa-lite latest HOME</code> to inspect the latest signed receipt.</p></div>
-</section>
-<!-- flagship -->
-<section class="section" aria-labelledby="optional-edge-membership"><div class="wrap"><div class="section-head stacked">
+</section><section class="section" aria-labelledby="optional-edge-membership"><div class="wrap"><div class="section-head stacked">
 <h2 id="optional-edge-membership">Optional Edge membership</h2></div>
 <p>Standalone checks require only the supported source and owner authorization. One Lite home can enroll with one Edge installation at a time. An Edge can pair with multiple independent Lite homes. Three simultaneous members were independently qualified on macOS. <a href="/observa/customer-tests#reciprocal">Test an enrolled peer.</a></p></div>
 </section>
+</details></div><section class="section finish" aria-labelledby="lite-install"><div class="wrap">
+<h2 id="lite-install">Try a sample check</h2>
+<a class="btn primary" href="/getting-started#tree-verify-task">Start Lite free</a> <a href="/developers#integrations">Integration guides</a>
+</div></section>
 </main>
 <footer class="site-footer"><div class="wrap">
 <a class="brand" href="/" aria-label="McPherson AI home"><span class="brand-mark" aria-hidden="true">M</span>McPherson <strong>AI</strong></a>

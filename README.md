@@ -1,8 +1,8 @@
 # McPherson AI — mcphersonai.com
 
-## Stable Basic installers · December 19
+## Website installation guidance
 
-Use Lite 0.6.2 for standalone Basic or with n8n Edge 1.9.1 on stock n8n 2.45.7. For Claude Edge 0.7.0 invoice pairing, use the previously qualified Lite 0.6.1. The new pair was verified on n8n only. OpenClaw setup and pairing remain paused. The [Governance Connector 0.13.0 and secondary installer 1.7.0](https://mcphersonai.com/observa/install#clawhub) contain the same OpenClaw Edge 1.7.0 archive as npm. Confirm the package version with npm ls. The OpenClaw Edge launcher displays 1.6.0. See release-status.js for checksums. Keep production Standard profiles on their existing packages.
+Use Lite 0.6.2 for standalone Basic. Pause new pairing of n8n Edge 1.9.1 with Lite 0.6.2. Lite 0.6.3 is published. Publication alone does not qualify a setup for pairing or purchase. For Claude Edge 0.7.0 invoice pairing, use the previously qualified Lite 0.6.1. OpenClaw setup and pairing remain paused. The [Governance Connector 0.13.0 and secondary installer 1.7.0](https://mcphersonai.com/observa/install#clawhub) contain the same OpenClaw Edge 1.7.0 archive as npm. Confirm the package version with npm ls. The OpenClaw Edge launcher displays 1.6.0. See release-status.js for checksums. Keep production Standard profiles on their existing packages.
 
 ## Historical Standard release for the versions listed below
 
@@ -57,9 +57,9 @@ The build also generates `/llms.txt`, `/observa/install.md` and
 `/observa/compatibility.md` from the public HTML. Maintain package commands,
 qualification scope, plan terms and release status on their source pages.
 
-Getting Started presents the Community Tree. The build generates its HTML,
+Getting Started opens with a goal, setup and task. The recommendation includes the local test and expected result. Explore all workflows keeps the full Community Tree at `#capabilities`. The build generates its HTML,
 JSON and Markdown from the decision
-rules in `scripts/community-tree.mjs`. It reads runtime scope from the compatibility
+rules in `scripts/community-tree.mjs`, `scripts/capabilities.mjs` and `scripts/paths.mjs`. It reads runtime scope from the compatibility
 matrix and package pins from the install guide. Update those guides when
 qualification changes, then run the static and browser audits. The demo and
 private-feedback links use the stable `#n8n-demo` and `#feedback` sections in the
@@ -101,6 +101,9 @@ reduced motion. Failed or unavailable checks remain unresolved.
 | Route | Role |
 | --- | --- |
 | `/` | Observa introduction and product entry points |
+| `/use-cases` | Practical examples, limits and links to existing guides |
+| `/pricing` | Edge and Lite per-installation prices and purchasing requirements |
+| `/developers` | Filterable Developer Center, references and historical archive |
 | `/founding` | Paused Founding Pilot program and historic commitments |
 | `/how-it-works` | Ownership, written criteria and deployment scope |
 | `/observa` | Products and runtime paths |
@@ -128,9 +131,17 @@ reduced motion. Failed or unavailable checks remain unresolved.
 | `/qsr-systems` | QSR origin, outside primary navigation |
 
 The build renders primary navigation from `scripts/site-contract.mjs`. Products,
-Getting Started, Documentation, Engineering Journal and Dashboard
+Use Cases, Pricing, Developers, Support, Dashboard and Start free
 are available across the site. About and Contact are in the shared footer.
 Workflow qualification and the Founding Pilot retain their existing routes.
+
+The build renders plan comparisons from `scripts/pricing.mjs`. Keep sales flags in
+`release-status.js` and eligibility by product, operation and version in
+`scripts/offerings.mjs`. The UI checks those rules before showing a Pass.
+The owner Dashboard decides final eligibility. Coming Soon entries are
+informational and appear only for Edge. Keep them outside the sales catalog,
+the workflow filters and structured product offers until release approval.
+`npm test` includes `scripts/customer-audit.mjs` for these boundaries.
 
 ## Coordinated release staging
 

@@ -32,13 +32,19 @@
 </div>
 </header>
 <main id="main" tabindex="-1">
-<section class="hero"><div class="wrap "><div class="hero-copy"><div class="eyebrow">CLI reference</div>
-<h1>Observa command references</h1>
-<p class="lead">The documented observer packages both use the executable name observa. Confirm the version and runtime before using a command. The examples below were checked against the public OpenClaw v0.7.4 and Local Node 0.1.9 artifacts.</p>
-<p>For stable Edge and Lite, see the <a href="/docs#stable-guides">product guides</a>.</p>
-</div>
-</div>
-</section>
+<section class="hero compact-hero"><div class="wrap"><div class="hero-copy">
+<p class="eyebrow">Technical reference</p><h1>Observa CLI commands</h1>
+<p class="lead">Choose the package that matches your installation. Start in a disposable workspace and run the local checks before enabling any action.</p>
+<div class="cta-row"><a class="btn dark" href="/observa/install">Installation guide</a><a href="/observa/customer-tests">First tests</a></div></div></div></section><section class="section " aria-labelledby="current-commands"><div class="wrap">
+<h2 id="current-commands">Test a configured installation</h2>
+<p>Run only the command for your installed product. Use the profile name and owner paths from setup.</p>
+<dl class="release-identities">
+<dt><a href="/observa/install#n8n">n8n Edge</a></dt><dd><code>observa-edge-n8n test</code> · Use the service owner’s environment and the stock launcher on PATH.</dd>
+<dt><a href="/observa/install#claude">Claude Edge</a></dt><dd><code>node_modules/.bin/observa-claude test --name "$NAME"</code> · Run from the application project with the configured profile. Check both Shadow decisions.</dd>
+<dt><a href="/observa/install#lite">Standalone Lite</a></dt><dd><code>observa-lite test "$LITE_HOME"</code> · Read the signed observation with <code>observa-lite latest "$LITE_HOME"</code>.</dd>
+<dt>OpenClaw · paused</dt><dd><a href="/observa/customer-tests#openclaw-notice">Preserve existing profiles and read the notice</a>.</dd>
+</dl>
+</div></section><div class="wrap references"><details id="archive"><summary>Historical archive · beta and observer references only</summary>
 <section class="section mist" aria-labelledby="edge-basic-cli"><div class="wrap">
 <div class="section-head stacked"><h2 id="edge-basic-cli">Historical beta · Edge Basic client identity</h2></div>
 
@@ -118,6 +124,8 @@ observa request-status</code></pre>
 <p><a href="https://github.com/McphersonAI/mcpherson-governance-openclaw/blob/v0.7.4/README.md">OpenClaw v0.7.4 README</a> · <a href="https://registry.npmjs.org/@mcpherson-ai/observa-local-node/-/observa-local-node-0.1.9.tgz">Local Node 0.1.9 archive</a> · <a href="/evidence#limitations">Canonical limitations</a></p>
 </div>
 </section>
+
+</details></div>
 </main>
 <footer class="site-footer"><div class="wrap">
 <a class="brand" href="/" aria-label="McPherson AI home"><span class="brand-mark" aria-hidden="true">M</span>McPherson <strong>AI</strong></a>

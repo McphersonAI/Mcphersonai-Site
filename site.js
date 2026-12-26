@@ -40,3 +40,36 @@
   });
 
 })();
+
+// Filter static links locally. All topics stay accessible without JavaScript.
+(() => {
+  const directory = document.querySelector('[data-directory]');
+  if (!directory) return;
+  const tools = directory.querySelector('[data-filter]');
+  const search = tools.querySelector('input');
+  const sections = [...directory.querySelectorAll('[data-topic]')];
+  function filterTopics() {
+    const words = search.value.trim().toLowerCase().split(/\s+/);
+    let count = 0;
+    for (const section of sections) {
+      const title = section.querySelector('h2').textContent.toLowerCase();
+      let matches = 0;
+      for (const item of section.querySelectorAll('li')) {
+        const text = title + ' ' + item.textContent.toLowerCase();
+        item.hidden = !words.every(word => text.includes(word));
+        if (!item.hidden) matches++;
+      }
+      section.hidden = !matches;
+      count += matches;
+    }
+    tools.querySelector('[role=status]').textContent = count ? count+' guides' : 'No results. Try a product or task.';
+  }
+  tools.hidden = false;
+  search.addEventListener('input',filterTopics);
+  directory.querySelector('nav').addEventListener('click', event => {
+    if (!event.target.closest('a')) return;
+    search.value = '';
+    filterTopics();
+  });
+  filterTopics();
+})();

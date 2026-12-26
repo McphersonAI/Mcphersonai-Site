@@ -3,6 +3,7 @@ const command = 'Supported command restrictions';
 const messages = 'Messaging permissions';
 const business = 'Business workflows';
 
+import {customization} from './paths.mjs';
 import {status,runtimes} from './offerings.mjs';
 export function capabilities({ protection, nodes, standard }) {
   const rows = protection.operations.flatMap(({ operation, intent, destinations }) =>
@@ -16,7 +17,7 @@ export function capabilities({ protection, nodes, standard }) {
     })));
   for (const item of nodes['lite-source'].choices.filter(item => item.qualification)) {
     rows.push({need: business, runtime: 'Standalone', product: 'Lite', plan: 'Basic',
-      availability: 'Available', title: item.label, detail: item.qualification, href: '#tree-' + item.next});
+      availability: 'Available', source: item.id, title: item.label, detail: item.qualification, href: '#tree-' + item.next});
   }
   for (const item of standard.additionalControls) {
     rows.push({need: item.id === 'file.delete' ? files : item.id === 'program.run' ? command : business,
@@ -27,10 +28,15 @@ export function capabilities({ protection, nodes, standard }) {
     const runtime = runtimes.find(r=>r.runtime===row.runtime);
     row.release = runtime;
     row.requiredVersion = row.plan==='Standard' ? runtime.standardVersion : runtime.version;
-    row.customization = row.plan==='Standard' ? 'Requires Standard for this control.' :
-      runtime.designPass==='excluded' ? 'Design Pass excluded.' :
-      row.product==='Edge' && row.operation!=='set_record_reviewed' ? 'Basic preset. Edge Design Pass is limited to eligible invoice review policies.' :
-      'Design Pass for eligible custom designs · '+runtime.designPass+'. Check supported operations before changing plans.';
+    const operation = row.source==='local' ? 'invoice-status/1' : row.operation;
+    const option = row.plan==='Basic' ? customization(row.runtime,operation,row.requiredVersion) : null;
+    row.plans = [row.plan];
+    if (option) {
+      row.plans.push(...option.options);
+      row.upgradeOperation = operation;
+    }
+    row.customization = option?.text || (row.plan==='Standard' ? 'Requires Standard for this control.' :
+      row.availability==='Paused' ? 'Design Pass excluded.' : 'Basic preset. Check the scope of any customization separately.');
     row.expected = row.availability==='Paused'?'Do not install or pair.':row.plan==='Standard'?'Review the supported preset and confirm the effective policy before enabling Guard.':row.product==='Lite'?
       'Look for a signed sample read. Insufficient fresh evidence gives UNKNOWN.':
       'The default Shadow fixture shows permission decisions with zero target dispatches.';
@@ -38,20 +44,35 @@ export function capabilities({ protection, nodes, standard }) {
     const target = row.product === 'Lite' ? 'lite' : row.runtime === 'n8n' ? 'n8n' : 'claude';
     return { ...row, install: '/observa/install#' + (row.plan === 'Basic' ? target : 'standard-setup'),
       firstTest: '/observa/customer-tests#test-one-installation' };
-  });
+  }).sort((a,b)=>Number(a.availability==='Paused')-Number(b.availability==='Paused'));
 }
 
 export function explorer(rows, escape) {
   const filters = {need:'Goal', runtime:'Runtime', product:'Product', plan:'Plan'};
-  const selects = Object.entries(filters).map(([key,label]) =>
-    `<label>${label}<select name="${key}"><option value="">All</option>${[...new Set(rows.map(row => row[key]))].map(value =>
-      `<option>${escape(value)}</option>`).join('')}</select></label>`).join('');
-  const cards = rows.map(row => `<details ${Object.keys(filters).map(key => `data-${key}="${escape(row[key])}"`).join(' ')}>
-    <summary><strong>${escape(row.title)}</strong> · ${escape(row.runtime)} · ${row.product} ${row.plan} · ${row.availability}</summary>
-    <p>${row.product} ${row.requiredVersion} ${row.plan} · ${escape(row.detail)}</p><p>${escape(row.expected)} ${escape(row.customization)} <a href="/observa#plans">Compare options</a></p><a href="${escape(row.href)}">${row.availability === 'Paused' ? 'Read the restriction' : 'Review requirements'}</a>
-    ${row.install ? ` · <a href="${row.install}">${row.plan === 'Basic' ? 'Install Basic' : 'Standard requirements'}</a> · <a href="${row.firstTest}">First test</a>` : ''}</details>`).join('');
-  return `<section id="capabilities" class="card"><h2>Explore supported workflows</h2>
-    <p>Browse qualified examples. Messaging tests do not establish delivery. ${status} <a href="/observa#plans">Compare plans</a>.</p>
+  const selects = Object.entries(filters).map(([key,label]) => {
+    const options = key === 'plan' ? ['Basic','Design Pass','Standard'].filter(p=>rows.some(row=>row.plans.includes(p)))
+      : [...new Set(rows.map(row=>row[key]))];
+    return `<label>${label}<select name="${key}"><option value="">All</option>${options.map(value =>
+      `<option>${escape(value)}</option>`).join('')}</select></label>`;
+  }).join('');
+  const cards = rows.map(row => {
+    const pass = row.plans.includes('Design Pass');
+    const upgrades = row.plans.slice(1);
+    const liteInvoice = upgrades.length && row.product==='Lite';
+    const change = upgrades.join(' or ');
+    return `<details ${Object.keys(filters).map(key => `data-${key}="${escape(row[key])}"`).join(' ')} data-upgrade="${upgrades.join('|')}">
+    <summary><strong>${liteInvoice ? '<span data-preset>Local file or invoice</span><span data-invoice hidden>Invoice field mapping</span>' : escape(row.title)}</strong> · ${escape(row.runtime)} · ${row.product} ${row.plan} · ${row.availability}
+    ${change ? `<span class="optional">Optional ${change}${liteInvoice ? ' for invoices only' : ''}</span>` : ''}</summary>
+    <p>${row.product} ${row.requiredVersion} ${row.plan} · <span data-preset>${escape(row.detail)}</span>${liteInvoice ? '<span data-invoice hidden>Use the eligible invoice source only. File hashes are outside this customization.</span>' : ''}</p>
+    <p>${escape(row.expected)} ${escape(row.customization)}</p><a href="${escape(row.href)}">${row.availability === 'Paused' ? 'Read the restriction' : 'Review requirements'}</a>
+    ${row.install ? ` · <a href="${row.install}">${row.plan === 'Basic' ? 'Install Basic' : 'Standard requirements'}</a> · <a href="${row.firstTest}">First test</a>` : ''}
+    ${liteInvoice ? '<span data-invoice hidden> · <a href="#tree-verify-invoice">Check invoice setup</a></span>' : ''}
+    ${pass ? ' · <a href="/observa/install#pass-setup">Design Pass requirements</a>' : ''}
+    ${upgrades.includes('Standard') ? ' · <a href="/observa/install#standard-setup">Standard requirements</a>' : ''}
+    ${change ? ` · <a href="/pricing#${row.product.toLowerCase()}">Compare ${row.product} options</a>` : ''}</details>`;
+  }).join('');
+  return `<section id="capabilities" class="card"><h2>Explore all workflows</h2>
+    <p>Browse ${rows.length} examples in the Community Tree. Plan filters include eligible customization options. Messaging tests do not establish delivery. ${status} <a href="/pricing">Compare plans</a>.</p>
     <div class="filters" hidden>${selects}</div><p role="status"></p>
     <div class="matches">${cards}</div><p><a href="#tree-objective">Find your setup and first test</a></p></section>`;
 }

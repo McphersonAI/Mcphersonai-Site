@@ -2,7 +2,7 @@ import { labelActions } from './actions.mjs';
 import { commercial, videos } from './commercial.mjs';
 import { communityPage, communityRoute } from './community-tree.mjs';
 import { discoveryFiles, readCommunityTree } from './discovery.mjs';
-import { canonicalRoutes, historicalRoutes, legacyRoutes, primaryLinks, fileForRoute } from './site-contract.mjs';
+import { canonicalRoutes, historicalRoutes, legacyRoutes, primaryLinks, footerLinks, fileForRoute } from './site-contract.mjs';
 import { cp, mkdir, readFile, rm, writeFile } from "node:fs/promises";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -54,12 +54,31 @@ function matchContent(html, expression) {
   return html.match(expression)?.[1]?.trim() || "";
 }
 
+function withBreadcrumb(html, route) {
+  const article = route?.startsWith('/engineering-journal/');
+  const technical = ['/docs','/trust','/evidence','/releases','/engineering-journal','/modular-governance',
+    '/observa/cli','/observa/pairing','/observa/troubleshooting','/observa/edge-basic','/observa/compatibility',
+    '/observa/install','/observa/customer-tests','/observa/licensing','/observa/claude','/observa/n8n','/observa/openclaw'];
+  const parent = article ? ['/engineering-journal','Engineering Journal'] :
+    technical.includes(route) ? ['/developers','Developers'] :
+    ['/observa/edge','/observa/lite'].includes(route) ? ['/observa','Products'] : null;
+  if (!parent) return html;
+  const title = matchContent(html, /<h1[^>]*>([\s\S]*?)<\/h1>/).replace(/<[^>]+>/g,' ');
+  const path = `<nav class="crumbs" aria-label="Breadcrumb"><div class="wrap"><a href="/">Home</a> /
+    <a href="${parent[0]}">${parent[1]}</a> / <span aria-current="page">${title}</span></div></nav>`;
+  return html.replace(/<main\b[^>]*>/, opening=>opening+path);
+}
+
 function renderPrimaryNav(html, fileName) {
   const navigation = primaryLinks.map(([href, label]) => {
     const current = fileForRoute(href) === fileName ? ' aria-current="page"' : '';
     return `<a href="${escapeAttribute(href)}"${current}>${escapeAttribute(label)}</a>`;
   }).join("");
-  return html.replace(/(<nav id="primary-nav"[^>]*>)[\s\S]*?(<\/nav>)/,
+  const footer = footerLinks.map(([href,label]) =>
+    `<a href="${escapeAttribute(href)}">${escapeAttribute(label)}</a>`).join('');
+  return html.replace(/(<nav class="launch-footer"[^>]*>)[\s\S]*?(<\/nav>)/,
+    (_, opening, closing) => opening + footer + closing)
+    .replace(/(<nav id="primary-nav"[^>]*>)[\s\S]*?(<\/nav>)/,
     (_, opening, closing) => opening + navigation + closing);
 }
 
@@ -161,7 +180,7 @@ for (const relativePath of publicFiles) {
   if (relativePath.endsWith(".html")) {
     const source = commercial(await readFile(sourcePath, "utf8"));
     const page = relativePath === fileForRoute(communityRoute) ? communityPage(source, tree) : source;
-    await writeFile(destinationPath, enrichMetadata(labelActions(renderPrimaryNav(page, relativePath)), relativePath), "utf8");
+    await writeFile(destinationPath, enrichMetadata(labelActions(renderPrimaryNav(withBreadcrumb(page, routeByFile[relativePath]), relativePath)), relativePath), "utf8");
   } else {
     await cp(sourcePath, destinationPath);
   }

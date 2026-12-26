@@ -1,5 +1,5 @@
 import { guides, lesson } from './guides.mjs';
-import {plans,editions,dashboard,subscriptions,runtimes,totals,handoff,scope,status,setup} from "./offerings.mjs";
+import {litePublication,retention,plans,editions,dashboard,subscriptions,runtimes,totals,handoff,scope,status,setup} from "./offerings.mjs";
 import { commercial, videos } from './commercial.mjs';
 import { communityTree, communityMarkdown } from './community-tree.mjs';
 import { readFile } from 'node:fs/promises';
@@ -82,11 +82,7 @@ export async function discoveryFiles(root, providedTree) {
     pages.map(name => readPage(root, name))
   );
   const tree = providedTree ?? await readCommunityTree(root);
-  const plans = required(products, 'section[aria-labelledby="plans"]');
-  const offers = plans.querySelectorAll('article').map(card => {
-    const [price, ...features] = card.querySelectorAll('p').map(node => node.text.trim());
-    return '**' + required(card, 'h3').text + ' — ' + price + '**. ' + features.join(' ');
-  });
+  const offers = tree.plans.map(plan => `**${plan.name} — ${plan.price ? '$' + plan.price + ' ' + plan.interval : 'Free'}**. ${plan.terms}`);
   const packageSpecs = install.querySelectorAll('main pre code')
     .flatMap(code => [...code.text.matchAll(/(?:^|\s)(@mcpherson-ai\/[\w-]+@[\w.+-]+)/g)].map(m => m[1]))
     .filter(spec => !spec.includes('-rc.'));
@@ -110,8 +106,8 @@ export async function discoveryFiles(root, providedTree) {
     ...required(products, 'section[aria-labelledby="questions"]').querySelectorAll('details').map(d =>
       '### '+required(d,'summary').text+'\n\n'+inline(required(d,'p'))),
     inline(required(products, '#n8n-coverage-summary')),
-    '**' + required(edge, '#start-in-shadow').text + '.** ' + required(edge, 'section[aria-labelledby="start-in-shadow"] p').text,
-    tree.protection.pairing.instructions,
+    '**' + required(edge, '#start-in-shadow').text + '.** ' + required(edge, '#start-in-shadow + p').text,
+    litePublication, tree.protection.pairing.instructions,
     'Earlier enrollment commands are for historical reference only. Do not use them to start a purchase. References to private qualification or test-only enrollment in bundled guides describe pre-release testing. Existing production Standard profiles must stay pinned.',
     tree.standard.pricing, tree.standard.setup, tree.standard.filesystem, tree.standard.messaging, tree.standard.limits, ...tree.standard.additionalControls.map(c => c.surface + ' · ' + c.label + ' · ' + c.description),
     '### Practical guides',
@@ -123,9 +119,9 @@ export async function discoveryFiles(root, providedTree) {
     ...videos.map(v => '[' + v.name + '](' + v.contentUrl + ') · ' + v.description + ' ' + v.transcript),
     '### Availability and plans',
     status, scope.Edge, scope.Lite, totals, handoff, setup, '[Sign in to Observa]('+dashboard+') · [Subscriptions for signed-in owners]('+subscriptions+')',
-    inline(required(releases, 'section[aria-labelledby="standard-release"] p')),
-    ...offers,
-    required(plans, '.grid + p').text,
+    inline(required(releases, 'section[aria-labelledby="standard-release"] [data-setup-hold]')),
+    ...offers, retention.Edge, retention.Lite, retention.Standard,
+    'Existing subscriptions keep their agreed terms. Keep paid installations on their approved versions.',
     '### Public npm references for Basic',
     Array.from(new Set(packageSpecs)).map(spec => (spec.includes('openclaw') ? '- Historical only. Setup and pairing paused. ' : spec.endsWith('lite@0.6.1') ? '- Claude Edge 0.7.0 invoice pairing only. ' : '- ') + '`' + spec + '`').join('\n'),
     "### Stable installation limits\n\nChoose a bounded file operation, fixed non-elevated printf or an enrolled Slack, Telegram or WhatsApp tool on n8n, Claude Agent SDK or Claude Messages API. These runtimes support enrolled invoice review under Basic. Keep production Standard installations on their current exact versions. Active production-signed migration remains unverified. OpenClaw setup and pairing are paused. Earlier instructions are historical only. Use the matching stable versions listed above. Do not select next for pairing. Controlled messaging does not prove delivery. Historical n8n Meta acceptance ended in delivery failure 131031.",
@@ -137,6 +133,9 @@ export async function discoveryFiles(root, providedTree) {
       ['Getting Started with the Community Tree', tree.path],
       ['Installation commands and local tests (Markdown)', '/observa/install.md'],
       ['Compatibility matrix and pairing scope (Markdown)', '/observa/compatibility.md'],
+      ['Developer Center', '/developers'],
+      ['Use Cases', '/use-cases'],
+      ['Pricing', '/pricing'],
       ['Product documentation', '/docs'],
       ['Observa terms', '/observa#observa-terms'],
       ['Dashboard and Wizard setup', '/getting-started#dashboard-wizard'],
