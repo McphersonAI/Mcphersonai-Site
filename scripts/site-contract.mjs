@@ -1,9 +1,10 @@
 // The launch contract is intentionally explicit: audits fail on unintended route or funnel changes.
 export const canonicalRoutes = [
-  '/', '/founding', '/how-it-works', '/observa', '/evidence', '/trust', '/about',
+  '/', '/use-cases', '/pricing', '/developers', '/founding', '/how-it-works', '/observa', '/evidence', '/trust', '/about',
   '/getting-started', '/docs', '/contact', '/privacy', '/terms', '/observa/cli',
   '/observa/pairing', '/observa/troubleshooting', '/observa/support', '/qsr-systems',
   '/observa/edge-basic', '/demos', '/releases', '/engineering-journal',
+  '/engineering-journal/self-service-ai-governance-wizard',
   '/engineering-journal/guardrails-vs-downstream-verification',
   '/engineering-journal/why-ai-agent-governance-should-not-be-metered',
   '/engineering-journal/when-an-agent-acts-but-loses-its-response',
@@ -23,14 +24,17 @@ export const legacyRoutes = [
 ];
 export const primaryLinks = [
   ['/observa', 'Products'],
-  ['/getting-started', 'Getting Started'],
-  ['/evidence', 'Resources'],
-  ['https://app.mcphersonai.com/account/signin', 'Dashboard']
+  ['/use-cases', 'Use Cases'],
+  ['/pricing', 'Pricing'],
+  ['/developers', 'Developers'],
+  ['/observa/support', 'Support'],
+  ['https://app.mcphersonai.com/account/signin', 'Dashboard'],
+  ['/getting-started', 'Start free']
 ];
 export const footerLinks = [
+  ...primaryLinks, ['/docs', 'Documentation'], ['/engineering-journal', 'Engineering Journal'],
   ['/modular-governance', 'Modular Governance'], ['/releases', 'Releases'],
-  ['/docs', 'Documentation'], ['/getting-started', 'Getting Started'], ['/evidence', 'Evidence & Trust'],
-  ['/observa/support', 'Support'], ['/about', 'About'], ['/contact', 'Contact'],
+  ['/evidence', 'Evidence'], ['/trust', 'Trust'], ['/about', 'About'], ['/contact', 'Contact'],
   ['/privacy', 'Privacy'], ['/terms', 'Terms']
 ];
 export const retiredMedia = [

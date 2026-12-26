@@ -107,6 +107,45 @@ export function lesson(route) {
 
 export const guideLinks = `<section class="section" aria-labelledby="guides"><div class="wrap">
   <h2 id="guides">What do you want to protect or verify?</h2>
+  <p><a href="/use-cases">Explore all use cases</a></p>
   <div class="grid two">${['Edge','Lite'].map(product=>`<div><h3>${product === 'Edge' ? 'Control an action' : 'Check the result'}</h3><ul>
   ${Object.entries(guides).filter(([,g])=>(g.product||'Edge')===product).map(([route,g])=>`<li><a href="/${route}#practice">${g.title}</a></li>`).join('')}</ul></div>`).join('')}</div>
 </div></section>`;
+
+// Keep each search guide at its original #practice URL.
+const useCases = [
+  ['how-it-works', 'Restrict an assistant working for a client',
+    'Enroll one editing tool and one draft. Preview a second target to check the refusal. Keep unrelated client files and other writers outside the test workspace.'],
+  ['observa/edge', 'Protect files from unwanted edits',
+    'Compare an exact edit with an unrelated file request in Shadow. Edge checks the configured path. Other editors can still write directly.'],
+  ['observa/n8n', 'Secure an n8n workflow',
+    'Bind a single-item webhook to one fictional invoice. Preview both decisions without changing the record. A second workflow needs its own checks.'],
+  ['observa/claude', 'Configure Claude permissions',
+    'Test the tool your application actually calls. A Messages API rule cannot cover a separate Agent SDK tool or the chat interface.'],
+  ['trust', 'Limit damage from an unwanted instruction',
+    'Try an out-of-scope request against a disposable folder. Guard can refuse it on the enrolled path. It cannot prevent every prompt injection.'],
+  ['observa/lite', 'Verify an invoice update',
+    'Read the selected SQLite row and compare its status and revision. Agreement establishes the observed state. It cannot identify the writer.'],
+  ['observa/troubleshooting', 'Investigate a successful run with a missing result',
+    'Keep the original reference and check the record before retrying. Missing or stale evidence is inconclusive.']
+];
+
+export const useCaseSections = ['Edge','Lite'].map(product => {
+  const edge = product === 'Edge';
+  const id = edge ? 'control' : 'verify';
+  const entries = useCases.filter(([route])=>(guides[route].product||'Edge')===product).map(([route,title,example]) =>
+    `<article><h3>${title}</h3><p>${guides[route].problem}</p><p>${example}</p>
+    <a href="/${route}#practice">Try the ${product} example<span class="visually-hidden"> · ${title}</span></a></article>`);
+  if (edge) entries.push(`<article><h3>Limit messaging destinations</h3>
+    <p>A workflow should send a WhatsApp text to one person. Preview the bound recipient in Basic before allowing a send.</p>
+    <p>A provider response cannot prove delivery. An earlier n8n test failed after acceptance. Group messaging is outside this scope.</p>
+    <a href="/observa/compatibility#whatsapp-candidate">Check WhatsApp requirements</a></article>`);
+  else entries.push(`<article><h3>Verify an AI file change independently</h3>
+    <p>A tool says it saved a file. Use a disposable file, record the expected hash and authorize a fresh Lite read of that exact file.</p>
+    <p>A matching hash shows agreement at read time. A missing observation leaves the result unknown.</p>
+    <a href="/observa/lite#choose-a-supported-source">Choose a file source</a></article>`);
+  return `<section class="section use-group" aria-labelledby="${id}"><div class="wrap">
+    <p class="eyebrow">Observa ${product}</p><h2 id="${id}">${edge?'Control access and changes':'Check the outcome'}</h2>
+    <p><a href="/getting-started#tree-${edge?'edge-runtime':'verify-task'}">Start ${product} Basic free</a> · <a href="/developers#integrations">Technical requirements</a></p>
+    <div class="case-list">${entries.join('\n')}</div></div></section>`;
+}).join('\n');

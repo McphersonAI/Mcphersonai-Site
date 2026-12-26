@@ -64,7 +64,11 @@ if (explorer) {
   function updateResults() {
     let count = 0;
     for (const row of rows) {
-      row.hidden = selects.some(({name, value}) => value && row.dataset[name] !== value);
+      row.hidden = selects.some(({name, value}) => value && row.dataset[name] !== value &&
+        !(name === 'plan' && row.dataset.upgrade.split('|').includes(value)));
+      const invoiceOnly = row.querySelector('[data-invoice]') && ['Design Pass','Standard'].includes(filters.querySelector('[name="plan"]').value);
+      row.querySelectorAll('[data-invoice]').forEach(el => { el.hidden = !invoiceOnly; });
+      row.querySelectorAll('[data-preset]').forEach(el => { el.hidden = Boolean(invoiceOnly); });
       if (!row.hidden) count++;
     }
     explorer.querySelector('[role=status]').textContent = count ?

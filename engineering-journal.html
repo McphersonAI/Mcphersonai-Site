@@ -32,46 +32,71 @@
 </div>
 </header>
 <main id="main" tabindex="-1">
-<section class="hero"><div class="wrap"><div class="hero-copy">
+<section class="hero compact-hero"><div class="wrap"><div class="hero-copy">
 <h1>Engineering Journal</h1>
-<p class="lead">Read engineering accounts of refused actions, lost responses and independent checks on downstream results in AI workflows.</p>
+<p class="lead">Blake McPherson writes about building Observa, setting limits on AI agents and checking the results of their work.</p>
 
 </div></div></section>
 
 <section class="section" aria-labelledby="journal-entries"><div class="wrap">
-<div class="section-head stacked"><h2 id="journal-entries">Journal entries</h2></div>
-<div class="grid two">
-<article class="card accent">
+<div class="journal-heading"><h2 id="journal-entries">Recent articles</h2>
+<div data-subjects hidden>
+<label for="subject">Filter by subject</label>
+<select id="subject">
+<option value="">All subjects</option>
+<option value="security">AI agent security</option>
+<option value="runtime">Runtime governance</option>
+<option value="verification">Downstream verification</option>
+<option value="permissions">Agent permissions</option>
+<option value="self-service">Self-service governance</option>
+<option value="architecture">Product architecture</option>
+<option value="lessons">Engineering lessons</option>
+</select>
+<span role="status" class="visually-hidden"></span>
+</div></div>
+<div class="grid two journal-entries">
+<article class="card accent" data-subject="self-service permissions verification">
+<time class="meta" datetime="2026-12-25">December 25, 2026</time>
+<h3><a href="/engineering-journal/self-service-ai-governance-wizard">Building self-service governance through the Observa Wizard</a></h3>
+<p>Follow one invoice from a free preset to an owner-approved design. See how I check the permissions, the expected result and the installation that received the change.</p>
+<p class="subject-line">Self-service governance · Agent permissions</p>
+</article>
+<article class="card" data-subject="verification runtime">
 <time class="meta" datetime="2026-12-17">December 17, 2026</time>
 <h3><a href="/engineering-journal/guardrails-vs-downstream-verification">Guardrails versus independent downstream verification</a></h3>
 <p>An invoice can pass a policy check and still show the wrong status. See what Edge and Lite can each establish about the outcome.</p>
+<p class="subject-line">Downstream verification · Runtime governance</p>
 </article>
-<article class="card">
+<article class="card" data-subject="runtime architecture">
 <time class="meta" datetime="2026-12-17">December 17, 2026</time>
 <h3><a href="/engineering-journal/why-ai-agent-governance-should-not-be-metered">Why AI agent governance should not be metered</a></h3>
 <p>Why I want builders to decide how often to check an action or verify an outcome based on business risk, without counting governance credits.</p>
+<p class="subject-line">Runtime governance · Product architecture</p>
 </article>
-<article class="card">
+<article class="card" data-subject="lessons verification">
 <time class="meta" datetime="2026-12-17">December 17, 2026</time>
 <h3><a href="/engineering-journal/when-an-agent-acts-but-loses-its-response">When an Agent Acts but Loses Its Response</a></h3>
 <p>A lost response can hide a completed write. Two controlled tests show why a retry can duplicate an action and how to investigate first.</p>
+<p class="subject-line">Engineering lessons · Downstream verification</p>
 </article>
-<article class="card">
+<article class="card" data-subject="architecture permissions">
 <time class="meta" datetime="2026-12-02">December 2, 2026</time>
 <h3><a href="/engineering-journal/building-modular-ai-governance">Building a modular AI governance platform</a></h3>
 <p>Why Edge checks the action and Lite reads the business record, and what an operator can learn by pairing them locally.</p>
+<p class="subject-line">Product architecture · Agent permissions</p>
 </article>
-<article class="card">
+<article class="card" data-subject="security permissions lessons">
 <time class="meta" datetime="2026-11-26">November 26, 2026</time>
 <h3><a href="/engineering-journal/why-a-deny-decision-isnt-enough">Why a DENY Decision Isn’t Enough</a></h3>
 <p>A controlled Observa Edge test shows why a policy decision and evidence of the actual effect answer different questions.</p>
+<p class="subject-line">AI agent security · Agent permissions</p>
 </article>
 </div>
 </div></section>
 <section class="section mist" aria-labelledby="journal-resources"><div class="wrap">
 <div class="section-head stacked"><h2 id="journal-resources">Technical reading</h2></div>
 
-<p>Read the <a href="/evidence#methodology">Public Benchmark &amp; Evidence Standard</a> for test methods and qualification criteria. The <a href="/releases">Releases</a> page tracks versioned software and compatibility.</p>
+<p>Read the <a href="/evidence#methodology">Public Benchmark &amp; Evidence Standard</a> for test methods and qualification criteria. Find setup instructions and compatibility notes in the <a href="/developers">Developer Center</a> or read the <a href="/releases">release notes</a>.</p>
 </div></section>
 <!-- guides -->
 </main>

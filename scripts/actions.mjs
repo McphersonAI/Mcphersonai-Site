@@ -1,5 +1,6 @@
 // Passive names for navigation only. No event listeners, identifiers or requests.
 const actions = new Map(Object.entries({
+  '/pricing':'pricing', '/developers':'developers', '/use-cases':'use-cases', '/observa/support':'support',
   '/observa':'product-selection', '/observa/edge':'edge-selection', '/observa/lite':'lite-selection',
   '/observa/install':'installation', '/observa/customer-tests':'customer-tests',
   '/getting-started':'getting-started', '/docs':'documentation',
