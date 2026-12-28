@@ -22,6 +22,8 @@ export function distribution(id) {
   <p>Published for reference · ${link}, <a href="https://clawhub.ai/mcphersonai/plugins/observa-edge-basic-openclaw">installer ${secondaryInstaller.publishedVersion}</a>,
   <a href="https://clawhub.ai/mcphersonai/plugins/mcpherson-governance-openclaw">Connector ${connector.publishedVersion}</a> and <a href="https://github.com/McphersonAI/mcpherson-governance-openclaw/releases/tag/v${connector.publishedVersion}">GitHub v${connector.publishedVersion}</a>.</p>`;
   if(id==='lite') return '<p>'+litePublication+'</p>';
+  if(id==='n8n' && p.publishedVersion!==p.basicSetup) return `<p>Published on npm · ${link}. For new installations, use the <a href="/observa/install#n8n">Basic ${p.basicSetup} setup guide</a>. Keep existing installations on their current versions.</p>
+  <p>Publication does not change purchase or pairing eligibility. <a href="/observa/install#n8n-invoice">Existing invoice profiles · ${p.version}</a> · <a href="/observa/install#rollback-and-recovery">Updates and recovery</a></p>`;
   return `<p>New Basic setup · ${link}. <a href="/observa/install#${id}">Install and test</a>. For an existing ${p.version} invoice profile, <a href="/observa/install#${id}-invoice">keep your current setup</a>.</p>`;
 }
 
