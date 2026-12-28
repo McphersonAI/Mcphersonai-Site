@@ -9,8 +9,8 @@ export function firstTest(surface) {
   return {
     command: surface === 'n8n' ? 'observa-edge-n8n test' : 'node_modules/.bin/observa-claude test --name "$NAME"',
     expected: (surface === 'n8n' ? 'Use the configured service owner environment with the n8n launcher on PATH.' :
-      'From the application directory, use your configured profile name for this SDK.') +
-      ' Expect allowed and refused Shadow decisions with zero target dispatches. This isolated test does not run your live action.'
+      'From the application directory, set NAME to the profile for this SDK. The invoice example uses NAME=demo.') +
+      ' Expect allowed and refused Shadow decisions with zero target dispatches on the invoice sample. This checks invoice setup only. Test a file or message separately in Shadow.'
   };
 }
 export function customization(runtime, operation, version) {
@@ -18,8 +18,7 @@ export function customization(runtime, operation, version) {
   if (path?.setup !== 'supported' || path.version !== version) return null;
   const standard = plans.some(p=>p.name==='Standard' && p.availability==='InStock');
   const invoice = operation === (path.product==='Edge' ? 'set_record_reviewed' : 'invoice-status/1');
-  const permissions = path.product==='Edge' && ['file.read','file.edit','file.write','file.patch_existing','whatsapp'].includes(operation);
-  const ongoing = standard && (invoice || permissions);
+  const ongoing = standard && invoice;
   if (passFor(runtime, operation, version)) {
     const plan = plans.find(p=>p.name==='Design Pass');
     const design = runtime==='Standalone' ? 'invoice field mapping' : 'invoice review policy';

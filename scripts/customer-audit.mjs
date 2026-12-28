@@ -2,20 +2,58 @@ import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {parse} from 'node-html-parser';
 import {canonicalRoutes, fileForRoute, primaryLinks} from './site-contract.mjs';
-import {passFor, enabled} from './offerings.mjs';
+import {passFor, enabled, release} from './offerings.mjs';
 import {customization} from './paths.mjs';
 
 const read = file => readFileSync('dist/'+file, 'utf8');
 const page = route => parse(read(fileForRoute(route)));
 const graph = JSON.parse(read('observa/community.json'));
 const values = (root, selector) => root.querySelectorAll(selector).map(el=>el.text.trim());
+const installGuide=page('/observa/install');
+const commands=values(installGuide,'.install-path pre').map(markup=>parse(markup).text);
+for(const [id,version] of Object.entries({n8n:'1.10.0',claude:'0.8.0',openclaw:'1.9.0'})) {
+  const pkg=release.npm[id];
+  const spec=pkg.name+'@'+version;
+  assert.equal(pkg.publishedVersion,version);
+  assert.match(pkg.publishedIntegrity,/^sha512-/);
+  assert.ok(page('/observa/'+id).text.includes(spec),spec);
+  assert.equal(commands.filter(c=>c.includes('npm install --ignore-scripts --save-exact '+spec)).length,
+    id==='claude'?2:id==='n8n'?1:0);
+}
+for (const surface of ['agent','messages']) {
+  assert.ok(commands.includes('./node_modules/.bin/observa-claude setup --name demo --surface '+surface+' --sample\n./node_modules/.bin/observa-claude test --name demo'));
+}
+assert.doesNotMatch(commands.join('\n'),/--files|\bobserva-n8n\b/);
+for (const [id,version,pass,standard] of [['n8n','1.10.0','1.9.1','1.8.0'],['claude','0.8.0','0.7.0','0.6.0']]) {
+  const rows=graph.capabilities.filter(r=>r.runtime.toLowerCase().startsWith(id));
+  assert.equal(rows.filter(r=>r.upgradeVersion).length,id==='claude'?2:1);
+  for (const row of rows) {
+    if(row.plan==='Basic')assert.equal(row.requiredVersion,version);
+    if(row.plan==='Standard'){
+      const target='standard-'+row.operation.replace('.', '-');
+      assert.ok(graph.nodes[target]);
+      assert.equal(row.firstTest,'/getting-started#tree-'+target);
+    } else if(row.operation.startsWith('file.'))assert.equal(row.firstTest,'/observa/install#'+id+'-files');
+    if(!row.upgradeVersion)continue;
+    assert.equal(row.upgradeVersion,pass);
+    assert.equal(row.release.standardVersion,standard);
+    assert.equal(row.existingProfile,'/observa/install#'+id+'-invoice');
+    assert.ok(installGuide.querySelector('#'+id+'-invoice'));
+    assert.equal(passFor(row.runtime,row.operation,version),false);
+  }
+}
+for(const id of ['claude','n8n']) {
+  const paths=Object.values(graph.nodes).filter(n=>n.links?.some(l=>l.href==='/observa/install#'+id+'-files'));
+  assert.ok(paths.length);
+  assert.ok(paths.every(n=>n.links.some(l=>l.label==='Test the invoice sample' && l.action==='test')));
+}
 const live = ['Basic','Design Pass','Standard'];
 const preview = ['Broker','Pro'];
 const containingPlans = ['/','/observa','/observa/edge','/pricing'];
 
 assert.deepEqual(primaryLinks.map(([,label])=>label),
-  ['Products','Use Cases','Pricing','Developers','Support','Dashboard','Start free']);
-assert.equal(primaryLinks.at(-1)[0],'/getting-started');
+  ['Home','Products','Pricing','Install','Guides','Engineering','Dashboard']);
+assert.equal(primaryLinks[3][0],'/observa/install');
 for (const route of canonicalRoutes) {
   const doc = page(route);
   const future = doc.querySelectorAll('.coming-soon');
@@ -61,9 +99,9 @@ for (const [product, path] of [['Edge','/observa/edge'],['Lite','/observa/lite']
     assert.match(section.text,/limited to eligible invoice review policies/);
     const planned=section.querySelector('.planned');
     assert.equal(planned.querySelectorAll('a,button,form,input,[data-cta],[onclick],time').length,0);
-    assert.doesNotMatch(planned.text,/waitlist|budget|scheduling|frequency limits|checkout|\b20\d\d\b/i);
+    assert.doesNotMatch(planned.text,/waitlist|budget|frequency limits|checkout|\b20\d\d\b/i);
     assert.match(planned.querySelector('[data-preview=Broker]').text,/Basic Guard.*Design Pass.*No paid Standard.*Standard or Pro/);
-    assert.match(planned.querySelector('[data-preview=Pro]').text,/Standard configuration and Broker.*conditional human approval/);
+    assert.match(planned.querySelector('[data-preview=Pro]').text,/Standard configuration and Broker.*conditional human approval.*schedules.*thresholds.*operation limits where supported/);
   }
 }
 assert.match(page('/pricing').text,/\$19\.98.*\$29\.98.*Each purchase is separate/);
@@ -80,7 +118,7 @@ const expected=[
   ['Claude Messages API','0.7.0','set_record_reviewed'],
   ['Standalone','0.6.2','invoice-status/1']
 ].filter(([surface])=>enabled(surface==='Standalone'?'Lite':'Edge'));
-assert.deepEqual(passes.map(r=>[r.runtime,r.requiredVersion,r.upgradeOperation]),expected);
+assert.deepEqual(passes.map(r=>[r.runtime,r.upgradeVersion,r.upgradeOperation]),expected);
 assert.equal(page('/getting-started').querySelectorAll('[data-upgrade*="Design Pass"]').length,passes.length);
 for (const [surface,version,operation] of expected) {
   assert.equal(passFor(surface,operation,version),true);
@@ -118,7 +156,7 @@ for (const [key,n] of Object.entries(graph.nodes)) {
   else {
     assert.equal(n.status,'recommended');
     assert.ok(n.requirements.length && n.test && n.links.some(l=>l.action==='install'));
-    assert.equal(n.upgrade?.plan==='Design Pass',n.title.includes('invoice') && enabled('Edge'));
+    assert.equal(n.upgrade,undefined,key+' fresh profiles must never inherit older paid offers');
   }
 }
 assert.ok(page('/docs').querySelector('details #docs-releases'));

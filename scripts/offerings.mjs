@@ -2,7 +2,7 @@ import {readFileSync} from 'node:fs';
 
 // Read only the website's checked-in release snapshot. There is no browser override.
 const source = readFileSync(new URL('../release-status.js',import.meta.url),'utf8');
-const release = JSON.parse(source.split('window.OBSERVA_STABLE_RELEASE = Object.freeze(')[1].split(');')[0]);
+export const release = JSON.parse(source.split('window.OBSERVA_STABLE_RELEASE = Object.freeze(')[1].split(');')[0]);
 const {npm, designPassPurchases} = release;
 export const dashboard = 'https://app.mcphersonai.com/account/signin';
 export const subscriptions = 'https://app.mcphersonai.com/beta/plan';
@@ -17,6 +17,7 @@ export const runtimes = [
   ['Lite','Standalone','lite','0.5.0','0.6.2']
 ].map(([product,runtime,id,standardVersion,passVersion])=>({
   product,runtime,package:npm[id].name,version:npm[id].version,standardVersion,
+  publishedVersion:npm[id].publishedVersion, basicSetup:id==='lite'?npm.lite.version:npm[id].basicSetup,
   passVersion,
   setup:id==='openclaw'?'paused':'supported',
   designPass:id==='openclaw'?'excluded':enabled(product)?'subject to Dashboard eligibility':'closed',
@@ -37,16 +38,17 @@ export const status = names.every(enabled) ? 'Both Design Passes are available f
   names.some(enabled) ? names.map(n=>n+' Design Pass '+(enabled(n)?'is open for eligible installations.':'purchases are closed.')).join(' ') :
   'Both Design Passes are closed to new purchases.';
 export const anyOpen = names.some(enabled);
+const passPin = runtime => runtimes.find(r=>r.runtime===runtime).passVersion;
 export const scope = {
-  Edge:'Edge supports Design Pass on n8n 1.9.1, Claude Agent SDK 0.7.0 and Claude Messages API 0.7.0 only. OpenClaw is excluded. The current Edge Pass is limited to eligible invoice review policies. This Pass does not unlock every Standard policy.',
-  Lite:'Lite Design Pass requires Lite 0.6.2. Check the supported invoice source and field mappings in the Wizard before approving a design.'
+  Edge:`Edge supports Design Pass on n8n ${passPin('n8n')}, Claude Agent SDK ${passPin('Claude Agent SDK')} and Claude Messages API ${passPin('Claude Messages API')} only. OpenClaw is excluded. The current Edge Pass is limited to eligible invoice review policies. This Pass does not unlock every Standard policy.`,
+  Lite:`Lite Design Pass requires Lite ${passPin('Standalone')}. Check the supported invoice source and field mappings in the Wizard before approving a design.`
 };
-export const passTerms = 'Create one custom design for an eligible installation. Reuse it as often as you like. No subscription required. Your approved Edge policy or Lite verification schema stays with that original installation. A replacement needs another applicable Pass or eligible Standard subscription. Where offered in the Dashboard, identical restoration is free on the compatible original installation. Keep its profile and keys. Rights do not transfer to another installation.';
+export const passTerms = 'Customize your protection once. Keep using it indefinitely. Preview and test your design before approval. One credit saves the complete design, including all supported settings you can combine. No subscription required. Your approved Edge policy or Lite verification schema stays with that original installation. A replacement needs another applicable Pass or eligible Standard subscription. Where offered in the Dashboard, identical restoration is free on the compatible original installation. Keep its profile and keys. Rights do not transfer to another installation.';
 export const totals = 'Both Basic products are free. One eligible installation of each product costs $19.98 once for two Design Passes'+(names.every(enabled)?'':' when both are available')+' or $29.98 monthly for two Standards. Choose independently and mix plans. Each purchase is separate.';
 export const handoff = 'Sign in as the owner and open Subscriptions. Choose the matching product. If there is no request, start the installed assistant on the computer you want to customize. Match the workspace and request, choose Design Pass and select your installation. Confirm $9.99 once before continuing. The Dashboard determines eligibility.';
 export const requests = {
   Lite:'On your initialized Lite installation, use observa-lite design-pass. The separate observa-lite upgrade command is for Standard.',
-  Edge:'On n8n use observa-edge-n8n upgrade. For Claude, run ./node_modules/.bin/observa-claude upgrade --name NAME from the installed project. Replace NAME with your configured Agent or Messages profile.'
+  Edge:'On your existing n8n invoice profile use observa-edge-n8n upgrade. For Claude, run ./node_modules/.bin/observa-claude upgrade --name NAME from the installed project. Replace NAME with your configured Agent or Messages profile.'
 };
 export const setup = names.filter(enabled).map(n=>requests[n]).join(' ');
 export const retention = {

@@ -4,6 +4,7 @@ import { createHash } from 'node:crypto';
 import { readFile, readdir } from 'node:fs/promises';
 import { join, resolve, extname, relative } from 'node:path';
 import vm from 'node:vm';
+import {release as catalogRelease} from './offerings.mjs';
 import { canonicalRoutes, historicalRoutes, legacyRoutes, primaryLinks, footerLinks, fileForRoute } from './site-contract.mjs';
 const root = resolve('dist');
 const errors = [];
@@ -109,7 +110,7 @@ for (const [label,pattern] of [
     check(!/universally safe|universally verified|independently audited|production-ready/.test(publicText),label);
   }else { const scoped=label==='unapproved future placeholder'
     ? publicText.replaceAll('<span class="coming-soon">Coming Soon</span>','')
-    : label==='stale current version'?publicText.replaceAll('Lite 0.6.3 is published.', 'Lite publication notice.').replaceAll('"publishedVersion": "0.6.3"', '"publishedVersion": "REVIEWED"').replace(/(Lite |observa-lite[@/]|Observa Basic · |"(?:lite|requiredVersion|passVersion|softwareVersion|version)": ?"|(?:1\.9\.[01]|0\.7\.0|1\.7\.[01]) with )0\.6\.[12]\b/g,'$1LITE_MAINTENANCE').replace(baselineText,'EXACT_PUBLISHED_REFERENCE_WITH_LABELLED_HISTORY').replace(/<section class="section mist" aria-labelledby="historical-v018">[\s\S]*?<\/section>/g,'HISTORICAL_VERSION_CONTEXT'):publicText; check(!pattern.test(scoped),label+' in public output'); }
+    : label==='stale current version'?publicText.replaceAll('Lite 0.6.3 is published.', 'Lite publication notice.').replaceAll('"publishedVersion": "0.6.3"', '"publishedVersion": "REVIEWED"').replace(/(Lite |observa-lite[@/]|Observa Basic · |"(?:lite|requiredVersion|passVersion|upgradeVersion|basicSetup|softwareVersion|version)": ?"|(?:1\.9\.[01]|0\.7\.0|1\.7\.[01]) with )0\.6\.[12]\b/g,'$1LITE_MAINTENANCE').replace(baselineText,'EXACT_PUBLISHED_REFERENCE_WITH_LABELLED_HISTORY').replace(/<section class="section mist" aria-labelledby="historical-v018">[\s\S]*?<\/section>/g,'HISTORICAL_VERSION_CONTEXT'):publicText; check(!pattern.test(scoped),label+' in public output'); }
 }
 check(!/(?:Lite |observa-lite[@/])0\.6\.0\b/.test(publicText) && !/(?:Claude Edge |observa-edge-basic-claude[@/])0\.6\.1\b/.test(publicText),'Lite Basic and Claude Standard version separation');
 check(!/\.ts\.net|:944[36]\b/i.test(publicText),'private endpoint in public output');
@@ -203,7 +204,7 @@ check(Boolean(feedback?.querySelector('textarea[required][maxlength="2000"][aria
   Boolean(communityPage.querySelector('a[href="/trust#security-contact"]')),
   'Website feedback requires bounded input, explicit sending and a separate security route');
 
-check(Boolean(communityPage.querySelector('#primary-nav a[aria-current="page"][href="/getting-started"]')) &&
+check(Boolean(communityPage.querySelector('#primary-nav a[href="/observa/install"]')) &&
   communityPage.querySelector('h1')?.text === 'Start free with Observa' && communityPage.querySelector('#capabilities')?.text.includes('Community Tree'),
   'Getting Started current navigation and Community Tree branding');
 check(agentCatalog.includes('[Getting Started with the Community Tree](https://mcphersonai.com/getting-started)') &&
@@ -286,10 +287,10 @@ for (const [index, operation] of coverage.operations.entries()) {
     const target = graph.nodes[option.next];
     const id = option.label.startsWith('Claude') ? 'claude' : option.label.toLowerCase();
     const [, name, version] = stablePackages.find(([slug]) => slug === id);
-    check(target.description.includes(name + '@' + version) && target.description.includes(
-      id === 'openclaw' ? 'Pause new OpenClaw setup and pairing.' : operation.operation === 'set_record_reviewed'
-        ? (id === 'n8n' ? 'LITE_APPLY_UNAVAILABLE' : 'Optional pairing with Lite 0.6.1') : 'No paired Lite reader for this action.') &&
-      target.description.includes('production Standard installations pinned') && target.links.some(l => l.href === '/observa/' + id + '#protection'),
+    const paused = id === 'openclaw';
+    check(target.description.includes(name + '@' + (paused ? version : catalogRelease.npm[id].basicSetup)) && target.description.includes(
+      paused ? 'Pause new OpenClaw setup and pairing.' : 'No new pairing or paid setup') &&
+      target.description.includes('installations pinned') && target.links.some(l => l.href === '/observa/' + id + '#protection'),
       operation.intent + ' install boundary for ' + option.label);
     qualified++;
   }
@@ -300,7 +301,7 @@ for (const [slug, name, version] of stablePackages) {
   for (const match of installMarkdown.matchAll(/npm install [^\n]+/g)) {
     const priorLite = slug === 'lite' && (match[0].includes('openclaw@1.7.0') ||
       installMarkdown.slice(0,match.index).trim().endsWith('separate prefix for this earlier Lite version.\n\n```sh'));
-    if (match[0].includes(name)) check(match[0].includes(name + '@' + (priorLite ? '0.6.1' : version)), 'install version ' + name);
+    if (match[0].includes(name)) check(match[0].includes(name + '@' + (priorLite ? '0.6.1' : catalogRelease.npm[slug].basicSetup || version)), 'install version ' + name);
   }
 }
 
@@ -414,7 +415,7 @@ for (const [slug, packageName, version] of stablePackages) {
   });
   check(nodes.some(node => [node['@type']].flat().some(type => ['SoftwareApplication','Product'].includes(type)) &&
     node.name && node.identifier === packageName && node.url === 'https://mcphersonai.com/observa/' + slug &&
-    (node.softwareVersion || node.version) === version), slug + ': structured product identity');
+    (node.softwareVersion || node.version) === (slug==='lite'?version:catalogRelease.npm[slug].publishedVersion)), slug + ': structured product identity');
 }
 const edgeRecord = match(pages.get('releases.html'), /(<section[^>]*aria-labelledby="edge-basic-release">[\s\S]*?<\/section>)/);
 check(edgeRecord.includes('openclaw plugins install clawhub:@mcphersonai/mcpherson-governance-openclaw@0.9.0-basic.beta.1') &&

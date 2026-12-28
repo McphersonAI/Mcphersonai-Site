@@ -34,46 +34,52 @@
 <main id="main" tabindex="-1">
 <section class="hero ux-home" aria-labelledby="built-on"><div class="wrap assurance-intro">
 <div class="hero-copy">
-<p class="eyebrow">Observa · Local AI governance</p>
+<p class="eyebrow">Observa · Local-first AI governance</p>
 <h1 id="built-on">Control what your AI agents can do. <span class="hero-products">Verify what they actually did.</span></h1>
-<p class="lead">Set limits on the tools your AI uses. Check the result against your own files and records. Start free on your computer.</p>
+<p class="lead">Protect your files, limit what connected tools can change and check the result on your computer.</p>
+<p class="promise">AI governance shouldn't require an enterprise budget.</p>
 <div class="cta-row"><a class="btn primary" href="/getting-started">Start free</a><a class="watch" href="#completed">Watch demo</a></div>
 </div>
 <figure class="receipt">
-<figcaption>Sample workflow <span>Invoice 0195</span></figcaption>
+<figcaption>Example · separate checks <span>Project notes</span></figcaption>
 <ol>
-<li><span class="stamp" aria-hidden="true">01</span><div><strong>Edge checks permission</strong><p>Review this invoice</p></div><b>Allowed</b></li>
-<li><span class="stamp" aria-hidden="true">02</span><div><strong>Workflow runs</strong><p>Set status to reviewed</p></div><b>Executed</b></li>
-<li><span class="stamp" aria-hidden="true">03</span><div><strong>Lite checks the record</strong><p>Observed status · Reviewed</p></div><b>Match</b></li>
+<li><span class="stamp" aria-hidden="true">01</span><div><strong>Edge checks permission</strong><p>Edit the project draft</p></div><b>Allowed</b></li>
+<li><span class="stamp" aria-hidden="true">02</span><div><strong>Workflow runs</strong><p>Save the changes</p></div><b>Executed</b></li>
+<li><span class="stamp" aria-hidden="true">03</span><div><strong>Lite checks the file</strong><p>Contents match the expected file</p></div><b>Match</b></li>
 </ol>
 </figure></div>
 <div class="wrap"><h2 class="visually-hidden">Choose an Observa product</h2><div class="product-choice">
 <article class="edge-choice"><div class="product-symbol" aria-hidden="true"></div>
-<div><h3>Observa Edge</h3><p>Limit which files your assistant can change or which invoices it can review.</p>
+<div><h3>Observa Edge</h3><p>Preview requests and block unwanted changes through the tools you connect.</p>
 <a href="/observa/edge">Control an action <span aria-hidden="true">→</span></a></div></article>
 <article class="lite-choice"><div class="product-symbol" aria-hidden="true"></div>
-<div><h3>Observa Lite</h3><p>Check a file or a record yourself, even when your AI says the job is done.</p>
+<div><h3>Observa Lite</h3><p>Check a file, invoice or inventory record independently of the agent’s report.</p>
 <a href="/observa/lite">Verify a result <span aria-hidden="true">→</span></a></div></article>
 </div></div></section>
 <!-- flagship -->
-<!-- guides -->
+<section class="section examples" aria-labelledby="guides"><div class="wrap">
+<h2 id="guides">What would you like to protect?</h2>
+<div class="grid three"><article><h3>Keep private files private</h3><p>Let an assistant edit a draft while refusing requests for another file.</p><a href="/observa/edge#practice">Set file permissions</a></article>
+<article><h3>Limit a workflow</h3><p>Check a request before an automation changes a record or sends a message.</p><a href="/observa/n8n#practice">Explore n8n controls</a></article>
+<article><h3>Investigate a missing result</h3><p>A run says “success”. Check the saved result before retrying.</p><a href="/observa/lite#practice">Verify a result</a></article></div></div></section>
 <section class="section mist" aria-labelledby="today-runtimes"><div class="wrap">
 <h2 id="today-runtimes">Find your setup</h2>
 <div class="setup-list">
-<a href="/observa/n8n"><strong>n8n</strong>Single-item webhook workflows</a>
-<a href="/observa/claude"><strong>Claude</strong>Agent SDK or Messages API tools</a>
-<a href="/observa/lite"><strong>Standalone Lite</strong>File, invoice or inventory checks</a>
+<a href="/observa/install#n8n"><strong>n8n</strong>Single-item webhook workflows</a>
+<a href="/observa/install#claude"><strong>Claude</strong>Agent SDK or Messages API tools</a>
+<a href="/observa/install#lite"><strong>Standalone Lite</strong>File, invoice or inventory checks</a>
 <a href="/observa/openclaw"><strong>OpenClaw · Paused</strong>Keep existing profiles. No new setup or pairing.</a></div>
-<p>Edge covers only enrolled tools. Claude chat alone is outside these integrations. Check your host and the exact versions before pairing. <a href="/observa/compatibility">See compatibility</a></p>
+<p>Edge covers only connected tools. Claude chat alone is outside these integrations. <a href="/observa/compatibility">See compatibility</a></p>
 <p id="protection"><a href="/getting-started#capabilities">Explore all workflows</a></p>
-<details id="permissions-walkthrough"><summary>Watch the Edge permissions demo · 23 seconds</summary><!-- permissions --></details>
+
 </div></section>
 <section class="section " aria-labelledby="pricing"><div class="wrap">
-<h2 id="pricing">How often will your rules change?</h2>
+<h2 id="pricing">Start free. Customize when you need to.</h2>
 <!-- overview -->
+<details id="permissions-walkthrough"><summary>Watch the Edge permissions demo · 23 seconds</summary><!-- permissions --></details>
 </div></section>
 <section class="section mist" aria-labelledby="origin"><div class="wrap">
-<h2 id="origin">Your computer, your decisions</h2>
+<h2 id="origin">You control your setup</h2>
 <p>Basic runs locally without an Observa account or per-action charges for covered local use. You choose when to update. Paid configuration uses the Dashboard and requires your approval.</p>
 <p>Connected tools still use their own services. A match confirms what the source showed at the time of the check. It cannot tell you who caused the change.</p>
 <p><a href="/trust">Data handling and limits</a> · <a href="/evidence">Test evidence</a> · <a href="/modular-governance">Modular AI Governance</a></p>
@@ -87,8 +93,8 @@
 <details><summary>Where can I get help?</summary><p>Use the <a href="/developers">Developer Center</a> for guides or <a href="/observa/support">Support</a> for technical and billing questions.</p></details>
 </div></section>
 <section class="section finish" aria-labelledby="start"><div class="wrap">
-<h2 id="start">Try one action with sample data.</h2>
-<a class="btn primary" href="/getting-started">Start free</a> <a href="/observa/install">Installation guide</a>
+<h2 id="start">Try a local check with sample data.</h2>
+<a class="btn primary" href="/getting-started">Start free</a> <a href="/observa/install">Install directly</a>
 </div></section>
 <span class="legacy-anchor" id="verification-title" aria-hidden="true"></span><span class="legacy-anchor" id="today" aria-hidden="true"></span><span class="legacy-anchor" id="home-demo-title" aria-hidden="true"></span><span class="legacy-anchor" id="demo-video-caption" aria-hidden="true"></span><span class="legacy-anchor" id="boundary" aria-hidden="true"></span><span class="legacy-anchor" id="parts-title" aria-hidden="true"></span><span class="legacy-anchor" id="problem-title" aria-hidden="true"></span><span class="legacy-anchor" id="home-limits" aria-hidden="true"></span><span class="legacy-anchor" id="shadow" aria-hidden="true"></span><span class="legacy-anchor" id="boundary-title" aria-hidden="true"></span><span class="legacy-anchor" id="lanes-title" aria-hidden="true"></span><span class="legacy-anchor" id="founders" aria-hidden="true"></span><span class="legacy-anchor" id="beta-home-title" aria-hidden="true"></span><span class="legacy-anchor" id="setup-title" aria-hidden="true"></span><span class="legacy-anchor" id="next" aria-hidden="true"></span><span class="legacy-anchor" id="repeat" aria-hidden="true"></span><span class="legacy-anchor" id="steps" aria-hidden="true"></span><span class="legacy-anchor" id="flow-title" aria-hidden="true"></span>
 </main>

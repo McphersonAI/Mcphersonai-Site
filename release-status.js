@@ -30,18 +30,27 @@ window.OBSERVA_STABLE_RELEASE = Object.freeze({
   "npm": {
     "n8n": {
       "name": "@mcpherson-ai/observa-edge-n8n",
+      "publishedVersion": "1.10.0",
+      "publishedIntegrity": "sha512-iyONF+Tg4RKBsmaHogSk8Bdv98qxQxahKEuE3TKrNPYc653GuDb+e62oDK5EbyLDceaXlaebs9e8fN3eYszygw==",
+      "basicSetup": "1.10.0",
       "version": "1.9.1",
       "sha256": "fbe4dab8ecfe99381b5cb74060020e7d4dab2ad0c99991dc1c5ee8242b3be5a9",
       "integrity": "sha512-aUbq8LgDcURALMCcuGUOCumxAiXgRSVna2x0RVBqPihSGaPb+IIQmBNvrkw59cDE6sl2o9hQctbrpdEqxGyzSg=="
     },
     "claude": {
       "name": "@mcpherson-ai/observa-edge-basic-claude",
+      "publishedVersion": "0.8.0",
+      "publishedIntegrity": "sha512-ZpCl+QBt3/kTxFpud/YkquqeLReAZ4bOBMHGx0sbjvYQwL1AHZ9pXNrjdn99hvj+CMQlHHWMSbtKGvvnM6KNHg==",
+      "basicSetup": "0.8.0",
       "version": "0.7.0",
       "sha256": "bf851b887dd23b53378495cd16a9e0576d783a3c38b11fe41476c9efac47e518",
       "integrity": "sha512-as0PpgIMVULGjpo8n4FNrdABMNpcHsjKG5YaN7Z26g4E7JIHlzOtJP0ssbOP6s9vmNtbX2F5rXXsPTyhwD9cjw=="
     },
     "openclaw": {
       "name": "@mcpherson-ai/observa-edge-basic-openclaw",
+      "publishedVersion": "1.9.0",
+      "publishedIntegrity": "sha512-sVoHFJgJgYz7LKSzYwCJ4c+YHS/DhhG4N2BUZ5+9S92HgWLRK931nrI91Xqt/hxNMMQPlZQDKI3mNklOOaC3nw==",
+      "basicSetup": null,
       "version": "1.7.0",
       "sha256": "8d91734ee064af242f73c57f716d770fbc0a48f53e08be17648fa515c83c1f17",
       "integrity": "sha512-A8ZPx/Z+XNnpBme9R+31eoa2zT1sf9rqcJ1nDd7ex9Qy3vRutA2LEHYJ7XvaCeC2CdbvmhoYnX0sy+XTUd8IEg=="
@@ -54,8 +63,9 @@ window.OBSERVA_STABLE_RELEASE = Object.freeze({
       "integrity": "sha512-tKPGCjwmuMf2VINyuOSNabtqbear451Lv6memYQQZ9hfklfH2ffyWrYA96nfT2TxpuGiO8BMr2SHpr3WeCOZPw=="
     }
   },
-  "secondaryInstaller": {"name": "@mcphersonai/observa-edge-basic-openclaw", "version": "1.7.0", "sha256": "5ca70ad7fcd87de3bd2e8da5a7093a2503ebaddd1e3c858b714fb50fdf97e9b5", "embeddedEdgeSha256": "8d91734ee064af242f73c57f716d770fbc0a48f53e08be17648fa515c83c1f17"},
+  "secondaryInstaller": {"publishedVersion": "1.9.0", "name": "@mcphersonai/observa-edge-basic-openclaw", "version": "1.7.0", "sha256": "5ca70ad7fcd87de3bd2e8da5a7093a2503ebaddd1e3c858b714fb50fdf97e9b5", "embeddedEdgeSha256": "8d91734ee064af242f73c57f716d770fbc0a48f53e08be17648fa515c83c1f17"},
   "connector": {
+    "publishedVersion": "0.15.0",
     "name": "@mcphersonai/mcpherson-governance-openclaw",
     "version": "0.13.0",
     "sha256": "6ea6bf68533d8e947137b4156d6b6203f1b1ee5b5f1414431e9078657efe9b7c",

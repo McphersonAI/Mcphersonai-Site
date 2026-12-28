@@ -27,23 +27,32 @@ export function capabilities({ protection, nodes, standard }) {
   return rows.map(row => {
     const runtime = runtimes.find(r=>r.runtime===row.runtime);
     row.release = runtime;
-    row.requiredVersion = row.plan==='Standard' ? runtime.standardVersion : runtime.version;
+    const priorInvoice = row.operation==='set_record_reviewed' && runtime.passVersion;
+    row.requiredVersion = row.plan==='Standard' ? runtime.standardVersion : runtime.basicSetup || runtime.version;
+    row.detail = row.detail.replace(runtime.version,row.requiredVersion);
+    if (priorInvoice) {
+      row.existingProfile = '/observa/install#'+(row.runtime==='n8n'?'n8n':'claude')+'-invoice';
+      row.detail += ' Design Pass only for eligible existing '+priorInvoice+' invoice profiles. Keep existing Standard on '+runtime.standardVersion+'.';
+    }
     const operation = row.source==='local' ? 'invoice-status/1' : row.operation;
-    const option = row.plan==='Basic' ? customization(row.runtime,operation,row.requiredVersion) : null;
+    const option = row.plan==='Basic' ? customization(row.runtime,operation,priorInvoice || row.requiredVersion) : null;
     row.plans = [row.plan];
     if (option) {
       row.plans.push(...option.options);
       row.upgradeOperation = operation;
+      row.upgradeVersion = priorInvoice || row.requiredVersion;
     }
     row.customization = option?.text || (row.plan==='Standard' ? 'Requires Standard for this control.' :
       row.availability==='Paused' ? 'Design Pass excluded.' : 'Basic preset. Check the scope of any customization separately.');
     row.expected = row.availability==='Paused'?'Do not install or pair.':row.plan==='Standard'?'Review the supported preset and confirm the effective policy before enabling Guard.':row.product==='Lite'?
       'Look for a signed sample read. Insufficient fresh evidence gives UNKNOWN.':
-      'The default Shadow fixture shows permission decisions with zero target dispatches.';
+      'The invoice sample checks setup only. Preview the selected operation separately in Shadow before enabling Guard.';
     if (row.availability === 'Paused') return row;
     const target = row.product === 'Lite' ? 'lite' : row.runtime === 'n8n' ? 'n8n' : 'claude';
     return { ...row, install: '/observa/install#' + (row.plan === 'Basic' ? target : 'standard-setup'),
-      firstTest: '/observa/customer-tests#test-one-installation' };
+      firstTest: row.plan==='Standard' ? '/getting-started#tree-standard-'+row.operation.replace('.', '-') :
+        row.product==='Edge' && row.operation?.startsWith('file.') ?
+        '/observa/install#'+target+'-files' : '/observa/customer-tests#test-one-installation' };
   }).sort((a,b)=>Number(a.availability==='Paused')-Number(b.availability==='Paused'));
 }
 
@@ -65,8 +74,9 @@ export function explorer(rows, escape) {
     ${change ? `<span class="optional">Optional ${change}${liteInvoice ? ' for invoices only' : ''}</span>` : ''}</summary>
     <p>${row.product} ${row.requiredVersion} ${row.plan} · <span data-preset>${escape(row.detail)}</span>${liteInvoice ? '<span data-invoice hidden>Use the eligible invoice source only. File hashes are outside this customization.</span>' : ''}</p>
     <p>${escape(row.expected)} ${escape(row.customization)}</p><a href="${escape(row.href)}">${row.availability === 'Paused' ? 'Read the restriction' : 'Review requirements'}</a>
-    ${row.install ? ` · <a href="${row.install}">${row.plan === 'Basic' ? 'Install Basic' : 'Standard requirements'}</a> · <a href="${row.firstTest}">First test</a>` : ''}
+    ${row.install ? ` · <a href="${row.install}">${row.plan === 'Basic' ? 'Install Basic' : 'Standard requirements'}</a> · <a href="${row.firstTest}">${row.plan==='Standard' ? 'Review this control' : row.firstTest.endsWith('-files') ? 'File read example' : 'First test'}</a>` : ''}
     ${liteInvoice ? '<span data-invoice hidden> · <a href="#tree-verify-invoice">Check invoice setup</a></span>' : ''}
+    ${row.existingProfile ? ' · <a href="'+row.existingProfile+'">Existing invoice setup</a>' : ''}
     ${pass ? ' · <a href="/observa/install#pass-setup">Design Pass requirements</a>' : ''}
     ${upgrades.includes('Standard') ? ' · <a href="/observa/install#standard-setup">Standard requirements</a>' : ''}
     ${change ? ` · <a href="/pricing#${row.product.toLowerCase()}">Compare ${row.product} options</a>` : ''}</details>`;

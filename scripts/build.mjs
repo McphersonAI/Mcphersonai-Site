@@ -60,7 +60,7 @@ function withBreadcrumb(html, route) {
     '/observa/cli','/observa/pairing','/observa/troubleshooting','/observa/edge-basic','/observa/compatibility',
     '/observa/install','/observa/customer-tests','/observa/licensing','/observa/claude','/observa/n8n','/observa/openclaw'];
   const parent = article ? ['/engineering-journal','Engineering Journal'] :
-    technical.includes(route) ? ['/developers','Developers'] :
+    technical.includes(route) ? ['/developers','Engineering'] :
     ['/observa/edge','/observa/lite'].includes(route) ? ['/observa','Products'] : null;
   if (!parent) return html;
   const title = matchContent(html, /<h1[^>]*>([\s\S]*?)<\/h1>/).replace(/<[^>]+>/g,' ');

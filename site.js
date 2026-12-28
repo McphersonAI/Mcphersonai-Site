@@ -92,3 +92,35 @@
   select.addEventListener('change', filterArticles);
   filterArticles();
 })();
+
+// Copy only the selected public example. Never run a command or read the clipboard.
+if (navigator.clipboard && window.isSecureContext) {
+  for (const pre of document.querySelectorAll('.install-path pre, section[aria-labelledby="lite"] pre')) {
+    if (pre.closest('details')) continue;
+    const box = document.createElement('div');
+    box.className = 'command-block';
+    const header = document.createElement('div');
+    header.className = 'copy-row';
+    const status = document.createElement('span');
+    status.setAttribute('role','status');
+    status.textContent = 'Terminal';
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.textContent = 'Copy';
+    const group = pre.closest('.sdk-path') || pre.closest('section');
+    const context = group.querySelector('h2,h3').textContent;
+    const step = [...group.querySelectorAll('pre')].indexOf(pre)+1;
+    button.setAttribute('aria-label', 'Copy '+context+' commands, step '+step);
+    button.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(pre.textContent);
+        status.textContent = 'Copied';
+      } catch {
+        status.textContent = 'Select the text to copy';
+      }
+    });
+    header.append(status,button);
+    pre.before(box);
+    box.append(header,pre);
+  }
+}
