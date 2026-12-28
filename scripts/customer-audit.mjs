@@ -29,7 +29,11 @@ for (const [id,version,pass,standard] of [['n8n','1.10.0','1.9.1','1.8.0'],['cla
   assert.equal(rows.filter(r=>r.upgradeVersion).length,id==='claude'?2:1);
   for (const row of rows) {
     if(row.plan==='Basic')assert.equal(row.requiredVersion,version);
-    if(row.operation.startsWith('file.'))assert.equal(row.firstTest,'/observa/install#'+id+'-files');
+    if(row.plan==='Standard'){
+      const target='standard-'+row.operation.replace('.', '-');
+      assert.ok(graph.nodes[target]);
+      assert.equal(row.firstTest,'/getting-started#tree-'+target);
+    } else if(row.operation.startsWith('file.'))assert.equal(row.firstTest,'/observa/install#'+id+'-files');
     if(!row.upgradeVersion)continue;
     assert.equal(row.upgradeVersion,pass);
     assert.equal(row.release.standardVersion,standard);
@@ -37,6 +41,11 @@ for (const [id,version,pass,standard] of [['n8n','1.10.0','1.9.1','1.8.0'],['cla
     assert.ok(installGuide.querySelector('#'+id+'-invoice'));
     assert.equal(passFor(row.runtime,row.operation,version),false);
   }
+}
+for(const id of ['claude','n8n']) {
+  const paths=Object.values(graph.nodes).filter(n=>n.links?.some(l=>l.href==='/observa/install#'+id+'-files'));
+  assert.ok(paths.length);
+  assert.ok(paths.every(n=>n.links.some(l=>l.label==='Test the invoice sample' && l.action==='test')));
 }
 const live = ['Basic','Design Pass','Standard'];
 const preview = ['Broker','Pro'];

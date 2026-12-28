@@ -9,7 +9,7 @@ export function firstTest(surface) {
   return {
     command: surface === 'n8n' ? 'observa-edge-n8n test' : 'node_modules/.bin/observa-claude test --name "$NAME"',
     expected: (surface === 'n8n' ? 'Use the configured service owner environment with the n8n launcher on PATH.' :
-      'From the application directory, use your configured profile name for this SDK.') +
+      'From the application directory, set NAME to the profile for this SDK. The invoice example uses NAME=demo.') +
       ' Expect allowed and refused Shadow decisions with zero target dispatches on the invoice sample. This checks invoice setup only. Test a file or message separately in Shadow.'
   };
 }

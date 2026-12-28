@@ -24,7 +24,7 @@ socket.addEventListener('message',event=>{
  if(m.method==='Network.responseReceived'&&m.params.response.status>=400&&!m.params.response.url.endsWith('/this-route-does-not-exist')) errors.push(`${activeRoute}: HTTP ${m.params.response.status} ${m.params.response.url}`);
 });
 function send(method,params={}){return new Promise((ok,no)=>{const id=nextId++;const timer=setTimeout(()=>{pending.delete(id);no(new Error('CDP timeout: '+method));},20000);pending.set(id,{ok,no,timer});socket.send(JSON.stringify({id,method,params}));});}
-async function evaluate(expression){const r=await send('Runtime.evaluate',{expression,awaitPromise:true,returnByValue:true});if(r.exceptionDetails)throw new Error(r.exceptionDetails.text);return r.result.value;}
+async function evaluate(expression){const r=await send('Runtime.evaluate',{expression,awaitPromise:true,returnByValue:true});if(r.exceptionDetails)throw new Error(activeRoute+' '+(r.exceptionDetails.exception?.description || r.exceptionDetails.text));return r.result.value;}
 const pause=ms=>new Promise(ok=>setTimeout(ok,ms));
 async function ready(path){
  for(let i=0;i<80;i++){

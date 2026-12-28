@@ -50,7 +50,8 @@ export function capabilities({ protection, nodes, standard }) {
     if (row.availability === 'Paused') return row;
     const target = row.product === 'Lite' ? 'lite' : row.runtime === 'n8n' ? 'n8n' : 'claude';
     return { ...row, install: '/observa/install#' + (row.plan === 'Basic' ? target : 'standard-setup'),
-      firstTest: row.product==='Edge' && row.operation?.startsWith('file.') ?
+      firstTest: row.plan==='Standard' ? '/getting-started#tree-standard-'+row.operation.replace('.', '-') :
+        row.product==='Edge' && row.operation?.startsWith('file.') ?
         '/observa/install#'+target+'-files' : '/observa/customer-tests#test-one-installation' };
   }).sort((a,b)=>Number(a.availability==='Paused')-Number(b.availability==='Paused'));
 }
@@ -73,7 +74,7 @@ export function explorer(rows, escape) {
     ${change ? `<span class="optional">Optional ${change}${liteInvoice ? ' for invoices only' : ''}</span>` : ''}</summary>
     <p>${row.product} ${row.requiredVersion} ${row.plan} · <span data-preset>${escape(row.detail)}</span>${liteInvoice ? '<span data-invoice hidden>Use the eligible invoice source only. File hashes are outside this customization.</span>' : ''}</p>
     <p>${escape(row.expected)} ${escape(row.customization)}</p><a href="${escape(row.href)}">${row.availability === 'Paused' ? 'Read the restriction' : 'Review requirements'}</a>
-    ${row.install ? ` · <a href="${row.install}">${row.plan === 'Basic' ? 'Install Basic' : 'Standard requirements'}</a> · <a href="${row.firstTest}">${row.firstTest.endsWith('-files') ? 'File preview' : 'First test'}</a>` : ''}
+    ${row.install ? ` · <a href="${row.install}">${row.plan === 'Basic' ? 'Install Basic' : 'Standard requirements'}</a> · <a href="${row.firstTest}">${row.plan==='Standard' ? 'Review this control' : row.firstTest.endsWith('-files') ? 'File read example' : 'First test'}</a>` : ''}
     ${liteInvoice ? '<span data-invoice hidden> · <a href="#tree-verify-invoice">Check invoice setup</a></span>' : ''}
     ${row.existingProfile ? ' · <a href="'+row.existingProfile+'">Existing invoice setup</a>' : ''}
     ${pass ? ' · <a href="/observa/install#pass-setup">Design Pass requirements</a>' : ''}

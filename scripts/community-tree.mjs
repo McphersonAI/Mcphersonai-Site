@@ -659,12 +659,14 @@ export function communityTree(matrix, install, lite, edges) {
             [d.surface+' · '+sample+'.', evidence,
               op.operation==='whatsapp' && key==='n8n' ? 'The earlier n8n WhatsApp delivery failed after acceptance.' : '',
               'Standalone Basic only. No new pairing or paid setup on this version. Keep existing installations pinned.'].filter(Boolean).join(' '),
-            [link('Install Edge','/observa/install#'+key,'install'),standalone,
+            [link('Install Edge','/observa/install#'+key,'install'),{...standalone,label:'Test the invoice sample'},
               link('Check the runtime', d.href + '#protection'), matrixLink],
             ['Preview a sample before enabling Guard. Test the chosen action and target separately.',
               'An allowed decision cannot prove completion.'],
             [sample],requirements);
           guideResult(nodes[id],d.surface,op.operation,fresh.basicSetup);
+          if(op.operation.startsWith('file.')) nodes[id].links.splice(1,0,
+            link('File read example','/observa/install#'+key+'-files'));
           if(invoice) nodes[id].links.push(link('Existing invoice customer? Check your version',profile.installLink));
         }
         return choice(id, d.surface, id, key==='openclaw'?'Paused · no setup or pairing':d.scope);
