@@ -34,7 +34,7 @@ for (const route of canonicalRoutes) {
   if (guide) {
     const section = page.querySelector('section[aria-labelledby=practice]');
     assert.equal(section.querySelectorAll('li').length,3);
-    for (const ref of ['/observa/install','/observa/customer-tests#test-one-installation','/evidence','#plans'])
+    for (const ref of ['/observa/install',guide.product==='Lite'?'/observa/install#lite-invoice':guide.install==='#n8n'?'/observa/customer-tests#test-one-installation':'/observa/install#claude-tools','/evidence','#plans'])
       assert.ok(section.innerHTML.includes(ref),route+' '+ref);
     assert.ok(catalog.includes(origin+route+'#practice') && full.includes(guide.problem),route);
   }

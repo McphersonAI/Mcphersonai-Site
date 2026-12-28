@@ -47,8 +47,9 @@ function guideMarkdown(page) {
       blocks.push('Historical only. See [archived instructions]('+origin+'/observa/install#'+section.getAttribute('aria-labelledby')+').');
       continue;
     }
-    for (const node of section.querySelectorAll('h2, h3, p, pre, table')) {
+    for (const node of section.querySelectorAll('h2, h3, h4, p, pre, table')) {
       switch (node.tagName) {
+        case 'H4': blocks.push('#### ' + node.text); break;
         case 'H3': blocks.push('### ' + node.text); break;
         case 'H2': blocks.push('## ' + node.text); break;
         case 'PRE': blocks.push('```sh\n' + node.text + '\n```'); break;
@@ -75,7 +76,7 @@ export async function readCommunityTree(root) {
     purpose: name === 'Edge' ? 'Local Shadow preview or Guard enforcement on enrolled paths' : 'Independent read from an authorized supported source',
     install: origin + '/observa/install' + (name === 'Lite' ? '#lite' : ''),
     firstTest: origin + '/observa/customer-tests#test-one-installation',
-    expected: name === 'Edge' ? 'Isolated n8n or Claude Shadow decisions with zero target dispatches' : 'Signed sample read. MATCH agrees, MISMATCH differs, UNKNOWN means insufficient fresh evidence. Causation remains unknown.',
+    expected: name === 'Edge' ? 'Select the operation in Getting Started for a Shadow walkthrough. The isolated CLI test covers invoice review only.' : 'Signed sample read. MATCH agrees, MISMATCH differs, UNKNOWN means insufficient fresh evidence. Causation remains unknown.',
     dashboard, subscriptions, runtimes:runtimes.filter(row=>row.product===name), editions:editions(name)
   }));
   return { ...tree, plans, products, totals, handoff, setup, videos, capabilities: capabilities(tree) };

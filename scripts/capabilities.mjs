@@ -3,7 +3,7 @@ const command = 'Supported command restrictions';
 const messages = 'Messaging permissions';
 const business = 'Business workflows';
 
-import {customization} from './paths.mjs';
+import {customization, firstTest, testTarget} from './paths.mjs';
 import {status,runtimes} from './offerings.mjs';
 export function capabilities({ protection, nodes, standard }) {
   const rows = protection.operations.flatMap(({ operation, intent, destinations }) =>
@@ -22,7 +22,7 @@ export function capabilities({ protection, nodes, standard }) {
   for (const item of standard.additionalControls) {
     rows.push({need: item.id === 'file.delete' ? files : item.id === 'program.run' ? command : business,
       runtime: item.surface, product: 'Edge', plan: 'Standard', availability: 'Eligible installations',
-      title: item.label, operation: item.id, detail: item.description + ' ' + standard.setup, href: '/observa/edge#upcoming-controls'});
+      title: item.label, operation: item.id, detail: 'Supported permission · '+item.description + ' ' + standard.setup, href: '/observa/edge#upcoming-controls'});
   }
   return rows.map(row => {
     const runtime = runtimes.find(r=>r.runtime===row.runtime);
@@ -44,15 +44,15 @@ export function capabilities({ protection, nodes, standard }) {
     }
     row.customization = option?.text || (row.plan==='Standard' ? 'Requires Standard for this control.' :
       row.availability==='Paused' ? 'Design Pass excluded.' : 'Basic preset. Check the scope of any customization separately.');
-    row.expected = row.availability==='Paused'?'Do not install or pair.':row.plan==='Standard'?'Review the supported preset and confirm the effective policy before enabling Guard.':row.product==='Lite'?
-      'Look for a signed sample read. Insufficient fresh evidence gives UNKNOWN.':
-      'The invoice sample checks setup only. Preview the selected operation separately in Shadow before enabling Guard.';
-    if (row.availability === 'Paused') return row;
-    const target = row.product === 'Lite' ? 'lite' : row.runtime === 'n8n' ? 'n8n' : 'claude';
-    return { ...row, install: '/observa/install#' + (row.plan === 'Basic' ? target : 'standard-setup'),
-      firstTest: row.plan==='Standard' ? '/getting-started#tree-standard-'+row.operation.replace('.', '-') :
-        row.product==='Edge' && row.operation?.startsWith('file.') ?
-        '/observa/install#'+target+'-files' : '/observa/customer-tests#test-one-installation' };
+    if (row.availability==='Paused') return {...row,expected:'Do not install or pair.'};
+    const selected = row.operation || row.source;
+    const control = row.plan==='Standard' ? standard.additionalControls.find(c=>c.id===selected) : undefined;
+    const test=firstTest(row.runtime,selected,row.requiredVersion,control);
+    if(!test) throw new Error('Missing workflow test for '+row.title);
+    const target = row.product==='Lite'?'lite':row.runtime==='n8n'?'n8n':row.runtime==='Claude Agent SDK'?'claude-agent':'claude-messages';
+    return {...row,test,expected:test.walkthrough+' '+test.expected,
+      install:'/observa/install#'+(control?'standard-setup':target),
+      firstTest:control?'/getting-started#tree-standard-'+selected.replace('.', '-'):testTarget(test)};
   }).sort((a,b)=>Number(a.availability==='Paused')-Number(b.availability==='Paused'));
 }
 
@@ -68,14 +68,15 @@ export function explorer(rows, escape) {
     const pass = row.plans.includes('Design Pass');
     const upgrades = row.plans.slice(1);
     const liteInvoice = upgrades.length && row.product==='Lite';
+    const invoiceTest = liteInvoice && firstTest(row.runtime,row.upgradeOperation,row.upgradeVersion);
     const change = upgrades.join(' or ');
     return `<details ${Object.keys(filters).map(key => `data-${key}="${escape(row[key])}"`).join(' ')} data-upgrade="${upgrades.join('|')}">
     <summary><strong>${liteInvoice ? '<span data-preset>Local file or invoice</span><span data-invoice hidden>Invoice field mapping</span>' : escape(row.title)}</strong> · ${escape(row.runtime)} · ${row.product} ${row.plan} · ${row.availability}
     ${change ? `<span class="optional">Optional ${change}${liteInvoice ? ' for invoices only' : ''}</span>` : ''}</summary>
     <p>${row.product} ${row.requiredVersion} ${row.plan} · <span data-preset>${escape(row.detail)}</span>${liteInvoice ? '<span data-invoice hidden>Use the eligible invoice source only. File hashes are outside this customization.</span>' : ''}</p>
-    <p>${escape(row.expected)} ${escape(row.customization)}</p><a href="${escape(row.href)}">${row.availability === 'Paused' ? 'Read the restriction' : 'Review requirements'}</a>
-    ${row.install ? ` · <a href="${row.install}">${row.plan === 'Basic' ? 'Install Basic' : 'Standard requirements'}</a> · <a href="${row.firstTest}">${row.plan==='Standard' ? 'Review this control' : row.firstTest.endsWith('-files') ? 'File read example' : 'First test'}</a>` : ''}
-    ${liteInvoice ? '<span data-invoice hidden> · <a href="#tree-verify-invoice">Check invoice setup</a></span>' : ''}
+    <p><span data-preset>${escape(row.expected)}</span>${invoiceTest ? '<span data-invoice hidden>'+escape(invoiceTest.walkthrough+' '+invoiceTest.expected)+'</span>' : ''} ${escape(row.customization)}</p><a href="${escape(row.href)}">${row.availability === 'Paused' ? 'Read the restriction' : 'Review requirements'}</a>
+    ${row.install ? ` · <a href="${row.install}">${row.plan === 'Basic' ? 'Install Basic' : 'Standard requirements'}</a> · <a data-preset href="${row.firstTest}">${row.plan==='Standard' ? 'Review this control' : row.firstTest.endsWith('-tools') ? 'Tool setup' : 'First test'}</a>` : ''}
+    ${liteInvoice ? '<span data-invoice hidden><a href="'+testTarget(invoiceTest)+'">Test an invoice</a> · <a href="#tree-verify-invoice">Check invoice setup</a></span>' : ''}
     ${row.existingProfile ? ' · <a href="'+row.existingProfile+'">Existing invoice setup</a>' : ''}
     ${pass ? ' · <a href="/observa/install#pass-setup">Design Pass requirements</a>' : ''}
     ${upgrades.includes('Standard') ? ' · <a href="/observa/install#standard-setup">Standard requirements</a>' : ''}

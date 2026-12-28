@@ -48,9 +48,9 @@
 <p>For n8n or Claude, the commands here test an invoice sample in Shadow. They do not test file access, message delivery or a live workflow. Check the connected tool separately before enabling Guard.</p>
 <p id="openclaw-notice"><strong>Pause OpenClaw setup and pairing.</strong> OpenClaw Edge 1.7.0 and 1.7.1 can fail the standalone test. Version 1.7.1 can also block membership and pairing commands. Pause new OpenClaw setup and pairing. Keep existing profiles, keys and receipts intact. If you see <code>TEST_PREFLIGHT_FAILED</code> or a request to reinstall the verified loop package, stop the affected workflow. Do not enable Guard or delete local state. <a href="/observa/support">Contact support</a> with your package version and the redacted error. The OpenClaw commands below are for reference only.</p>
 <p>Select the configured owner and run only the command for your module. Replace names, IDs and absolute paths with those shown by your local installation. For n8n, export <code>OBSERVA_EDGE_HOME</code> to the owner state directory and put the stock n8n launcher on PATH. Run Claude commands from its application.</p>
-<pre><code>observa-lite auth &quot;$LITE_HOME&quot;
+<p>For Lite inventory only</p><pre><code>observa-lite auth &quot;$LITE_HOME&quot;
 observa-lite test &quot;$LITE_HOME&quot;</code></pre>
-<p>Lite authenticates a fresh sample read. A business MISMATCH can still mean the source was read successfully. Latest displays the signed observation.</p>
+<p>These Lite commands check the inventory source. For a <a href="/observa/install#lite-file">file</a> or <a href="/observa/install#lite-invoice">invoice</a>, use the matching source check instead. A business MISMATCH can still mean the source was read successfully. Latest displays the signed observation.</p>
 <pre><code># OpenClaw reference only. Do not run while checks are paused.
 # observa-edge test --profile &quot;$NAME&quot;
 observa-edge-n8n test

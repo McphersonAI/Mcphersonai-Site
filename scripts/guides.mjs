@@ -96,8 +96,9 @@ export function lesson(route) {
     <a href="/observa/install${target}">install ${product} Basic free${target ? '' : ' for n8n or Claude'}</a>.</p>
     <ol>${steps.map(step=>'<li>'+step+'</li>').join('')}</ol>
     <p>${result}</p>
-    <p><a href="/observa/customer-tests#test-one-installation">Run the standalone test</a>.
-    ${lite ? 'With an authorized sample, run <code>observa-lite test "$LITE_HOME"</code> and inspect <code>observa-lite latest "$LITE_HOME"</code>. A successful read can still report a mismatch.' : 'Expect allowed and refused Shadow decisions with zero target dispatches. The supplied fixture checks readiness separately from your example.'}</p>
+    <p>${lite ? '<a href="/observa/install#lite-invoice">Check the invoice row</a> using the independently expected revision and REVIEWED status. Replace the NEW sample values. A successful read can still report a mismatch.' :
+      install==='#n8n' ? '<a href="/observa/customer-tests#test-one-installation">Test the invoice setup</a>. Expect allowed and refused Shadow decisions with zero target dispatches.' :
+      'Preview the file request in Shadow with <a href="/observa/install#claude-tools">Claude</a>'+(install==='#claude'?'':' or <a href="/observa/install#n8n-tools">n8n</a>')+'. Compare an allowed file and a protected path without changing either.'}</p>
     <p><a href="${more[0]}">${more[1]}</a> · <a href="/evidence">Test evidence and limits</a></p>
     <details><summary>When would I pay for customization?</summary>
     <p>Basic stays free. ${enabled(product) ? `<a data-cta="${slug}-compare-pass" href="/observa/${slug}#plans">${product} Design Pass</a> costs $9.99 USD once for one approved design you can reuse on that eligible installation. ${scope[product]}` : ''}
