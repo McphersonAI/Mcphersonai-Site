@@ -30,8 +30,8 @@ window.OBSERVA_STABLE_RELEASE = Object.freeze({
   "npm": {
     "n8n": {
       "name": "@mcpherson-ai/observa-edge-n8n",
-      "publishedVersion": "1.10.0",
-      "publishedIntegrity": "sha512-iyONF+Tg4RKBsmaHogSk8Bdv98qxQxahKEuE3TKrNPYc653GuDb+e62oDK5EbyLDceaXlaebs9e8fN3eYszygw==",
+      "publishedVersion": "1.11.0",
+      "publishedIntegrity": "sha512-yQoJzQADucahU95Yd4ESEBrbgMzVZvlv9LTBXKzKagsdcT7+/A3Mh8PMN3UiTr18IKTBlQIfMFkKOj3YEjMBPw==",
       "basicSetup": "1.10.0",
       "version": "1.9.1",
       "sha256": "fbe4dab8ecfe99381b5cb74060020e7d4dab2ad0c99991dc1c5ee8242b3be5a9",
