@@ -21,6 +21,7 @@ export function projection(release, file, digest){
   assert.ok(!rows.has(row.runtime)&&row.publishedVersion===pkg.publishedVersion,'publication drift');
   assert.deepEqual(row.offers.map(t=>t.tier),['basic','design_pass','standard']);
   for(const [i,t] of row.offers.entries()){
+   assert.equal(t.entitlement,['predefined','one_design','ongoing_revisions'][i],'commercial terms drift');
    assert.equal(t.cents,[0,999,1499][i]);
    assert.equal(t.interval,['free','once','month'][i]);
    assert.ok(t.eligibleVersion===null||t.eligibleVersion===row.publishedVersion);
@@ -58,6 +59,15 @@ export function previewSelection(file,digest,{runtime,operation,kind,packageName
  assert.equal(sample.authority,false);
  assert.equal(sample.package,packageName);
  assert.equal(sample.version,version);
+ assert.equal(createHash('sha256').update(sample.readme).digest('hex'),sample.readmeHash,'guide digest mismatch');
+ if(sample.report!==undefined){
+  const report=sample.report;
+  assert.equal(report.name,packageName);
+  assert.equal(report.version,version);
+  assert.equal(report.readme,sample.readmeHash);
+  assert.deepEqual(report.interfaces,sample.selections.map(s=>s.runtime));
+  assert.deepEqual(report.issues,[]);
+ }
  const matches=sample.selections.filter(s=>s.runtime===runtime && s.operation===operation && s.kind===kind);
  assert.equal(matches.length,1,'missing or ambiguous preview');
  const item=matches[0];
@@ -65,7 +75,16 @@ export function previewSelection(file,digest,{runtime,operation,kind,packageName
  else assert.ok(kind==='readiness' && operation==='verify');
  assert.ok(Array.isArray(item.commands) && item.commands.length===3);
  for(const command of item.commands)assert.ok(typeof command==='string' && command.trim() && !/[\r\n\0]/.test(command));
- assert.ok(item.commands[0].includes(packageName+'@'+version));
+ assert.ok(item.commands[0].split(/[\s)]/).includes(packageName+'@'+version));
+ const lines=sample.readme.split('\n');
+ const [install,setup,test]=item.commands.map(command=>lines.indexOf(command));
+ assert.ok(install>=0 && install<setup && setup<test,'guide command missing or out of order');
+ assert.equal(item.versionCheck!=null,item.checkpoint!==undefined,'version check and checkpoint must agree');
+ if(item.versionCheck!=null){
+  assert.ok(item.checkpoint?.includes(item.versionCheck) && item.checkpoint.includes(version),'missing version checkpoint');
+  const at=lines.indexOf(item.versionCheck);
+  assert.ok(at>install && at<setup,'version check must precede setup');
+ }
  assert.ok(typeof item.expected==='string' && item.expected.trim());
  if(item.checkpoint!==undefined)assert.ok(typeof item.checkpoint==='string' && item.checkpoint.trim());
  return {commands:item.commands,expected:item.expected,checkpoint:item.checkpoint};
