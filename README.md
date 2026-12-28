@@ -152,6 +152,18 @@ Keep `publishedVersion` and `publishedIntegrity` separate from the reference
 `version` and explicit `basicSetup`. Download availability alone never enables
 setup, pairing or a paid offer. Keep installed profiles on their approved pins.
 
+For a build with the reviewed public projection, supply both
+`OBSERVA_PUBLIC_INPUT` (file outside the site) and `OBSERVA_PUBLIC_DIGEST`
+(independent SHA-256) to `npm run audit`. This check currently accepts held
+interfaces only. Compare the output with the ordinary build. Missing evidence
+must never change the approved baseline. A private preview can use
+`previewSelection` with a separately pinned review file and an exact package,
+version, runtime, operation and test kind. Keep these files out of the site.
+Readiness checks cannot replace action demonstrations. Before enabling a
+forward guide, require matching published and setup versions, prerequisites,
+the reviewed install, setup and test sequence and its operation-specific
+procedure and expected result. Confirm host connection and mode separately.
+
 Use `scripts/installation.mjs` to render commands from the supported package
 and SDK selection. Check the actual shipped CLI syntax, host, first result
 and recovery steps before replacing an example. Reconcile `passVersion` and

@@ -1,4 +1,4 @@
-import {passFor, plans, runtimes} from './offerings.mjs';
+import {passFor, plans, runtimes, interfaces} from './offerings.mjs';
 
 // Walkthroughs describe the installed tool. Only documented CLI checks get a command.
 const requests = {
@@ -48,6 +48,15 @@ export function firstTest(surface,operation,version,control) {
       'Look for an allowed preview inside the permission and a refusal outside it. Stop on unexpected results. '+(message?'A decision cannot confirm delivery.':'Nothing should execute.')};
 }
 
+export function actionGuide(runtime,operation,verify=false){
+  const id=runtime.setup==="supported" && runtime.product==="Edge" && interfaces.get(runtime.runtime);
+  if(!id)throw new Error('Missing installation interface for '+runtime.runtime);
+  return '/observa/install?task='+operation+'#'+(verify?'verify-':'')+id;
+}
+export function liteGuide(operation) {
+  const id={'invoice-status/1':'invoice','file-sha256/1':'file',inventory:'inventory'}[operation];
+  return '/observa/install'+(id?'?task='+id:'')+'#lite';
+}
 export function testTarget(test) {
   if(test.surface==='Standalone')return '/observa/install#lite-'+({'invoice-status/1':'invoice','file-sha256/1':'file',inventory:'inventory',local:'sources'}[test.operation]);
   if(test.operation==='set_record_reviewed')return '/observa/customer-tests#test-one-installation';
@@ -78,7 +87,12 @@ export function guideResult(node, surface, operation, version) {
   if (!node.test) throw new Error('Missing guidance for '+[surface,operation,version]);
   const label=surface==='Standalone'?'Check this source':operation==='set_record_reviewed'?'Run the invoice test':'Set up the selected tool';
   node.links=node.links.map(l=>l.action==='test'?{...l,href:testTarget(node.test),label}:l);
-  if(surface==='Standalone')node.guidance=[node.test.walkthrough,node.test.expected];
+  if(surface==='Standalone'){
+    node.guidance=[node.test.walkthrough,node.test.expected];
+    if(operation!=='local')node.links=node.links.map(l=>l.action==='install'?{...l,href:liteGuide(operation)}:l);
+  }
+  if(surface!=='Standalone' && version===runtime.basicSetup && operation!=='set_record_reviewed')
+    node.links=node.links.map(l=>l.action==='test'?{...l,href:actionGuide(runtime,operation,true),label:"Verify this action"}:l);
   const upgrade = customization(surface, operation, version);
   if (upgrade) node.upgrade = upgrade;
   node.links.push({label: 'Technical documentation',href:'/developers#reference'});

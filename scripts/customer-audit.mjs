@@ -21,7 +21,8 @@ for(const [id,version] of Object.entries({n8n:'1.10.0',claude:'0.8.0',openclaw:'
     id==='claude'?2:id==='n8n'?1:0);
 }
 for (const surface of ['agent','messages']) {
-  assert.ok(commands.includes('./node_modules/.bin/observa-claude setup --name demo --surface '+surface+' --sample\n./node_modules/.bin/observa-claude test --name demo'));
+  assert.ok(commands.includes('./node_modules/.bin/observa-claude setup --name demo --surface '+surface+' --sample'));
+  assert.ok(commands.includes('./node_modules/.bin/observa-claude test --name demo'));
 }
 assert.doesNotMatch(commands.join('\n'),/--files|\bobserva-n8n\b/);
 for (const [id,version,pass,standard] of [['n8n','1.10.0','1.9.1','1.8.0'],['claude','0.8.0','0.7.0','0.6.0']]) {
@@ -33,7 +34,7 @@ for (const [id,version,pass,standard] of [['n8n','1.10.0','1.9.1','1.8.0'],['cla
       const target='standard-'+row.operation.replace('.', '-');
       assert.ok(graph.nodes[target]);
       assert.equal(row.firstTest,'/getting-started#tree-'+target);
-    } else if(row.operation!=='set_record_reviewed')assert.equal(row.firstTest,'/observa/install#'+id+'-tools');
+    } else if(row.operation!=='set_record_reviewed')assert.equal(row.firstTest,'/observa/install?task='+row.operation+'#verify-'+(id==='n8n'?id:row.runtime==='Claude Agent SDK'?'claude-agent':'claude-messages'));
     if(!row.upgradeVersion)continue;
     assert.equal(row.upgradeVersion,pass);
     assert.equal(row.release.standardVersion,standard);
@@ -61,6 +62,7 @@ for(const row of graph.capabilities){
     assert.equal(matching.length,1,row.title);
     const [key,node]=matching[0];
     assert.deepEqual(node.test,test,key);
+    assert.ok(node.links.some(l=>l.action==='install' && l.href===row.install),key);
     assert.ok(node.links.some(l=>l.action==='test' && l.href===row.firstTest),key);
   }
 }
@@ -89,6 +91,14 @@ assert.deepEqual(primaryLinks.map(([,label])=>label),
 assert.equal(primaryLinks[3][0],'/observa/install');
 for (const route of canonicalRoutes) {
   const doc = page(route);
+  for(const link of doc.querySelectorAll('a[href^="/observa/install?task="]')){
+    assert.ok(link.getAttribute('data-cta'),route+' missing install label');
+    const url=new URL(link.getAttribute('href'),'https://mcphersonai.com');
+    const guide=installGuide.querySelector(url.hash)?.closest('[data-guide]');
+    const task=url.searchParams.get('task');
+    assert.ok(guide?.querySelector('option[value="'+task+'"]'),url.href);
+    assert.ok(guide.querySelectorAll('.guide-step')[2].querySelector('[data-task="'+task+'"]'),url.href);
+  }
   const future = doc.querySelectorAll('.coming-soon');
   assert.equal(future.length,containingPlans.includes(route)?2:0,route+' preview boundary');
   assert.ok(future.every(el=>el.text==='Coming Soon' && !el.closest('a,button,form')));

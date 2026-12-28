@@ -20,7 +20,7 @@ function inline(node) {
   if (node.tagName === 'CODE') return '`' + node.text + '`';
   const label = node.childNodes.map(inline).join('');
   if (node.tagName === 'A') {
-    const url = new URL(node.getAttribute('href'), origin);
+    const url = new URL(node.getAttribute('href'), node.closest('html')?.querySelector('link[rel=canonical]')?.getAttribute('href') || origin);
     return '[' + label + '](' + url.href + ')';
   }
   return label;

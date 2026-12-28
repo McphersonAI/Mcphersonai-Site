@@ -3008,3 +3008,35 @@ legend { font-size: 21px; font-weight: 800; margin-bottom: 22px; }
   .receipt li { padding-top: 1.1rem; }
   .command-block { padding: .85rem; }
 }
+
+/* Installation guide. Each runtime remains readable without JavaScript. */
+.setup-intro.hero { padding-block: clamp(1.6rem,4vw,3rem); }
+.setup-intro.hero h1 { font-size: clamp(2.15rem,4.8vw,3.6rem); }
+.setup-intro.hero .lead { margin-bottom:0; max-width:60ch; }
+.setup-menu { padding-block:1.6rem; border-bottom:1px solid var(--line); background:#f5f9fb; }
+.setup-menu h2 { font-size:1.2rem; letter-spacing:-.025em; margin:0 0 .85rem; }
+.setup-menu p { font-size:.97rem; margin:.85rem 0 0; }
+.setup-menu .wrap, [data-guide] > .wrap { max-width:55rem; }
+.setup-picker { display:flex; gap:.5rem; flex-wrap:wrap; }
+.setup-picker a { border:1px solid #9caeb9; padding:.74rem .86rem; border-radius:.5rem; color:#152638; background:white; text-decoration:none; font-weight:650; font-size:.98rem; }
+.setup-picker a:hover { border-color:#007378; text-decoration:underline; }
+.setup-picker [aria-current] { color:#fff; background:#086967; border-color:#086967; }
+[data-guide].section { padding-block:2rem; }
+[data-guide] h2 { font-size:clamp(1.65rem,3vw,2.15rem); }
+[data-guide] [id] { scroll-margin-top:6rem; }
+[data-guide] [hidden], [data-guide][hidden] {display:none!important}
+.guide-choose { display:grid; gap:.5rem; max-width:32rem; font-weight:700; margin:1.2rem 0; }
+.guide-choose select { font:inherit; font-weight:500; min-width:0; width:100%; padding:.75rem; color:#132638; border:1px solid #647e91; border-radius:.45rem; background:white; }
+.guide-step { padding:1.35rem 0; border-top:1px solid var(--line); }
+.guide-step h3 { display:flex; align-items:center; gap:.7rem; margin:0 0 .9rem; font-size:1.45rem; }
+.guide-step h3 span { display:grid; place-items:center; width:2rem; height:2rem; color:#075c5a; font:700 1rem system-ui; border-radius:50%; background:#d6f0ed; }
+.guide-step h4 {font-size:1.08rem;margin:1.1rem 0 .35rem;}
+.guide-step p { max-width:74ch; margin:.65rem 0; }
+.guide-result { border-left:4px solid #007776; padding:1rem;background:#eaf6f4; }
+.guide-step pre { white-space:pre-wrap; overflow-wrap:anywhere; }
+@media(max-width:600px){
+ .setup-picker {display:grid;grid-template-columns:repeat(2,1fr)}
+ .setup-picker a {font-size:.9rem; padding:.7rem .48rem; text-align:center;}
+ .setup-picker a:last-child {grid-column:1/-1}
+ .setup-menu {padding-block:1.1rem}
+}
