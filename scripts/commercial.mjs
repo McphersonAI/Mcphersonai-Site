@@ -2,7 +2,7 @@ import { guideLinks, lesson, useCaseSections } from "./guides.mjs";
 import { planSection, overview } from './pricing.mjs';
 import { readFileSync } from 'node:fs';
 
-import {edgeGuides, distribution} from './installation.mjs';
+import {edgeGuides, distribution, choose} from './installation.mjs';
 import {release, status, totals, installationCopy, litePublication} from './offerings.mjs';
 
 const read = file => readFileSync(new URL('../assets/video/' + file, import.meta.url), 'utf8').trim();
@@ -40,6 +40,8 @@ export function commercial(html) {
   return html.replace(/href="https:\/\/app\.mcphersonai\.com\/?"/g, 'href="https://app.mcphersonai.com/account/signin"')
     .replace(/\{\{published:(\w+)\}\}/g, (_,id)=>release.npm[id].publishedVersion)
     .replace('<!-- edge guides -->',edgeGuides)
+    .replace('<!-- lite tasks -->',()=>choose('What do you want to verify?',[['file','File contents'],['invoice','Invoice status'],['inventory','Inventory flag']]))
+    .replaceAll('{{setup:lite}}',release.npm.lite.version)
     .replace(/<!-- distribution (\w+) -->/g, (_,id)=>distribution(id))
     .replace("<!-- guides -->", guideLinks)
     .replace("<!-- use cases -->", useCaseSections)

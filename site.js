@@ -93,6 +93,74 @@
   filterArticles();
 })();
 
+// All guide content is static. Links still work without script or storage.
+const picker = document.querySelector('.setup-picker');
+if (picker) {
+  const guides = [...document.querySelectorAll('[data-guide]')];
+  function showTask(guide,value) {
+    const select=guide.querySelector('.guide-choose select');
+    if(!select)return;
+    select.parentElement.hidden=false;
+    select.value=[...select.options].some(o=>o.value===value)?value:'';
+    const current=select.value;
+    const hint=guide.querySelector('[data-empty-task]');
+    if(hint)hint.hidden=Boolean(current);
+    for(const panel of guide.querySelectorAll('[data-task]')){
+      const task=panel.dataset.task;
+      const file=current.startsWith('file.');
+      panel.hidden=!(task===current || (task==='tools' && current && current!=='set_record_reviewed') ||
+        (task==='messages' && ['slack','telegram','whatsapp'].includes(current)) ||
+        (task==='files' && file) || (task==='governed' && (file || current==='exec')));
+    }
+    guide.querySelectorAll('.guide-step').forEach((s,i)=>{
+      if(i>0)s.hidden=!current && !(i===1 && location.hash==='#lite-sources');
+    });
+  }
+  function route() {
+    const id=location.hash.slice(1);
+    const target=document.getElementById(id);
+    const legacy=['claude','claude-tools','claude-files'].includes(id);
+    const guide=target?.closest('[data-guide]') || (legacy || !id ? guides[0] : guides.find(g=>!g.hidden)) || guides[0];
+    guides.forEach(g=>{g.hidden=g!==guide;});
+    for(const link of picker.querySelectorAll('a')){
+      if(link.hash==='#'+guide.dataset.guide)link.setAttribute('aria-current','location');
+      else link.removeAttribute('aria-current');
+    }
+    const task=target?.closest('[data-task]')?.dataset.task;
+    const chosen=new URLSearchParams(location.search).get('task') ||
+      (id==='lite-sources'?guide.querySelector('select')?.value:null);
+    const value=task==='files'||id==='claude-files'?'file.read':task==='tools'?chosen:task||chosen;
+    showTask(guide,value);
+    if (legacy && id!=='claude') {
+      for(const anchor of picker.querySelectorAll('a[href*="#claude-"]')) {
+        const next=new URL(anchor.href);
+        if(id==='claude-files')next.searchParams.set('task','file.read');
+        anchor.href=next.pathname+next.search+next.hash;
+      }
+    }
+    if(target && (legacy || target.closest('[data-guide]'))){
+      const focus=legacy?document.getElementById('protection'):
+        !target.getClientRects().length ? guide.querySelector('h2'):target;
+      focus.tabIndex=-1;
+      focus.focus({preventScroll:true});
+      focus.scrollIntoView({block:'start',behavior:'instant'});
+    }
+  }
+  for(const guide of guides){
+    guide.querySelector('.guide-choose select')?.addEventListener('change',e=>{
+      showTask(guide,e.target.value);
+      const url=new URL(location.href);
+      url.hash=guide.dataset.guide;
+      if(e.target.value)url.searchParams.set('task',e.target.value);
+      else url.searchParams.delete('task');
+      history.replaceState(null,'',url);
+    });
+  }
+  window.addEventListener('hashchange',route);
+  route();
+}
+
+
 // Copy only the selected public example. Never run a command or read the clipboard.
 if (navigator.clipboard && window.isSecureContext) {
   for (const pre of document.querySelectorAll('.install-path pre, section[aria-labelledby="lite"] pre')) {
@@ -107,10 +175,13 @@ if (navigator.clipboard && window.isSecureContext) {
     const button = document.createElement('button');
     button.type = 'button';
     button.textContent = 'Copy';
-    const group = pre.closest('.sdk-path') || pre.closest('section');
+    const group = pre.closest('[data-guide]') || pre.closest('section');
     const context = group.querySelector('h2,h3').textContent;
-    const step = [...group.querySelectorAll('pre')].indexOf(pre)+1;
-    button.setAttribute('aria-label', 'Copy '+context+' commands, step '+step);
+    const groupStep=pre.closest('.guide-step');
+    const label=groupStep?.querySelector('h3')?.textContent || 'Terminal';
+    const task=pre.closest('[data-task]')?.dataset.task || '';
+    const number=[...(pre.closest('[data-task]')||groupStep||group).querySelectorAll('pre')].indexOf(pre)+1;
+    button.setAttribute('aria-label', ['Copy',context,label,task,number].join(' '));
     button.addEventListener('click', async () => {
       try {
         await navigator.clipboard.writeText(pre.textContent);

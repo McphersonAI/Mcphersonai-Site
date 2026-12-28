@@ -66,7 +66,7 @@ export const guides = {
     steps:[
       'Identify who executes the action. For Agent SDK, register the supported MCP tool. For Messages API, route the returned tool request through the application-owned executor.',
       'Use the matching SDK command and a distinct named profile for each surface. Enroll one disposable target and keep the application in Shadow.',
-      'From the project directory run <code>node_modules/.bin/observa-claude test --name "$NAME"</code> with the configured profile name. Check both decisions before authorizing Guard locally.'
+      'Submit one exact edit to an enrolled copy and then a protected path. Confirm both Shadow decisions before authorizing Guard locally.'
     ],
     lesson:'A passing isolated test sends no target action. A native write or a different application executor is outside the tested boundary. Repeat the test separately for each enrolled surface.',
     more:['/observa/claude#an-application-owned-tool','Review the application tool boundary']
@@ -98,7 +98,7 @@ export function lesson(route) {
     <p>${result}</p>
     <p>${lite ? '<a href="/observa/install#lite-invoice">Check the invoice row</a> using the independently expected revision and REVIEWED status. Replace the NEW sample values. A successful read can still report a mismatch.' :
       install==='#n8n' ? '<a href="/observa/customer-tests#test-one-installation">Test the invoice setup</a>. Expect allowed and refused Shadow decisions with zero target dispatches.' :
-      'Preview the file request in Shadow with <a href="/observa/install#claude-tools">Claude</a>'+(install==='#claude'?'':' or <a href="/observa/install#n8n-tools">n8n</a>')+'. Compare an allowed file and a protected path without changing either.'}</p>
+      'Preview the file request in Shadow with <a href="/observa/install?task=file.edit#claude-agent">Claude Agent SDK</a>, <a href="/observa/install?task=file.edit#claude-messages">Claude Messages API</a>'+(install==='#claude'?'':' or <a href="/observa/install?task=file.edit#n8n">n8n</a>')+'. Compare an allowed file and a protected path without changing either.'}</p>
     <p><a href="${more[0]}">${more[1]}</a> · <a href="/evidence">Test evidence and limits</a></p>
     <details><summary>When would I pay for customization?</summary>
     <p>Basic stays free. ${enabled(product) ? `<a data-cta="${slug}-compare-pass" href="/observa/${slug}#plans">${product} Design Pass</a> costs $9.99 USD once for one approved design you can reuse on that eligible installation. ${scope[product]}` : ''}

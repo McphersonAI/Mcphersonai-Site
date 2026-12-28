@@ -236,7 +236,7 @@ try{
  check(await evaluate(`location.hash==='#tree-paired-source-n8n' && document.activeElement.id==='tree-paired-source-n8n'`),
    'no-JS Back returns to the prior step');
  for (const [id, install] of [
-  ['paired-result-claude-agent', '/observa/install#claude-invoice'], ['lite-result-inventory', '/observa/install#lite'],
+  ['paired-result-claude-agent', '/observa/install#claude-invoice'], ['lite-result-inventory', '/observa/install?task=inventory#lite'],
   ['edge-result-n8n', '/observa/install#n8n-invoice']
  ]) {
   await navigate('/getting-started#tree-' + id);

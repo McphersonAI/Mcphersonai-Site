@@ -3,7 +3,7 @@ const command = 'Supported command restrictions';
 const messages = 'Messaging permissions';
 const business = 'Business workflows';
 
-import {customization, firstTest, testTarget} from './paths.mjs';
+import {customization, firstTest, testTarget, actionGuide, liteGuide} from './paths.mjs';
 import {status,runtimes} from './offerings.mjs';
 export function capabilities({ protection, nodes, standard }) {
   const rows = protection.operations.flatMap(({ operation, intent, destinations }) =>
@@ -51,8 +51,8 @@ export function capabilities({ protection, nodes, standard }) {
     if(!test) throw new Error('Missing workflow test for '+row.title);
     const target = row.product==='Lite'?'lite':row.runtime==='n8n'?'n8n':row.runtime==='Claude Agent SDK'?'claude-agent':'claude-messages';
     return {...row,test,expected:test.walkthrough+' '+test.expected,
-      install:'/observa/install#'+(control?'standard-setup':target),
-      firstTest:control?'/getting-started#tree-standard-'+selected.replace('.', '-'):testTarget(test)};
+      install:control?'/observa/install#standard-setup':row.product==='Lite'?liteGuide(selected):actionGuide(runtime,selected),
+      firstTest:control?'/getting-started#tree-standard-'+selected.replace('.', '-'):row.product==='Edge'&&selected!=='set_record_reviewed'?actionGuide(runtime,selected,true):testTarget(test)};
   }).sort((a,b)=>Number(a.availability==='Paused')-Number(b.availability==='Paused'));
 }
 

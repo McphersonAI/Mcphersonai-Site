@@ -12,7 +12,9 @@ const actions = new Map(Object.entries({
 export function labelActions(html) {
   return html.replace(/<a\b([^>]*?)href="([^"]+)"([^>]*)>/g, (tag, _before, href) => {
     if (tag.includes('data-cta=')) return tag;
-    const [path, fragment] = href.split('#');
+    const [destination, hash] = href.split('#');
+    const path = destination.split('?')[0];
+    const fragment = ['claude-agent','claude-messages'].includes(hash) ? 'claude' : hash;
     const pkg = path.match(/^https:\/\/(?:registry\.npmjs\.org|www\.npmjs\.com)\/(?:package\/)?@mcpherson-ai\/([\w-]+)/);
     const action = pkg ? 'package-' + pkg[1] :
       path === '/observa/install' && ['n8n','lite','claude','claude-lite'].includes(fragment)

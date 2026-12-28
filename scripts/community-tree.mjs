@@ -1,4 +1,4 @@
-import { guideResult, firstTest } from './paths.mjs';
+import { guideResult, firstTest, actionGuide } from './paths.mjs';
 import {status,scope,plans,release,runtimes} from './offerings.mjs';
 import originalStandard from './standard-coverage.json' with {type:'json'};
 const standard = {...originalStandard, pricing:originalStandard.pricing.replace('{passStatus}',status)};
@@ -302,6 +302,7 @@ const protection = {
 };
 
 // Discovery describes verified public installations. It cannot grant membership.
+export const operations = protection.operations;
 const stable = protection.pairing.stable;
 const pairedLite = product => product === 'n8n' ? stable.lite : '0.6.1';
 protection.pairing.routes = [
@@ -661,7 +662,7 @@ export function communityTree(matrix, install, lite, edges) {
             [d.surface+' · '+sample+'.', evidence,
               op.operation==='whatsapp' && key==='n8n' ? 'The earlier n8n WhatsApp delivery failed after acceptance.' : '',
               'Standalone Basic only. No new pairing or paid setup on this version. Keep existing installations pinned.'].filter(Boolean).join(' '),
-            [link('Install Edge','/observa/install#'+(key==='claude'?profile.id:key),'install'),{...standalone},
+            [link('Install Edge',actionGuide(runtimes.find(r=>r.runtime===d.surface),op.operation),'install'),{...standalone},
               link('Check the runtime', d.href + '#protection'), matrixLink],
             ['Preview a sample before enabling Guard. Test the chosen action and target separately.',
               'An allowed decision cannot prove completion.'],

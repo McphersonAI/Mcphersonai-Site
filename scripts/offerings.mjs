@@ -3,7 +3,10 @@ import {readFileSync} from 'node:fs';
 // Read only the website's checked-in release snapshot. There is no browser override.
 const source = readFileSync(new URL('../release-status.js',import.meta.url),'utf8');
 export const release = JSON.parse(source.split('window.OBSERVA_STABLE_RELEASE = Object.freeze(')[1].split(');')[0]);
+import {projection,validate} from './release-sync.mjs';
+const reviewed=projection(release,process.env.OBSERVA_PUBLIC_INPUT,process.env.OBSERVA_PUBLIC_DIGEST);
 const {npm, designPassPurchases} = release;
+export const interfaces=new Map([['n8n','n8n'],['Claude Agent SDK','claude-agent'],['Claude Messages API','claude-messages'],['OpenClaw','openclaw'],['Standalone','lite']]);
 export const dashboard = 'https://app.mcphersonai.com/account/signin';
 export const subscriptions = 'https://app.mcphersonai.com/beta/plan';
 export const ownerLinks = '<a href="'+dashboard+'">Sign in to Observa</a> · Already signed in? <a href="'+subscriptions+'">Open Subscriptions</a>';
@@ -23,6 +26,13 @@ export const runtimes = [
   designPass:id==='openclaw'?'excluded':enabled(product)?'subject to Dashboard eligibility':'closed',
   install:id==='openclaw'?null:'https://mcphersonai.com/observa/install#'+id
 }));
+for(const [surface,id] of interfaces){
+ const item=reviewed.get(id);
+ const baseline=runtimes.find(x=>x.runtime===surface);
+ if(item)validate(item,baseline);
+ if(!item&&[...reviewed.values()].some(r=>r.package===baseline.package))throw Error('Missing package interface');
+}
+for(const id of reviewed.keys())if(![...interfaces.values()].includes(id))throw Error('Unmapped interface');
 // Publication is separate from the versions selected for setup, pairing and billing.
 export const litePublication = npm.lite.publishedVersion && npm.lite.publishedVersion !== npm.lite.version
   ? `Lite ${npm.lite.publishedVersion} is published. This guide uses Lite ${npm.lite.version} for standalone Basic and Lite ${runtimes.find(r=>r.product==='Lite').passVersion} for an eligible Design Pass. Publication alone does not change pairing or paid eligibility. Keep existing installations on their verified versions.`
@@ -76,5 +86,5 @@ export function editions(product){
 export function installationCopy() {
   const instructions = names.filter(enabled).map(n => '<p>'+requests[n]+'</p>').join('');
   return '<h2 id="pass-setup">Design Pass · $9.99 once per eligible installation</h2><p>'+status+' '+scope.Edge+' '+scope.Lite+'</p><p>'+passTerms+'</p>'+
-    (anyOpen ? instructions+'<p>Keep the terminal open. '+handoff+' If the request or price differs, stop. After purchase, approve the design for that installation.</p><p>'+ownerLinks+'</p>' : '');
+    (anyOpen ? instructions+'<p>Keep the terminal open. '+handoff+' If the request or price differs, stop. Preview the selected controls before approval. One save covers the complete eligible design, with no charge per operation. Confirm installation before relying on it. If interrupted, check the same installation and order before retrying. Standard allows continued changes while subscribed.</p><p>'+ownerLinks+'</p>' : '');
 }
