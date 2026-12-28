@@ -236,8 +236,8 @@ try{
  check(await evaluate(`location.hash==='#tree-paired-source-n8n' && document.activeElement.id==='tree-paired-source-n8n'`),
    'no-JS Back returns to the prior step');
  for (const [id, install] of [
-  ['paired-result-claude-agent', '/observa/install#claude'], ['lite-result-inventory', '/observa/install#lite'],
-  ['edge-result-n8n', '/observa/install#n8n']
+  ['paired-result-claude-agent', '/observa/install#claude-invoice'], ['lite-result-inventory', '/observa/install#lite'],
+  ['edge-result-n8n', '/observa/install#n8n-invoice']
  ]) {
   await navigate('/getting-started#tree-' + id);
   const panel = '#tree-' + id;
@@ -329,7 +329,7 @@ try{
    'return to a prior setup requires a new confirmation with JavaScript');
  // Follow the actual gated links into the existing install and test documents.
  for (const [href, path, fragment] of [
-  ['/observa/install#claude', '/observa/install', '#claude'],
+  ['/observa/install#claude-invoice', '/observa/install', '#claude-invoice'],
   ['/observa/customer-tests#reciprocal', '/observa/customer-tests', '#reciprocal']
  ]) {
   await navigate('/getting-started#tree-paired-result-claude-agent');
@@ -386,7 +386,8 @@ try{
     const search=value=>{field.value=value;field.dispatchEvent(new Event('input'));};
     search('claude');
     const entries=[...document.querySelectorAll('[data-topic] li')].filter(n=>n.checkVisibility());
-    if(entries.length!==2 || entries.some(li=>!li.textContent.includes('Claude'))) return false;
+    if(entries.length!==4 || entries.some(li=>!li.textContent.includes('Claude') || li.querySelectorAll('a').length!==1))return false;
+    if(!['/observa/install#claude-agent','/observa/install#claude-messages','/observa/claude#protection','/observa/claude#practice'].every(href=>entries.some(li=>li.querySelector('a').getAttribute('href')===href)))return false;
     search('unknown-guide-example');
     if(!document.querySelector('[data-filter] [role=status]').textContent.startsWith('No results'))return false;
     document.querySelector('.directory-tools a[href="#archive"]').click();
@@ -419,7 +420,7 @@ try{
     if(choose('runtime','OpenClaw').length) return false;
     choose('runtime','n8n');
     if(choose('need','File and workspace permissions').length) return false;
-    if(choose('plan','Standard').length!==4)return false;
+    if(choose('plan','Standard').length!==0)return false;
     if(choose('need','Business workflows').length!==1)return false;
     choose('runtime','');
     const liteStandard=choose('product','Lite');
@@ -462,6 +463,22 @@ try{
     })()`),width+'px install gate '+from);
   }
  }
+
+ await navigate('/observa/install');
+ check(await evaluate(`(async()=>{
+   const blocks=[...document.querySelectorAll('.command-block')];
+   const labels=blocks.map(el=>el.querySelector('button').getAttribute('aria-label'));
+   if(blocks.length<7 || new Set(labels).size!==blocks.length || labels.some(label=>!label))return false;
+   let copied;
+   Object.defineProperty(navigator,'clipboard',{value:{writeText:async value=>{copied=value}}, configurable:true});
+   for(const el of blocks) {
+     copied=null;
+     el.querySelector('button').click();
+     await Promise.resolve();
+     if(copied!==el.querySelector('pre').textContent || el.querySelector('[role=status]').textContent!=='Copied')return false;
+   }
+   return true;
+ })()`),'distinct copy controls reproduce visible install steps without executing them');
 
  // Test browser behavior against a disposable response fixture. Never post to the live queue.
  await navigate('/getting-started#feedback');

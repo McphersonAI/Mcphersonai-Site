@@ -2,7 +2,8 @@ import { guideLinks, lesson, useCaseSections } from "./guides.mjs";
 import { planSection, overview } from './pricing.mjs';
 import { readFileSync } from 'node:fs';
 
-import {status, totals, installationCopy, litePublication} from './offerings.mjs';
+import {edgeGuides, distribution} from './installation.mjs';
+import {release, status, totals, installationCopy, litePublication} from './offerings.mjs';
 
 const read = file => readFileSync(new URL('../assets/video/' + file, import.meta.url), 'utf8').trim();
 const transcript = {
@@ -10,8 +11,8 @@ const transcript = {
   permissions: read('permissions.vtt').split(/\n\n/).slice(1).map(cue => cue.split('\n').slice(1).join(' ')).join(' ')
 };
 const films = {
-  flagship: ['Observa Flagship',1920,1080,'png','PT2M7S','Fictional n8n invoices, a separate read-only Odoo example unavailable as a retail integration, and a staging policy preview.'],
-  permissions: ['What should it be allowed to do?',1080,1920,'jpg','PT23S','Edge Standard permissions in staging. No Design Pass purchase or production fulfillment.']
+  flagship: ['Observa Flagship',1920,1080,'png','PT2M7S','Fictional n8n invoices, a separate read-only Odoo example unavailable as a retail integration, and a sample policy preview.'],
+  permissions: ['What should it be allowed to do?',1080,1920,'jpg','PT23S','A demonstration of Edge Standard workflow permissions. Controls vary by integration.']
 };
 export const videos = Object.entries(films).map(([id,[name,width,height,ext,duration,description]]) => ({
   // Both website cuts first published with the R36 commercial release.
@@ -37,6 +38,9 @@ function player(id) {
 
 export function commercial(html) {
   return html.replace(/href="https:\/\/app\.mcphersonai\.com\/?"/g, 'href="https://app.mcphersonai.com/account/signin"')
+    .replace(/\{\{published:(\w+)\}\}/g, (_,id)=>release.npm[id].publishedVersion)
+    .replace('<!-- edge guides -->',edgeGuides)
+    .replace(/<!-- distribution (\w+) -->/g, (_,id)=>distribution(id))
     .replace("<!-- guides -->", guideLinks)
     .replace("<!-- use cases -->", useCaseSections)
     .replace(/<!-- lesson (.*?) -->/, (_, route) => lesson(route))
@@ -50,13 +54,13 @@ export function commercial(html) {
       <p class="eyebrow">Observa Flagship · 2 min 7 sec</p><h2 id="completed">One invoice, two answers</h2>
       <div class="film-row"><div><p>May the workflow mark invoice 0195 reviewed? Edge previews the decision in Shadow and enforces it in Guard. The second request, for 0228, is refused.</p>
       <p>Did the record change? Lite checks the evidence independently. Permission alone cannot tell you the outcome.</p>
-      <p id="flagship-context">Fictional n8n lab. Basic supports enrolled invoice review. The separate Odoo read is an example only, unavailable as a retail integration and unnecessary for Lite. The Standard policy preview uses staging.</p>
+      <p id="flagship-context">Fictional n8n example. The separate Odoo read is illustrative and unavailable as a retail integration. The policy preview is a demonstration.</p>
       <a href="/observa/customer-tests">Try a first test</a>
       <details><summary>What the evidence means</summary><p>AUTHORIZED != COMPLETED != VERIFIED. A matching result alone cannot establish causation.</p></details></div>
       ${player('flagship')}</div></div></section>`)
     .replace('<!-- permissions -->', `<div class="film-row portrait"><div><p class="eyebrow">Edge Standard · 23 sec · Silent</p>
       <h2 id="permissions-demo">What should it be allowed to do?</h2>
       <p>Let an assistant edit files in a chosen folder while keeping protected files out of reach. Select supported actions, review the effective permissions and approve the policy.</p>
-      <p id="permissions-context">This staging recording shows Workflow Permissions Manager. Available controls vary by runtime. It shows no Design Pass transaction. You enable Guard separately on your installation.</p>
+      <p id="permissions-context">Preview your choices before saving. Controls vary by integration. Enable Guard separately on your computer.</p>
       <a href="/observa/compatibility">Check your runtime</a></div>${player('permissions')}</div>`);
 }

@@ -23,16 +23,12 @@ export const legacyRoutes = [
   ['/observa/safety', '/trust']
 ];
 export const primaryLinks = [
-  ['/observa', 'Products'],
-  ['/use-cases', 'Use Cases'],
-  ['/pricing', 'Pricing'],
-  ['/developers', 'Developers'],
-  ['/observa/support', 'Support'],
-  ['https://app.mcphersonai.com/account/signin', 'Dashboard'],
-  ['/getting-started', 'Start free']
+  ['/', 'Home'], ['/observa', 'Products'], ['/pricing', 'Pricing'],
+  ['/observa/install', 'Install'], ['/use-cases', 'Guides'], ['/developers', 'Engineering'],
+  ['https://app.mcphersonai.com/account/signin', 'Dashboard']
 ];
 export const footerLinks = [
-  ...primaryLinks, ['/docs', 'Documentation'], ['/engineering-journal', 'Engineering Journal'],
+  ...primaryLinks, ['/getting-started', 'Start free'], ['/observa/support', 'Support'], ['/docs', 'Documentation'], ['/engineering-journal', 'Engineering Journal'],
   ['/modular-governance', 'Modular Governance'], ['/releases', 'Releases'],
   ['/evidence', 'Evidence'], ['/trust', 'Trust'], ['/about', 'About'], ['/contact', 'Contact'],
   ['/privacy', 'Privacy'], ['/terms', 'Terms']

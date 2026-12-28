@@ -20,7 +20,7 @@
 </header>
 <main id="main" tabindex="-1">
 <section class="hero compact-hero"><div class="wrap"><div class="hero-copy">
-<p class="eyebrow">Observa</p><h1>Developer Center</h1>
+<p class="eyebrow">Observa Engineering</p><h1>Developer Center</h1>
 <p class="lead">Install, configure and test supported AI workflows. Find the exact requirements for your runtime before making changes.</p>
 <div class="cta-row"><a class="btn dark" href="/observa/install">Installation guide</a><a href="/observa/compatibility">Compatibility matrix</a></div></div></div></section><div class="wrap directory" data-directory>
 <div class="directory-tools">
@@ -42,8 +42,12 @@
 <h2 id="start">Getting Started</h2>
 <p>Set up one product, run a disposable test and inspect the result.</p>
 <ul>
-<li><a href="/observa/install">Install Edge or Lite</a></li>
-<li><a href="/observa/compatibility#qualified-installations">Check host and runtime prerequisites</a></li>
+<li><a href="/observa/install#n8n">n8n workflow</a></li>
+<li><a href="/observa/install#claude-agent">Claude Agent SDK</a></li>
+<li><a href="/observa/install#claude-messages">Claude Messages API</a></li>
+<li><a href="/observa/install#lite">Standalone Lite</a></li>
+<li><a href="/observa/install#openclaw-status">OpenClaw downloads and setup restrictions</a></li>
+<li><a href="/observa/compatibility#protection">Check host and runtime prerequisites</a></li>
 <li><a href="/observa/customer-tests#test-one-installation">First local tests and expected results</a></li>
 <li><a href="/getting-started#dashboard-wizard">Dashboard and Wizard</a></li>
 <li><a href="/observa/pairing">Pairing and access requirements</a></li>
@@ -55,7 +59,7 @@
 <ul>
 <li><a href="/observa/n8n">n8n · stock webhook workflows</a></li>
 <li><a href="/observa/claude#protection">Claude Agent SDK · registered MCP tool</a></li>
-<li><a href="/observa/claude#an-application-owned-tool">Claude Messages API · application executor</a></li>
+<li><a href="/observa/claude#practice">Claude Messages API · application executor</a></li>
 <li><a href="/observa/lite#choose-a-supported-source">Standalone Lite · supported sources</a></li>
 <li><a href="/observa/openclaw">OpenClaw · new setup and pairing paused</a></li>
 </ul></section>
@@ -78,13 +82,14 @@
 <li><a href="/observa/cli#current-commands">CLI commands by product</a></li>
 <li><a href="/observa/compatibility">Compatibility matrix and platform requirements</a></li>
 <li><a href="/getting-started#capabilities">Operation catalog and workflow filters</a></li>
-<li><a href="/releases#standard-release">Supported package names and versions</a></li>
+<li><a href="/releases#protection">Supported package names and versions</a></li>
 <li><a href="/observa/licensing">Licensing for personal, agency and commercial use</a></li>
 <li><a href="/llms.txt">AI documentation index</a></li>
 <li><a href="/observa/community.json">Community Tree JSON</a></li>
 </ul></section>
 <section aria-labelledby="security" data-topic>
 <h2 id="security">Security and Trust</h2>
+<p>Explore the system architecture, how Edge enforces permissions and the limits of independent verification.</p>
 <p>Understand where enforcement ends and what independent observation can establish.</p>
 <ul>
 <li><a href="/modular-governance">Local architecture and membership</a></li>
@@ -110,10 +115,11 @@
 </ul></section>
 <section aria-labelledby="maintenance" data-topic>
 <p class="eyebrow">Version specific</p><h2 id="maintenance">Releases and Maintenance</h2>
+<p>Separate published downloads from compatible setup, recovery and existing paid versions.</p>
 <p>Choose updates manually. Preserve paid versions and check both sides of any pairing.</p>
 <ul>
 <li><a href="/releases">Release notes and known limitations</a></li>
-<li><a href="/releases#standard-release">Package verification and checksums</a></li>
+<li><a href="/releases#protection">Package verification and checksums</a></li>
 <li><a href="/observa/compatibility#membership-and-selection">Compatibility and pairing changes</a></li>
 <li><a href="/observa/install#rollback-and-recovery">Basic updates, rollback and recovery</a></li>
 <li><a href="/observa/customer-tests#openclaw-notice">OpenClaw setup and pairing hold</a></li>
@@ -121,6 +127,7 @@
 </ul></section>
 <section aria-labelledby="archive" data-topic>
 <p class="eyebrow">Historical only</p><h2 id="archive">Historical Archive</h2>
+<ul><li><a href="/observa/install#older-examples">Earlier command examples</a></li><li><a href="/observa/install#openclaw">OpenClaw installation history</a></li></ul>
 <p>For older installations and past evaluations only. Do not use these instructions for a new setup.</p>
 <ul>
 <li><a href="/observa#legacy-packages">Earlier observer packages</a></li>

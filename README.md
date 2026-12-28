@@ -130,9 +130,9 @@ reduced motion. Failed or unavailable checks remain unresolved.
 | `/terms` | Founding Beta responsibilities, software licenses and service scope |
 | `/qsr-systems` | QSR origin, outside primary navigation |
 
-The build renders primary navigation from `scripts/site-contract.mjs`. Products,
-Use Cases, Pricing, Developers, Support, Dashboard and Start free
-are available across the site. About and Contact are in the shared footer.
+The build renders Home, Products, Pricing, Install, Guides, Engineering and
+Dashboard from `scripts/site-contract.mjs`. Guides uses the existing use cases
+route. Engineering uses /developers. The shared footer includes support.
 Workflow qualification and the Founding Pilot retain their existing routes.
 
 The build renders plan comparisons from `scripts/pricing.mjs`. Keep sales flags in
@@ -145,10 +145,20 @@ the workflow filters and structured product offers until release approval.
 
 ## Coordinated release staging
 
-The stable product pages identify the current npm packages, qualified hosts,
-surfaces, sources and customer tests. The installation guide and generated
-agent documents use the same pins. Dated release records preserve the package
-identities, enrollment and licensing terms of their editions.
+Before a release, reconcile the reviewed availability record with the public
+package, version, integrity, README, marketplace listings and owner Dashboard.
+Use the existing website snapshot in `release-status.js` for public fields only.
+Keep `publishedVersion` and `publishedIntegrity` separate from the reference
+`version` and explicit `basicSetup`. Download availability alone never enables
+setup, pairing or a paid offer. Keep installed profiles on their approved pins.
+
+Use `scripts/installation.mjs` to render commands from the supported package
+and SDK selection. Check the actual shipped CLI syntax, host, first result
+and recovery steps before replacing an example. Reconcile `passVersion` and
+`standardVersion` independently for each operation in `scripts/offerings.mjs`.
+If evidence is incomplete, keep the existing restrictions. Review the generated
+HTML, Markdown, workflow catalog, pricing and handoffs together before release.
+Dated release records retain the original terms and version history.
 
 ### Weekly Engineering Journal articles
 

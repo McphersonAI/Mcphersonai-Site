@@ -42,6 +42,11 @@ function guideMarkdown(page) {
     inline(required(main, '.lead'))
   ];
   for (const section of main.querySelectorAll('section[aria-labelledby]')) {
+    // Never present retired package combinations as runnable setup in the generated guide.
+    if (['older-examples','openclaw'].includes(section.getAttribute('aria-labelledby'))) {
+      blocks.push('Historical only. See [archived instructions]('+origin+'/observa/install#'+section.getAttribute('aria-labelledby')+').');
+      continue;
+    }
     for (const node of section.querySelectorAll('h2, h3, p, pre, table')) {
       switch (node.tagName) {
         case 'H3': blocks.push('### ' + node.text); break;
@@ -66,7 +71,7 @@ export async function readCommunityTree(root) {
   const [matrix, install, lite, ...edgePages] = await Promise.all(guides.map(name => readPage(root, 'observa/' + name)));
   const tree = communityTree(matrix, install, lite, Object.fromEntries(edges.map((name, index) => [name, edgePages[index]])));
   const products = ['Edge','Lite'].map(name => ({
-    name: 'Observa ' + name, verified: '2026-12-19', currency: 'USD',
+    name: 'Observa ' + name, verified: '2026-12-27', currency: 'USD',
     purpose: name === 'Edge' ? 'Local Shadow preview or Guard enforcement on enrolled paths' : 'Independent read from an authorized supported source',
     install: origin + '/observa/install' + (name === 'Lite' ? '#lite' : ''),
     firstTest: origin + '/observa/customer-tests#test-one-installation',
@@ -86,7 +91,11 @@ export async function discoveryFiles(root, providedTree) {
   const packageSpecs = install.querySelectorAll('main pre code')
     .flatMap(code => [...code.text.matchAll(/(?:^|\s)(@mcpherson-ai\/[\w-]+@[\w.+-]+)/g)].map(m => m[1]))
     .filter(spec => !spec.includes('-rc.'));
-  if (new Set(packageSpecs).size !== 5 || offers.length !== 3) {
+  for (const id of ['n8n-invoice','claude-invoice']) {
+    const section = required(install, 'section[aria-labelledby="'+id+'"]');
+    packageSpecs.push(required(section,'code').text);
+  }
+  if (new Set(packageSpecs).size !== 7 || offers.length !== 3) {
     throw new Error('Review the discovery catalog against the installation guide and plan cards.');
   }
 
@@ -123,7 +132,7 @@ export async function discoveryFiles(root, providedTree) {
     ...offers, retention.Edge, retention.Lite, retention.Standard,
     'Existing subscriptions keep their agreed terms. Keep paid installations on their approved versions.',
     '### Public npm references for Basic',
-    Array.from(new Set(packageSpecs)).map(spec => (spec.includes('openclaw') ? '- Historical only. Setup and pairing paused. ' : spec.endsWith('lite@0.6.1') ? '- Claude Edge 0.7.0 invoice pairing only. ' : '- ') + '`' + spec + '`').join('\n'),
+    Array.from(new Set(packageSpecs)).map(spec => (runtimes.some(r=>r.product==='Edge' && spec===r.package+'@'+r.passVersion) ? '- Existing invoice profiles only. ' : spec.includes('openclaw') ? '- Historical only. Setup and pairing paused. ' : spec.endsWith('lite@0.6.1') ? '- Claude Edge 0.7.0 invoice pairing only. ' : '- ') + '`' + spec + '`').join('\n'),
     "### Stable installation limits\n\nChoose a bounded file operation, fixed non-elevated printf or an enrolled Slack, Telegram or WhatsApp tool on n8n, Claude Agent SDK or Claude Messages API. These runtimes support enrolled invoice review under Basic. Keep production Standard installations on their current exact versions. Active production-signed migration remains unverified. OpenClaw setup and pairing are paused. Earlier instructions are historical only. Use the matching stable versions listed above. Do not select next for pairing. Controlled messaging does not prove delivery. Historical n8n Meta acceptance ended in delivery failure 131031.",
     '## Documentation',
     [

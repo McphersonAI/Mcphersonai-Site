@@ -11,14 +11,14 @@ const previews = [
   {
     name: 'Pro', price: 29.99,
     benefit: 'Combine policy editing and brokered execution',
-    detail: 'Planned to include Standard configuration and Broker functionality, with granular workflow permissions, conditional human approval and individual agent controls. Ongoing editing would support advanced policy management.',
-    limit: 'For workflows that need ongoing changes and closer control over who can act.'
+    detail: 'Planned to combine Standard configuration and Broker with individual agent and destination controls, conditional human approval, schedules, thresholds and operation limits where supported.',
+    limit: 'Controls will vary by integration.'
   }
 ];
 const previewLabel = '<span class="coming-soon">Coming Soon</span>';
 const pitch = {
   Basic: ['Start with a preset', 'Preview a file edit or check an invoice locally. No Observa account required.'],
-  'Design Pass': ['One approved design', 'Keep and reuse one eligible design on its original installation. No subscription.'],
+  'Design Pass': ['Customize once', 'Preview and test before approval. Keep using your saved design on the original installation without a subscription.'],
   Standard: ['Change rules regularly', 'Revise supported permissions or verification rules while subscribed.']
 };
 const examples = {
@@ -37,10 +37,10 @@ const price = plan => plan.price ? '$' + plan.price.toFixed(2) + (plan.interval 
 const heading = plan => `<h3>${plan.name}</h3><p class="plan-price">${price(plan)}</p>`;
 
 export function overview() {
-  return `<p>Available now for Edge and Lite. Prices are in USD per eligible product installation.</p>
+  return `<p>Choose Edge or Lite independently. USD per eligible product installation.</p>
     <div class="grid three plan-options">${plans.map(plan => `<article>${heading(plan)}<strong>${pitch[plan.name][0]}</strong>
       <p>${pitch[plan.name][1]}</p>${action(null,plan)}</article>`).join('')}</div>
-    <p class="scope-note">Edge Design Pass covers eligible invoice review policies only. Lite uses a separate verification design. New OpenClaw setup is paused.</p>
+    <p class="scope-note">Design Pass currently covers eligible invoice review (Edge) or invoice verification (Lite). New OpenClaw setup and sales are paused.</p>
     <p class="pass-start"><a href="/pricing">Compare plans and installation requirements</a></p>
     <p class="preview-line">Planned for Edge only · ${previews.map(p=>p.name+' '+price(p)+' '+previewLabel).join(' · ')}</p>
     <details><summary>How long is local evidence kept?</summary><p>${retention.Edge} ${retention.Lite} ${retention.Standard}</p></details>
@@ -71,15 +71,15 @@ export function planSection(product) {
   const pins = [...new Set(runtimes.filter(r=>r.product===product && r.setup==='supported').map(r=>
     (r.runtime.startsWith('Claude') ? 'Claude' : edge ? 'n8n' : 'Lite')+' '+r.standardVersion))];
   return `<div data-plans="${product}">
-    <p>Available now · USD per eligible ${product} installation. ${edge ? 'New OpenClaw setup and pairing are paused. Keep existing paid profiles pinned.' : 'Use Lite independently. An Edge purchase is separate.'}</p>
+    <p>Available now · USD per eligible ${product} installation. ${edge ? 'New OpenClaw setup, purchases and pairing are paused. Keep existing paid profiles pinned.' : 'Use Lite independently. An Edge purchase is separate.'}</p>
     <div class="grid three plan-options">${editions(product).map((plan,i)=>`<article data-plan="${plan.name}">
       ${heading(plan)}<strong>${pitch[plan.name][0]}</strong><p>${examples[product][i]}</p>
       ${i===0 ? '<p>No account required. '+retention[product]+'</p>' : i===2 ? '<p>'+retention.Standard+'</p>' : ''}
-      ${i===1 ? '<p>Reuse your design on this installation without a subscription. For changes, buy another eligible Pass or upgrade to Standard.</p>' : ''}
+      ${i===1 ? '<p>Preview and test before approval. One credit saves the complete eligible design. Reuse it indefinitely on this installation. Choose Standard for ongoing changes.</p>' : ''}
       ${action(product,plan)}
     </article>`).join('')}</div>
     <p class="scope-note">${enabled(product) ? scope[product] : product+' Design Pass purchases are closed.'}</p>
-    <p>Sign in as the owner and choose Account → Subscriptions. Confirm the installation and monthly price. Existing Standard versions · ${pins.join(' or ')}${edge ? ' or OpenClaw '+runtimes.find(r=>r.runtime==='OpenClaw').standardVersion+' (existing profiles only)' : ''}. A Basic installation does not establish paid eligibility. <a href="/observa/install#standard-setup">Standard requirements</a></p>
+    <p>For Standard, sign in and open Subscriptions. Check the price and installation. Keep existing Standard versions · ${pins.join(' or ')}${edge ? ' or OpenClaw '+runtimes.find(r=>r.runtime==='OpenClaw').standardVersion+' (existing profiles only)' : ''}. A Basic installation does not establish paid eligibility. <a href="/observa/install#standard-setup">Standard requirements</a></p>
     ${edge ? previewRows() : ''}
     <details class="owner-terms"><summary>Approval, changes and restoration</summary><p>${passTerms}</p>
       <p>Keep your current Standard version. Active production migration is unverified. Existing billing terms and purchased rights are preserved.</p>

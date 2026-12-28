@@ -2975,3 +2975,36 @@ legend { font-size: 21px; font-weight: 800; margin-bottom: 22px; }
 .journal-entries .subject-line { font-size: .92rem; color: var(--accent-ink); margin-top: 1.25rem; font-weight: 650; }
 .journal-entries .meta { font-size: .8rem; }
 .plan-options .btn { max-width: 100%; text-align: center; line-height: 1.3; }
+
+/* Customer journeys and installation instructions */
+.hero .promise { margin-top: .75rem; color: var(--accent-light); font-weight: 650; }
+.examples .grid { margin-top: 1.65rem; }
+.examples article { border-top: 2px solid var(--line); padding-top: 1.25rem; }
+.examples p { margin: .75rem 0; }
+.examples a, .path-links a { font-weight: 700; }
+.extra-docs { padding-block: 1.25rem; border-block-start: 1px solid var(--line); }
+.extra-docs > summary, .install-path summary { padding-block: .9rem; cursor: pointer; font-weight: 700; }
+.extra-docs .wrap { width: 100%; }
+.path-links { display: flex; flex-wrap: wrap; gap: .4rem 1.25rem; margin-block: 1.25rem; }
+.install-path, [aria-labelledby="lite"], [aria-labelledby="pass-setup"] { overflow-wrap: anywhere; }
+.install-path h3, .sdk-path, .install-path details { margin-block: 1.6rem .5rem; }
+.install-path + .install-path, .sdk-path { border-top: 1px solid var(--line); }
+.install-path > .wrap, .install-path ~ section > .wrap { max-width: 55rem; }
+.install-path p { margin-block: .6rem; max-width: 75ch; }
+.command-block { background: var(--navy); color: white; border-radius: .65rem; margin-block: 1rem; padding: 1rem; }
+.command-block pre { margin: 0; padding: .7rem 0 0; background: transparent; color: inherit; border: 0; white-space: pre-wrap; overflow-wrap: anywhere; }
+.command-block code { background: transparent; color: inherit; }
+.copy-row { display: flex; align-items: center; justify-content: space-between; gap: 1em; color: #b8e5df; font: 600 .86rem ui-monospace,monospace; }
+.copy-row button { min-height: 44px; padding-inline: 1em; border: 1px solid #92cfc5; border-radius: .45rem; color: white; font: 600 .92rem system-ui; background: #204656; cursor: pointer; }
+.copy-row button:hover { background: #14675f; }
+.copy-row button:focus-visible { outline: 3px solid #ffd58a; outline-offset: 3px; }
+:where(h2,h3,section,details,summary)[id] { scroll-margin-top: 6rem; }
+#permissions-walkthrough { margin-top: 1.15rem; }
+.ux-home ~ .section { padding-block: clamp(2rem,3.6vw,3.4rem); }
+@media(max-width: 760px) {
+  .ux-home .receipt { margin-top: .25rem; }
+  .ux-home .product-choice { margin-top: 1.5rem; }
+  .ux-home .product-choice article { padding-block: 1.2rem; }
+  .receipt li { padding-top: 1.1rem; }
+  .command-block { padding: .85rem; }
+}
