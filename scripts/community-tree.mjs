@@ -1,5 +1,5 @@
 import { guideResult, firstTest } from './paths.mjs';
-import {status,scope,plans,release} from './offerings.mjs';
+import {status,scope,plans,release,runtimes} from './offerings.mjs';
 import originalStandard from './standard-coverage.json' with {type:'json'};
 const standard = {...originalStandard, pricing:originalStandard.pricing.replace('{passStatus}',status)};
 const openClawNotice = 'OpenClaw Edge 1.7.0 and 1.7.1 can fail the standalone test. Version 1.7.1 can also block membership and pairing commands. Pause new OpenClaw setup and pairing. Keep existing profiles, keys and receipts intact.';
@@ -563,15 +563,17 @@ export function communityTree(matrix, install, lite, edges) {
       [link('Read the OpenClaw notice', tests + '#openclaw-notice')]);
   }
   for (const control of standard.additionalControls) {
+    const installed=runtimes.find(r=>r.runtime===control.surface);
     const id = 'standard-' + control.id.replace('.', '-');
     nodes['edge-claude-messages'].choices.splice(-2,0,choice(id,control.label,id,'Standard · eligible profiles only'));
     nodes[id] = outcome('needs-input', control.label + ' · Standard',
-      control.description + ' Only the enrolled Claude Messages API executor supports this control. Keep existing Standard profiles pinned to @mcpherson-ai/observa-edge-basic-claude@0.6.0. Check the eligible installation in the Dashboard before subscribing. Preview the effective permission before enabling Guard.',
+      'Supported permission · '+control.description + ' Only the enrolled Claude Messages API executor supports this control. Keep existing Standard profiles pinned to '+installed.package+'@'+installed.standardVersion+'. Check the eligible installation in the Dashboard before subscribing. Preview the effective permission before enabling Guard.',
       [link('Compare Edge plans','/pricing#edge'), link('Check Standard setup', '/observa/install#standard-setup'), link('Review local permissions', '/observa/edge#upcoming-controls'), link('Check the test profile',tests+'#test-one-installation')]);
     nodes[id].description += ' The Dashboard receives display labels. Leave out credentials and personal information.';
     if (control.id==='file.delete') nodes[id].description += ' Use a disposable file for the test. Removal is permanent.';
     nodes[id].stage = steps[3];
-    nodes[id].test = firstTest(control.surface);
+    nodes[id].test = firstTest(control.surface,control.id,installed.standardVersion,control);
+    nodes[id].links.pop();
     nodes[id].description += ' Standard costs $'+plans.find(p=>p.name==='Standard').price+' monthly per eligible installation. Use a disposable configured profile with Node 24.18.0 and Messages SDK 1.14.0 on macOS ARM64.';
   }
   // Offer a one-time change only on the verified invoice paths. Keep the
@@ -628,7 +630,7 @@ export function communityTree(matrix, install, lite, edges) {
     paired.choices.push(choice('other-task','A different action','outside-source'));
     const result = nodes['paired-result-'+id];
     if (result.status==='recommended') {
-      result.test = firstTest(profile.label);
+      result.test = firstTest(profile.label,'set_record_reviewed',profile.packageSpec.split('@').at(-1));
       result.links.push(link('Read the pairing guide','/observa/pairing'));
       result.description += ' Run the isolated tests separately before confirming membership. A passing reciprocal check produces no business action. Pairing does not establish paid eligibility.';
     }
@@ -659,14 +661,12 @@ export function communityTree(matrix, install, lite, edges) {
             [d.surface+' · '+sample+'.', evidence,
               op.operation==='whatsapp' && key==='n8n' ? 'The earlier n8n WhatsApp delivery failed after acceptance.' : '',
               'Standalone Basic only. No new pairing or paid setup on this version. Keep existing installations pinned.'].filter(Boolean).join(' '),
-            [link('Install Edge','/observa/install#'+key,'install'),{...standalone,label:'Test the invoice sample'},
+            [link('Install Edge','/observa/install#'+(key==='claude'?profile.id:key),'install'),{...standalone},
               link('Check the runtime', d.href + '#protection'), matrixLink],
             ['Preview a sample before enabling Guard. Test the chosen action and target separately.',
               'An allowed decision cannot prove completion.'],
             [sample],requirements);
           guideResult(nodes[id],d.surface,op.operation,fresh.basicSetup);
-          if(op.operation.startsWith('file.')) nodes[id].links.splice(1,0,
-            link('File read example','/observa/install#'+key+'-files'));
           if(invoice) nodes[id].links.push(link('Existing invoice customer? Check your version',profile.installLink));
         }
         return choice(id, d.surface, id, key==='openclaw'?'Paused · no setup or pairing':d.scope);
@@ -757,7 +757,7 @@ export function communityHtml(tree) {
   ${options ? `<ul class="tree-choices">${options}</ul>` : ''}
   ${id===tree.start ? '<p class="all-workflows"><a href="#capabilities">Explore all workflows</a> · <a href="/pricing">Compare plans</a></p>' : ''}
   ${nextSteps}
-  ${node.test ? `<p class="test-note"><strong>First test after setup</strong> <code>${escapeHtml(node.test.command)}</code></p><p>${escapeHtml(node.test.expected)}</p>` : ''}
+  ${node.test ? `<p class="test-note"><strong>First test after setup</strong> ${escapeHtml(node.test.walkthrough)}${node.test.command?' <code>'+escapeHtml(node.test.command)+'</code>':''}</p><p>${escapeHtml(node.test.expected)}</p>` : ''}
   ${node.upgrade ? `<p class="scope-note">${escapeHtml(node.upgrade.text)}</p>` : ''}
 </section>`;
   }).join('\n');
@@ -796,7 +796,7 @@ export function communityMarkdown(tree) {
         `- ${markdownLink({ label, href: '#' + panelId(next) })} → \`${next}\`${description ? '. ' + description : ''}`
       ).join('\n'));
     }
-    if (node.test) blocks.push('First test after setup: `'+node.test.command+'` · '+node.test.expected);
+    if (node.test) blocks.push('First test after setup · '+node.test.walkthrough+(node.test.command?' `'+node.test.command+'`':'')+' · '+node.test.expected);
     if (node.upgrade) blocks.push(node.upgrade.text);
     if (node.requirements) {
       blocks.push('Confirm that your setup meets these requirements before opening the install and test steps.', node.requirements.map(item => '- ' + item).join('\n'));

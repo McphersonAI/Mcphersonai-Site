@@ -160,6 +160,14 @@ If evidence is incomplete, keep the existing restrictions. Review the generated
 HTML, Markdown, workflow catalog, pricing and handoffs together before release.
 Dated release records retain the original terms and version history.
 
+Match each workflow to its installed interface, operation and version in
+`scripts/paths.mjs`. Use the same result for guided setup and the catalog.
+Keep a manual walkthrough when the installed CLI has no matching test. Verify
+the command and the operation separately against the published package. Check
+the source headings in generated Markdown, the matching result in community
+JSON and filtered plan links. A plan-level release record alone cannot enable
+an operation, change existing customer service or establish pairing.
+
 ### Weekly Engineering Journal articles
 
 At each website release, compare the existing editorial queue and recent weekly

@@ -3,7 +3,7 @@ import {readFileSync} from 'node:fs';
 import {parse} from 'node-html-parser';
 import {canonicalRoutes, fileForRoute, primaryLinks} from './site-contract.mjs';
 import {passFor, enabled, release} from './offerings.mjs';
-import {customization} from './paths.mjs';
+import {customization,firstTest} from './paths.mjs';
 
 const read = file => readFileSync('dist/'+file, 'utf8');
 const page = route => parse(read(fileForRoute(route)));
@@ -17,7 +17,7 @@ for(const [id,version] of Object.entries({n8n:'1.10.0',claude:'0.8.0',openclaw:'
   assert.equal(pkg.publishedVersion,version);
   assert.match(pkg.publishedIntegrity,/^sha512-/);
   assert.ok(page('/observa/'+id).text.includes(spec),spec);
-  assert.equal(commands.filter(c=>c.includes('npm install --ignore-scripts --save-exact '+spec)).length,
+  assert.equal(commands.filter(c=>c.includes('npm install') && c.includes('--ignore-scripts') && c.includes(spec)).length,
     id==='claude'?2:id==='n8n'?1:0);
 }
 for (const surface of ['agent','messages']) {
@@ -33,7 +33,7 @@ for (const [id,version,pass,standard] of [['n8n','1.10.0','1.9.1','1.8.0'],['cla
       const target='standard-'+row.operation.replace('.', '-');
       assert.ok(graph.nodes[target]);
       assert.equal(row.firstTest,'/getting-started#tree-'+target);
-    } else if(row.operation.startsWith('file.'))assert.equal(row.firstTest,'/observa/install#'+id+'-files');
+    } else if(row.operation!=='set_record_reviewed')assert.equal(row.firstTest,'/observa/install#'+id+'-tools');
     if(!row.upgradeVersion)continue;
     assert.equal(row.upgradeVersion,pass);
     assert.equal(row.release.standardVersion,standard);
@@ -42,11 +42,44 @@ for (const [id,version,pass,standard] of [['n8n','1.10.0','1.9.1','1.8.0'],['cla
     assert.equal(passFor(row.runtime,row.operation,version),false);
   }
 }
-for(const id of ['claude','n8n']) {
-  const paths=Object.values(graph.nodes).filter(n=>n.links?.some(l=>l.href==='/observa/install#'+id+'-files'));
-  assert.ok(paths.length);
-  assert.ok(paths.every(n=>n.links.some(l=>l.label==='Test the invoice sample' && l.action==='test')));
+assert.equal(graph.capabilities.length,47);
+for(const row of graph.capabilities){
+  if(row.availability==='Paused'){assert.ok(!row.test && !row.firstTest);continue;}
+  const test=row.test;
+  assert.equal(test.operation,row.operation || row.source);
+  assert.equal(test.surface,row.runtime);
+  assert.equal(test.version,row.requiredVersion);
+  assert.ok(test.walkthrough && test.expected);
+  assert.equal(firstTest(row.runtime,test.operation,'unsupported'),null);
+  if(row.product==='Edge' && test.operation!=='set_record_reviewed'){
+    assert.ok(!test.command);
+    assert.doesNotMatch(test.walkthrough,/invoice/i.test(row.title)?/invoice sample/i:/invoice/i);
+    assert.ok(!row.plans.includes('Design Pass'));
+  }
+  if (row.product==='Edge' && row.plan==='Basic'){
+    const matching=Object.entries(graph.nodes).filter(([k,n])=>k.startsWith('route-') && n.title==='Edge Basic · '+row.title && n.test?.surface===row.runtime);
+    assert.equal(matching.length,1,row.title);
+    const [key,node]=matching[0];
+    assert.deepEqual(node.test,test,key);
+    assert.ok(node.links.some(l=>l.action==='test' && l.href===row.firstTest),key);
+  }
 }
+for(const [key,node] of Object.entries(graph.nodes)){
+  if(!node.test)continue;
+  const t=node.test;
+  assert.ok(page('/getting-started').querySelector('#tree-'+key).text.includes(t.walkthrough));
+  assert.ok(read('observa/community.md').includes(t.walkthrough));
+  if(t.operation!=='set_record_reviewed')assert.doesNotMatch(JSON.stringify(t),/observa-claude test|observa-edge-n8n test/);
+}
+for(const [key,op] of [['file','file-sha256/1'],['invoice','invoice-status/1'],['inventory','inventory']]){
+  const n=graph.nodes['verify-'+key];
+  assert.equal(n.test.operation,op);
+  assert.ok(n.links.some(l=>l.href==='/observa/install#lite-'+key));
+}
+for (const [id,target] of [['inventory','inventory'],['local','sources']])
+  assert.ok(graph.nodes['lite-result-'+id].links.some(l=>l.action==='test' && l.href==='/observa/install#lite-'+target));
+for(const heading of ['Check a file','Check an invoice','Check inventory'])
+  assert.ok(read('observa/install.md').includes('#### '+heading));
 const live = ['Basic','Design Pass','Standard'];
 const preview = ['Broker','Pro'];
 const containingPlans = ['/','/observa','/observa/edge','/pricing'];
@@ -146,7 +179,7 @@ assert.match(graph.nodes['standard-file-delete'].description,/Removal is permane
 const testGuide=page('/observa/customer-tests').text;
 for (const [key,n] of Object.entries(graph.nodes)) {
   if (n.status==='recommended') assert.ok(n.test && n.test.expected,key+' missing first test');
-  if (n.test) assert.ok(testGuide.includes(n.test.command),key+' must reuse a documented test');
+  if (n.test?.command) assert.ok(testGuide.includes(n.test.command),key+' must reuse a documented test');
   if (key.startsWith('design-')) {
     assert.equal(n.upgrade.plan,'Design Pass');
     assert.ok(n.links.some(l=>l.href==='/observa/install#pass-setup'));

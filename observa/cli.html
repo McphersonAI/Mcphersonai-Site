@@ -40,9 +40,11 @@
 <p>For a new installation, start with <a href="/observa/install#claude">Claude</a>, <a href="/observa/install#n8n">n8n</a> or <a href="/observa/install#lite">Lite</a>. <a href="/observa/install#openclaw-status">OpenClaw setup remains paused</a>. The Edge readiness tests below check invoice samples. Test other operations separately.</p>
 <p>Run only the command for your installed product. Use the profile name and owner paths from setup.</p>
 <dl class="release-identities">
-<dt><a href="/observa/install#n8n">n8n Edge</a></dt><dd><code>observa-edge-n8n test</code> · Use the service owner’s environment and the stock launcher on PATH.</dd>
-<dt><a href="/observa/install#claude">Claude Edge</a></dt><dd><code>node_modules/.bin/observa-claude test --name "$NAME"</code> · Run from the application project with the configured profile. Check both Shadow decisions.</dd>
-<dt><a href="/observa/install#lite">Standalone Lite</a></dt><dd><code>observa-lite test "$LITE_HOME"</code> · Read the signed observation with <code>observa-lite latest "$LITE_HOME"</code>.</dd>
+<dt><a href="/observa/install#n8n">n8n Edge invoice test</a></dt><dd><code>observa-edge-n8n test</code> · Use the service owner’s environment and the stock launcher on PATH.</dd>
+<dt><a href="/observa/install#claude">Claude Edge invoice test</a></dt><dd><code>node_modules/.bin/observa-claude test --name "$NAME"</code> · Run from the application project with the configured profile. Check both Shadow decisions.</dd>
+<dt><a href="/observa/install#lite">Lite inventory</a></dt><dd><code>observa-lite test "$LITE_HOME"</code> · Read the signed observation with <code>observa-lite latest "$LITE_HOME"</code>.</dd>
+<dt>File and messaging previews</dt><dd>Choose the <a href="/getting-started#capabilities">workflow and runtime</a>. Preview the connected tool in Shadow.</dd>
+<dt>Lite local sources</dt><dd><a href="/observa/install#lite-file">Check a file hash</a> or <a href="/observa/install#lite-invoice">check an invoice row</a> with verify-source.</dd>
 <dt>OpenClaw · paused</dt><dd><a href="/observa/customer-tests#openclaw-notice">Preserve existing profiles and read the notice</a>.</dd>
 </dl>
 </div></section><div class="wrap references"><details id="archive"><summary>Historical archive · beta and observer references only</summary>

@@ -35,7 +35,7 @@ function claudePath(surface,name) {
     <p>Use a private project for one interface. <a href="/observa/install#claude">Check Claude requirements first</a>.</p>
     <p>${surface==='agent'?'Use this when an agent calls a registered tool. Allow the SDK’s platform dependency.':'Use this when your application handles tool requests.'}</p>
     ${install(claude,' '+sdk[surface])}
-    <p>From this project, create a separate invoice sample and test it.</p>
+    <p>For files or other tools, <a href="/observa/install#claude-tools">set up the selected tool</a>. Only for invoice review, create and test this sample.</p>
     ${block('./node_modules/.bin/observa-claude setup --name demo --surface '+surface+' --sample\n./node_modules/.bin/observa-claude test --name demo')}</div>`;
 }
 
@@ -44,20 +44,28 @@ export function edgeGuides() {
   'Preview what a connected tool would allow or refuse. Claude chat alone cannot run this integration.',project)+
   `<div class="path-links"><a href="/observa/install#claude-messages">Messages API</a><a href="/observa/install#claude-agent">Agent SDK</a></div>
   ${claudePath('messages','Messages API') }${claudePath('agent','Agent SDK')}
-  <h3>Check the result</h3><p>Expect an allowed and a refused invoice decision in Shadow, with zero target actions. This sample does not test file access. Before enabling Guard, preview the actual tool and target in your application.</p>
+  <h3>Check the invoice result</h3><p>Expect an allowed and a refused invoice decision in Shadow, with zero target actions. This sample does not test file access. Before enabling Guard, preview the actual tool and target in your application.</p>
+  <h3 id="claude-tools">Preview a connected Claude tool</h3>
+  <p>Install the matching SDK above and skip the invoice commands. Use one private Basic profile for the selected operation and SDK. For a file tool, set OWNER_DIR to its private owner folder and SETUP to its matching setup file. Start in Shadow.</p>
+  ${block('./node_modules/.bin/observa-claude-tools configure "$OWNER_DIR" "$SETUP"')}
+  <p>Submit the chosen tool request through the Agent SDK or your Messages handler. Use the <a href="/getting-started#capabilities">action guide</a> for the inputs. For messaging, use the matching channel integration and a test destination. If the tool is missing, <a href="/observa/support">ask for setup help</a> before proceeding. A live Claude call may send sample data to the provider and incur charges.</p>
   <p id="claude-files">Working with files? Use the <a href="https://cdn.jsdelivr.net/npm/${spec(claude)}/README.md">file read walkthrough for this version</a> instead. The live model preview needs an API key and may incur provider charges. It sends the file name to Claude. Use fictional names and data, and keep receipts private. Stop before any paid configuration steps.</p>`+finish+
   start('n8n','n8n · protect a workflow',
-  'Start with a disposable webhook and a sample invoice. Preview the decision before any business record changes.',
+  'Choose one action for a disposable webhook. Preview the decision before any business record changes.',
   project+' Use stock n8n 2.45.7 in regular single-main mode, Python 3.9 or later and the service owner account. Put n8n on PATH.')+
-  `<h3>Install Edge Basic</h3>${install(n8n)}
-  <h3>Connect the invoice tool</h3>
-  <p>Stop n8n. In the same terminal, set CUSTOM to its active custom-node directory and OBSERVA_EDGE_HOME to the absolute path of your private owner folder. Keep these separate from the workspace the agent can edit.</p>
-  ${block('export PATH="$PWD/node_modules/.bin:$PATH"\nobserva-edge-n8n verify\nobserva-edge-n8n install "$CUSTOM"\nobserva-edge-n8n env')}
+  `<h3>Install Edge Basic</h3>
+  <p>Stop n8n. As service owner, set CUSTOM to the active custom-node directory and export OBSERVA_EDGE_HOME as an absolute private owner path in this terminal. Use a new private program prefix outside the governed workspace. Check that no additional access permissions are inherited.</p>
+  ${block('umask 077\nmkdir -p "$HOME/.local"\nexport OBSERVA_PREFIX="$(mktemp -d "$HOME/.local/edge-program.XXXXXXXX")"\n(umask 022 && npm install --global --ignore-scripts --prefix "${OBSERVA_PREFIX:?Select the program prefix}" ' + spec(n8n)+')')}
+  <h3 id="n8n-tools">Preview a workflow action</h3>
+  <p>For a file or fixed command, use one Observa Governed Operation node per operation. Stop the service before configuring its custom extension. Set OWNER_DIR to an existing private owner directory outside the workspace and SETUP to the matching setup file with workflow ID, node ID, operation and configuration.</p>
+  ${block('"$OBSERVA_PREFIX/bin/observa-edge-n8n-operations" extension-path\n"$OBSERVA_PREFIX/bin/observa-edge-n8n-operations" configure "$OWNER_DIR" "$SETUP"')}
+  <p>Register the printed extension path and set the service profile for that operation, such as OBSERVA_N8N_OPERATION_FILE_READ_PROFILE for file.read. For messaging use the corresponding messaging node and its own profile. Restart in Shadow. Send one sample item through the enrolled webhook with retries and continue-on-failure off. Use the <a href="/getting-started#capabilities">selected action’s inputs</a>. If you lack a matching profile or setup file, <a href="/observa/support">get setup help</a>.</p>
+  <h3>Invoice review only</h3>
+  <p>Stop n8n. In the same terminal, check CUSTOM and the exported OBSERVA_EDGE_HOME before continuing. Keep these separate from the workspace the agent can edit.</p>
+  ${block('"$OBSERVA_PREFIX/bin/observa-edge-n8n" verify\n"$OBSERVA_PREFIX/bin/observa-edge-n8n" install "${CUSTOM:?Select the active custom-node directory}"\n"$OBSERVA_PREFIX/bin/observa-edge-n8n" env')}
   <p>Add the printed OBSERVA_N8N_PROFILE setting to the service environment and restart n8n. Connect one Webhook v2 POST trigger to a terminal Observa Review Invoice node. Respond with the last node. Set Record to <code>{{ $json.body.record }}</code>. Save, publish and export the workflow as <code>review-workflow.json</code>.</p>
   <h3>Test with a sample</h3><p>Use the bundled invoice schema. Set INVOICE_DB to the absolute path of your private SQLite sample and INVOICE_ID to a row starting at NEW, revision 0.</p>
-  ${block('observa-edge-n8n discover ./review-workflow.json\nobserva-edge-n8n bind ./review-workflow.json "$INVOICE_DB" "$INVOICE_ID"\nobserva-edge-n8n shadow\nobserva-edge-n8n test')}
+  ${block('export PATH="$OBSERVA_PREFIX/bin:$PATH"\nobserva-edge-n8n discover ./review-workflow.json\nobserva-edge-n8n bind ./review-workflow.json "$INVOICE_DB" "$INVOICE_ID"\nobserva-edge-n8n shadow\nobserva-edge-n8n test')}
   <p>Look for allowed and refused Shadow decisions and zero target actions. This isolated test checks the invoice example. Review the actual workflow and target before turning on Guard.</p>
-  <details id="n8n-files"><summary>Testing a file operation instead</summary><p>Use the separate Observa Governed Operation node and its own profile. From the project, find the extension directory.</p>
-  ${block('./node_modules/.bin/observa-edge-n8n-operations extension-path')}
-  <p>Configure the custom extension and its file read profile before restarting n8n. For a read, preview a single-item webhook with a relative path and unique request ID. Disable retries and continue-on-failure. Check the actual Shadow decision. An invoice test cannot confirm file protection. See <a href="/observa/n8n">n8n requirements</a>.</p></details>`+finish;
+  <p id="n8n-files"><a href="/observa/install#n8n-tools">Return to the file and tool setup</a></p>`+finish;
 }

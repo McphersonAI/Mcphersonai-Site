@@ -253,7 +253,7 @@ try{
   await send('Input.dispatchKeyEvent',{type:'keyDown',key:' ',code:'Space',windowsVirtualKeyCode:32,text:' '});
   await send('Input.dispatchKeyEvent',{type:'keyUp',key:' ',code:'Space',windowsVirtualKeyCode:32});
   check(await evaluate(`document.querySelector('${installSelector}').checkVisibility()
-    && document.querySelector('${panel} .tree-action a[href="/observa/customer-tests#test-one-installation"]').checkVisibility()
+    && document.querySelector('${panel} .tree-action a[href="${id==='lite-result-inventory'?'/observa/install#lite-inventory':'/observa/customer-tests#test-one-installation'}"]').checkVisibility()
     && document.documentElement.scrollWidth<=innerWidth+1`), 'keyboard confirmation reveals primary install and test actions: '+id);
   if (id === 'paired-result-claude-agent') {
    check(await evaluate(`document.querySelector('${panel} a[href="/observa/customer-tests#reciprocal"]').checkVisibility()`), 'paired path exposes reciprocal tests');
@@ -416,6 +416,10 @@ try{
     if(pass.length!==4 || !pass.every(r=>/invoice/i.test(r.innerText))) return false;
     const lite=choose('product','Lite');
     if(lite.length!==1 || lite[0].innerText.includes('file or invoice'))return false;
+    lite[0].open=true;
+    if(!lite[0].querySelector('a[href="/observa/install#lite-invoice"]')?.checkVisibility() ||
+        lite[0].querySelector('a[href="/observa/install#lite-sources"]')?.checkVisibility())return false;
+    lite[0].open=false;
     choose('product','Edge');
     if(choose('runtime','OpenClaw').length) return false;
     choose('runtime','n8n');
