@@ -11,20 +11,23 @@ const graph = JSON.parse(read('observa/community.json'));
 const values = (root, selector) => root.querySelectorAll(selector).map(el=>el.text.trim());
 const installGuide=page('/observa/install');
 const commands=values(installGuide,'.install-path pre').map(markup=>parse(markup).text);
-for(const [id,version] of Object.entries({n8n:'1.11.0',claude:'0.8.0',openclaw:'1.9.0'})) {
+for(const [id,version] of Object.entries({n8n:'1.11.0',claude:'0.9.0',openclaw:'1.9.0'})) {
   const pkg=release.npm[id];
   const spec=pkg.name+'@'+version;
   assert.equal(pkg.publishedVersion,version);
   assert.match(pkg.publishedIntegrity,/^sha512-/);
   assert.ok(page('/observa/'+id).text.includes(spec),spec);
-  const setupSpec=id==='n8n'?pkg.name+'@1.10.0':spec;
-  if(id==='n8n'){
-    assert.equal(pkg.basicSetup,'1.10.0');
+  const setupSpec=pkg.name+'@'+pkg.basicSetup;
+  if(id==='n8n'||id==='claude'){
+    assert.equal(pkg.basicSetup,id==='n8n'?'1.10.0':'0.8.0');
     assert.ok(!commands.some(c=>c.includes(spec)));
-    assert.ok(page('/observa/n8n').text.includes('Basic 1.10.0 setup guide'));
-    assert.ok(page('/observa/n8n').querySelector('a[href="https://registry.npmjs.org/'+pkg.name+'/'+version+'"]'));
-    assert.ok(!passFor('n8n','file.read',version) && !passFor('n8n','set_record_reviewed',version));
-    assert.equal(firstTest('n8n','file.read',version),null);
+    const product=page('/observa/'+id);
+    assert.ok(product.text.includes('Basic '+pkg.basicSetup+' setup guide'));
+    assert.ok(product.querySelector('a[href="https://registry.npmjs.org/'+pkg.name+'/'+version+'"]'));
+    for(const surface of id==='claude'?['Claude Agent SDK','Claude Messages API']:['n8n']){
+      assert.ok(!passFor(surface,'file.read',version) && !passFor(surface,'set_record_reviewed',version));
+      assert.equal(firstTest(surface,'file.read',version),null);
+    }
   }
   assert.equal(commands.filter(c=>c.includes('npm install') && c.includes('--ignore-scripts') && c.includes(setupSpec)).length,
     id==='claude'?2:id==='n8n'?1:0);

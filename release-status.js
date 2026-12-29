@@ -39,8 +39,8 @@ window.OBSERVA_STABLE_RELEASE = Object.freeze({
     },
     "claude": {
       "name": "@mcpherson-ai/observa-edge-basic-claude",
-      "publishedVersion": "0.8.0",
-      "publishedIntegrity": "sha512-ZpCl+QBt3/kTxFpud/YkquqeLReAZ4bOBMHGx0sbjvYQwL1AHZ9pXNrjdn99hvj+CMQlHHWMSbtKGvvnM6KNHg==",
+      "publishedVersion": "0.9.0",
+      "publishedIntegrity": "sha512-bMFX1n6xDitZmervXLZ+8Bgzw6WqlHuO1Pv7nhPe38F/YkcLYcpwSlHPKUvbCqVBuoAcx0AcA28XEF2g8+T8sg==",
       "basicSetup": "0.8.0",
       "version": "0.7.0",
       "sha256": "bf851b887dd23b53378495cd16a9e0576d783a3c38b11fe41476c9efac47e518",
