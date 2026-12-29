@@ -9,6 +9,13 @@ const read = file => readFileSync('dist/'+file, 'utf8');
 const page = route => parse(read(fileForRoute(route)));
 const graph = JSON.parse(read('observa/community.json'));
 const values = (root, selector) => root.querySelectorAll(selector).map(el=>el.text.trim());
+for(const route of ['/observa/openclaw','/observa/install','/observa/compatibility','/releases']){
+  const doc=page(route);
+  const version=release.openClawGitHub.publishedVersion;
+  assert.match(version,/^\d+\.\d+\.\d+$/);
+  assert.equal(doc.querySelector('a[href="https://github.com/McphersonAI/mcpherson-governance-openclaw/releases/tag/v'+version+'"]')?.text,'GitHub v'+version);
+  assert.equal(doc.querySelector('a[href="https://clawhub.ai/mcphersonai/plugins/mcpherson-governance-openclaw"]')?.text,'Connector '+release.connector.publishedVersion);
+}
 const installGuide=page('/observa/install');
 const commands=values(installGuide,'.install-path pre').map(markup=>parse(markup).text);
 for(const [id,version] of Object.entries({n8n:'1.11.0',claude:'0.9.0',openclaw:'1.10.2'})) {

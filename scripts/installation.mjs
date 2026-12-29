@@ -2,7 +2,7 @@ import {operations} from './community-tree.mjs';
 import {firstTest} from './paths.mjs';
 import {release, litePublication} from './offerings.mjs';
 
-const {npm,connector,secondaryInstaller} = release;
+const {npm,connector,secondaryInstaller,openClawGitHub} = release;
 const {n8n,claude,openclaw,lite} = npm;
 const spec = pkg => pkg.name+'@'+(pkg.basicSetup ?? pkg.version);
 export const block = input => input.split('\n').map(command=>'<pre><code>'+command.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;')+'</code></pre>').join('\n');
@@ -20,7 +20,7 @@ export function distribution(id) {
   if(id==='openclaw') return `<p>${pausing} <a href="/observa/customer-tests#openclaw-notice">Earlier versions and errors</a> · <a href="/observa/support">Support</a></p>
   <p>Historical installation only · <code>@mcpherson-ai/observa-edge-basic-openclaw@1.7.0</code> and Connector 0.13.0. Do not run earlier setup commands.</p>
   <p>Published for reference · ${link}, <a href="https://clawhub.ai/mcphersonai/plugins/observa-edge-basic-openclaw">installer ${secondaryInstaller.publishedVersion}</a>,
-  <a href="https://clawhub.ai/mcphersonai/plugins/mcpherson-governance-openclaw">Connector ${connector.publishedVersion}</a> and <a href="https://github.com/McphersonAI/mcpherson-governance-openclaw/releases/tag/v${connector.publishedVersion}">GitHub v${connector.publishedVersion}</a>.</p>`;
+  <a href="https://clawhub.ai/mcphersonai/plugins/mcpherson-governance-openclaw">Connector ${connector.publishedVersion}</a> and <a href="https://github.com/McphersonAI/mcpherson-governance-openclaw/releases/tag/v${openClawGitHub.publishedVersion}">GitHub v${openClawGitHub.publishedVersion}</a>.</p>`;
   if(id==='lite') return '<p>'+litePublication+'</p>';
   if(['n8n','claude'].includes(id) && p.publishedVersion!==p.basicSetup) return `<p>Published on npm · ${link}. For new installations, use the <a href="/observa/install#${id}">Basic ${p.basicSetup} setup guide</a>. Keep existing installations on their current versions.</p>
   <p>Publication does not change purchase or pairing eligibility. <a href="/observa/install#${id}-invoice">Existing invoice profiles · ${p.version}</a> · <a href="/observa/install#rollback-and-recovery">Updates and recovery</a></p>`;
