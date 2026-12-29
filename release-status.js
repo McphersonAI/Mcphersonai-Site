@@ -39,8 +39,8 @@ window.OBSERVA_STABLE_RELEASE = Object.freeze({
     },
     "claude": {
       "name": "@mcpherson-ai/observa-edge-basic-claude",
-      "publishedVersion": "0.9.0",
-      "publishedIntegrity": "sha512-bMFX1n6xDitZmervXLZ+8Bgzw6WqlHuO1Pv7nhPe38F/YkcLYcpwSlHPKUvbCqVBuoAcx0AcA28XEF2g8+T8sg==",
+      "publishedVersion": "0.10.0",
+      "publishedIntegrity": "sha512-Ya4SYTnMtOW+Kb6NIBCV2c4jgk+nAo0JCqKtJZrWBsRL22Szqeuc4TGh/DMgCKbpD+G3Z4RSV3r2ghgnkflFoQ==",
       "basicSetup": "0.8.0",
       "version": "0.7.0",
       "sha256": "bf851b887dd23b53378495cd16a9e0576d783a3c38b11fe41476c9efac47e518",
@@ -64,7 +64,7 @@ window.OBSERVA_STABLE_RELEASE = Object.freeze({
     }
   },
   "secondaryInstaller": {"publishedVersion": "1.10.2", "name": "@mcphersonai/observa-edge-basic-openclaw", "version": "1.7.0", "sha256": "5ca70ad7fcd87de3bd2e8da5a7093a2503ebaddd1e3c858b714fb50fdf97e9b5", "embeddedEdgeSha256": "8d91734ee064af242f73c57f716d770fbc0a48f53e08be17648fa515c83c1f17"},
-  "openClawGitHub": {"publishedVersion": "0.16.2"},
+  "openClawGitHub": {"publishedVersion": "0.17.0"},
   "connector": {
     "publishedVersion": "0.16.2",
     "name": "@mcphersonai/mcpherson-governance-openclaw",
