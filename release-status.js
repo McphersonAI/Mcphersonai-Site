@@ -48,8 +48,8 @@ window.OBSERVA_STABLE_RELEASE = Object.freeze({
     },
     "openclaw": {
       "name": "@mcpherson-ai/observa-edge-basic-openclaw",
-      "publishedVersion": "1.9.0",
-      "publishedIntegrity": "sha512-sVoHFJgJgYz7LKSzYwCJ4c+YHS/DhhG4N2BUZ5+9S92HgWLRK931nrI91Xqt/hxNMMQPlZQDKI3mNklOOaC3nw==",
+      "publishedVersion": "1.10.2",
+      "publishedIntegrity": "sha512-RDRThYIDWz2OTZomP0Ic2gI9fxllQGmgr2th/i+QAJwhpugoADPRovZhKqe0cwkKrrpFteJz7PV9RTcamoi2Og==",
       "basicSetup": null,
       "version": "1.7.0",
       "sha256": "8d91734ee064af242f73c57f716d770fbc0a48f53e08be17648fa515c83c1f17",
