@@ -64,6 +64,7 @@ window.OBSERVA_STABLE_RELEASE = Object.freeze({
     }
   },
   "secondaryInstaller": {"publishedVersion": "1.9.0", "name": "@mcphersonai/observa-edge-basic-openclaw", "version": "1.7.0", "sha256": "5ca70ad7fcd87de3bd2e8da5a7093a2503ebaddd1e3c858b714fb50fdf97e9b5", "embeddedEdgeSha256": "8d91734ee064af242f73c57f716d770fbc0a48f53e08be17648fa515c83c1f17"},
+  "openClawGitHub": {"publishedVersion": "0.16.2"},
   "connector": {
     "publishedVersion": "0.15.0",
     "name": "@mcphersonai/mcpherson-governance-openclaw",
