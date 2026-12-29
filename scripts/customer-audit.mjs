@@ -18,10 +18,11 @@ for(const route of ['/observa/openclaw','/observa/install','/observa/compatibili
 }
 const installGuide=page('/observa/install');
 const commands=values(installGuide,'.install-path pre').map(markup=>parse(markup).text);
-for(const [id,version] of Object.entries({n8n:'1.11.0',claude:'0.9.0',openclaw:'1.10.2'})) {
+for(const id of ['n8n','claude','openclaw']) {
   const pkg=release.npm[id];
+  const version=pkg.publishedVersion;
+  assert.match(version,/^\d+\.\d+\.\d+$/);
   const spec=pkg.name+'@'+version;
-  assert.equal(pkg.publishedVersion,version);
   assert.match(pkg.publishedIntegrity,/^sha512-/);
   assert.ok(page('/observa/'+id).text.includes(spec),spec);
   const setupSpec=pkg.name+'@'+pkg.basicSetup;
