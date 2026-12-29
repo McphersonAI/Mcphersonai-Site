@@ -41,7 +41,7 @@ export function commercial(html) {
     .replace(/\{\{published:(\w+)\}\}/g, (_,id)=>release.npm[id].publishedVersion)
     .replace('<!-- edge guides -->',edgeGuides)
     .replace('<!-- lite tasks -->',()=>choose('What do you want to verify?',[['file','File contents'],['invoice','Invoice status'],['inventory','Inventory flag']]))
-    .replaceAll('{{setup:n8n}}',release.npm.n8n.basicSetup)
+    .replace(/\{\{setup:(n8n|claude)\}\}/g, (_,id)=>release.npm[id].basicSetup)
     .replaceAll('{{setup:lite}}',release.npm.lite.version)
     .replace(/<!-- distribution (\w+) -->/g, (_,id)=>distribution(id))
     .replace("<!-- guides -->", guideLinks)
