@@ -11,7 +11,7 @@ const graph = JSON.parse(read('observa/community.json'));
 const values = (root, selector) => root.querySelectorAll(selector).map(el=>el.text.trim());
 const installGuide=page('/observa/install');
 const commands=values(installGuide,'.install-path pre').map(markup=>parse(markup).text);
-for(const [id,version] of Object.entries({n8n:'1.11.0',claude:'0.9.0',openclaw:'1.9.0'})) {
+for(const [id,version] of Object.entries({n8n:'1.11.0',claude:'0.9.0',openclaw:'1.10.2'})) {
   const pkg=release.npm[id];
   const spec=pkg.name+'@'+version;
   assert.equal(pkg.publishedVersion,version);
